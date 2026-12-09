@@ -20,6 +20,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
   FDA term matches one form exactly. No row is reviewed yet.
 - `colnorm sources` also writes two lists of units: the UCUM codes the FDA
   accepts, from the same NCI file, and the 194 units written in the CUM.
+- A list of units: each of the 194 units of the CUM leads to one of 78 UCUM
+  codes, or is flagged as not a unit or unclear, with the source of each
+  code: the FDA's list or UCUM alone. No row is reviewed yet.
 
 ### Removed
 

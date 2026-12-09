@@ -6,7 +6,9 @@ The package carries six source lists, each read from a public source by
 download, and the CUM release the forms and units were counted in. The
 source lists are in `src/colombia_medicines_normalizer/data/sources/`. The
 list of forms joined from them is in
-`src/colombia_medicines_normalizer/data/forms/`.
+`src/colombia_medicines_normalizer/data/forms/`, and the list of units, with
+each unit of the CUM written as a UCUM code, is in
+`src/colombia_medicines_normalizer/data/units/`.
 
 ## Sources
 
@@ -163,6 +165,84 @@ CUM, the 30 of the circular's vocabulary and the 34 of its table of codes.
 - The forms that only the FDA has are there so that every FDA term has a
   form. Their Spanish names are translations.
 
+## The list of units
+
+Two files write each unit of the CUM as a code of
+[UCUM](https://ucum.org/), the Unified Code for Units of Measure, which the
+FDA also uses in its labels. 171 of the CUM's 194 units lead to one of 78
+codes, and those units cover 99.9% of the composition rows that have a
+unit. 21 of the codes are on the FDA's list; they alone cover 98.8% of the
+rows.
+
+No row is reviewed yet, as in the list of forms.
+
+### `units.csv`
+
+One row per UCUM code that a unit of the CUM leads to.
+
+| Field | Meaning |
+| --- | --- |
+| `ucum` | The UCUM code |
+| `name` | The unit's name in Spanish |
+| `source` | `fda` when the FDA's list of UCUM codes has the code, `ucum` when only UCUM has it |
+| `fda_code` | The code's NCI code on the FDA's list; empty when the FDA does not list it |
+| `note` | The reason for a choice, in Spanish; empty when there is nothing to explain |
+| `reviewed` | `yes` when a person has reviewed the row, `no` until then |
+
+### `unit_variants.csv`
+
+One row per unit as the CUM writes it: 194 rows.
+
+| Field | Meaning |
+| --- | --- |
+| `text` | The unit, as the CUM writes it |
+| `ucum` | The UCUM code it leads to; empty only for a text flagged `not_a_unit` or `unclear` |
+| `flag` | What is special about the text: `typo`, `encoding`, `generic`, `incomplete`, `log10`, `not_a_unit` or `unclear`; empty for nothing |
+| `note` | The reason, in Spanish; empty when there is nothing to explain |
+| `reviewed` | `yes` when a person has reviewed the row, `no` until then |
+
+### How the codes were chosen
+
+- A code says what the text says and no more. "million IU" is 10*6.[iU];
+  the amount is not converted.
+- Percentages with a basis become ratios: % w/w (or p/p) is g/100.g, % w/v
+  is g/100.mL and % v/v is mL/100.mL. A % with no basis stays %.
+- In UCUM, U is the unit of enzyme activity. The CUM writes U for heparin,
+  insulin and botulinum toxin too, so a bare U becomes [arb'U], UCUM's
+  arbitrary unit, flagged `generic`.
+- A unit that UCUM does not define, such as the FIP units of enzymes,
+  becomes [arb'U] with the unit's name as an annotation: [arb'U]{FIP}.
+  UCUM ignores annotations when it converts, and arbitrary units cannot be
+  converted.
+- A text that has two readings leads to no code and is flagged `unclear`,
+  with both readings in the note. KIU means thousands of IU for factor VIIa
+  and kallikrein inhibitor units for aprotinin.
+- The flags:
+  - `typo`: the text is misspelled.
+  - `encoding`: a character was broken when the text was stored, as "æg"
+    for µg.
+  - `generic`: the text names no particular unit, such as U.
+  - `incomplete`: the text says how many but not of what, such as
+    "millones".
+  - `log10`: the amount is the base-10 logarithm of the quantity, as in
+    "log10 CCID50".
+  - `not_a_unit`: the text is not a unit, such as "c.s.p.", quantity
+    sufficient.
+  - `unclear`: the text has two readings or none.
+- The tests check every code with [ucumvert](https://github.com/dalito/ucumvert),
+  a parser of UCUM's full grammar. ucumvert is used only by the tests; the
+  package does not carry it.
+
+### Terms of use of UCUM
+
+UCUM is copyright 1999-2024 Regenstrief Institute, Inc., under the
+[UCUM License, Version 1.1](https://unitsofmeasure.org/license). The license
+allows the use of UCUM to exchange data and forbids changing UCUM or making
+works derived from it. This list uses UCUM codes to say which unit each text
+of the CUM names, which is what UCUM is for. It does not copy UCUM's table
+or its definitions. The license does not say whether a list like this one
+counts as a derived work.
+
 ## Known problems
 
 - The circular is from 2006 and coarser than current use: 34 codes against
@@ -179,6 +259,12 @@ CUM, the 30 of the circular's vocabulary and the 34 of its table of codes.
 - The list of forms follows what each text says, not the products filed
   under it. The CUM files some products under a form that does not fit
   them: ESPONJA MEDICADA includes alcohol wipes and a box of tablets.
+- The CUM writes the same unit in many ways: 194 texts lead to 78 codes.
+  The microgram is broken as "æg" in 3,153 rows.
+- 17 units of the CUM are unclear and lead to no code, such as KIU and UT.
+  The normalizer cannot use their amounts.
+- The FDA's list of UCUM codes has no %, megabecquerel or gigabecquerel, so
+  57 of the 78 codes come from UCUM alone.
 - The NCI file has terms that no medicine in the CUM uses, such as TAG and
   SMOKE STICK, one route of administration, INTRACAMERAL, and NOT
   APPLICABLE. The list of forms keeps them, so every FDA term has a form.
@@ -192,6 +278,6 @@ CUM, the 30 of the circular's vocabulary and the 34 of its table of codes.
 today. The "Sources" workflow runs the check on GitHub's servers
 for every pull request that changes how the sources are read.
 
-The list of forms is written by hand. When a source list gains or loses a
-text, the tests fail until `dosage_form_variants.csv` has a row for each
-text of the sources and no other.
+The lists of forms and units are written by hand. When a source list gains
+or loses a text, the tests fail until `dosage_form_variants.csv` or
+`unit_variants.csv` has a row for each text of the sources and no other.

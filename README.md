@@ -34,6 +34,12 @@ to the FDA's terms. Each text that INVIMA writes for a form, in the CUM or in
 the circular, leads to its form, with a flag when it is misspelled, generic
 or names several forms. The list is a proposal: no row is reviewed yet.
 
+The package also writes each of the 194 units of the CUM as a code of
+[UCUM](https://ucum.org/), the standard the FDA uses: "mg", "MG" and
+"mg." are all `mg`, and "million IU" is `10*6.[iU]`. 171 units lead to a
+code; 6 are not units and 17 have two readings or none, so they lead to no
+code. These codes are also proposals.
+
 ## Quick start
 
 You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 or newer
@@ -67,6 +73,8 @@ Windows with Python 3.12, 3.13 and 3.14.
   each code of the circular is a proposal.
 - The list of forms follows what each text of the CUM says, not the
   products filed under it.
+- 17 units of the CUM have two readings or none, such as KIU, and lead to
+  no UCUM code.
 - The definitions of the circular are not copied: the page carries a
   copyright notice.
 

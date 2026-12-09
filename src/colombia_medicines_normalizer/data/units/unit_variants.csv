@@ -1,0 +1,195 @@
+text,ucum,flag,note,reviewed
+mg,mg,,,no
+g,g,,,no
+mcg,ug,,,no
+IU,[iU],,,no
+æg,ug,encoding,æ en lugar de µ.,no
+UI,[iU],,,no
+mg.,mg,,,no
+%,%,,"Porcentaje sin base: no dice si es p/p, p/v o v/v.",no
+ml,mL,,,no
+U.I.,[iU],,,no
+g.,g,,,no
+MG,mg,,,no
+% (V/V),mL/100.mL,,,no
+mL,mL,,,no
+U,[arb'U],generic,"U sin más. En UCUM, U es la unidad de actividad enzimática; el CUM usa U también para la heparina, la insulina y la toxina botulínica.",no
+µg,ug,,,no
+CFU,[CFU],,,no
+mg/ml,mg/mL,,,no
+million IU,10*6.[iU],,,no
+-,,not_a_unit,Sin unidad.,no
+CCID50,[CCID_50],,,no
+% (W/W),g/100.g,,,no
+million organisms,10*6.{organisms},,,no
+m3,m3,,,no
+% (W/V),g/100.mL,,,no
+LfU,[Lf],,,no
+ug,ug,,,no
+ui,[iU],,,no
+DU,[D'ag'U],,Unidades de antígeno D.,no
+MBq,MBq,,,no
+million CFU,10*6.[CFU],,,no
+UFC,[CFU],,,no
+DF,,unclear,No se sabe qué unidad es.,no
+x10^13 Genomas vect.,10*13.{vg},,,no
+G,g,,,no
+TCID50/dose,[TCID_50]/{dose},,,no
+Lf,[Lf],,,no
+MCG,ug,,,no
+mmol,mmol,,,no
+mcg.,ug,,,no
+µg/h,ug/h,,,no
+U.I,[iU],,,no
+billion organisms,10*9.{organisms},,,no
+IU/ml,[iU]/mL,,,no
+QS,,not_a_unit,"Cantidad suficiente para completar el producto, no una unidad.",no
+% v/v,mL/100.mL,,,no
+mg/mL,mg/mL,,,no
+U Ph.Eu,[arb'U]{Ph.Eur},,Unidades de la Farmacopea Europea.,no
+mCi,mCi,,,no
+mL.,mL,,,no
+Ul,[iU],typo,l en lugar de I.,no
+V/ V,mL/100.mL,typo,Falta el signo %.,no
+% w/w,g/100.g,,,no
+MUI,10*6.[iU],,,no
+gramos,g,,,no
+G.,g,,,no
+UD,[D'ag'U],,Unidades de antígeno D.,no
+billion CFU,10*9.[CFU],,,no
+microgramos,ug,,,no
+PFU,[PFU],,,no
+CFU/g,[CFU]/g,,,no
+billion organisms/mg,10*9.{organisms}/mg,,,no
+mg (titer),mg,,La unidad es mg; (titer) suele indicar que la cantidad es potencia.,no
+GBq,GBq,,,no
+ELISA unit,[ELU],,,no
+csp,,not_a_unit,"Cantidad suficiente para completar el producto, no una unidad.",no
+log 10 UFP,[PFU],log10,,no
+million unit,10*6.[arb'U],generic,,no
+millones,10*6,incomplete,No dice millones de qué.,no
+micromol,umol,,,no
+mg/parche,mg/{patch},,,no
+MILLONES,10*6,incomplete,No dice millones de qué.,no
+UI/mL,[iU]/mL,,,no
+mg/CAP,mg/{capsule},,,no
+KIU,,unclear,KIU son miles de UI para el factor VIIa y unidades inhibidoras de calicreína para la aprotinina; el CUM usa las dos.,no
+UI / mL,[iU]/mL,,,no
+aeg,ug,encoding,ae en lugar de µ.,no
+DICC50,[CCID_50],,,no
+U/ml,[arb'U]/mL,generic,"U sin más. En UCUM, U es la unidad de actividad enzimática; el CUM usa U también para la heparina, la insulina y la toxina botulínica.",no
+log TCID50,[TCID_50],log10,,no
+ng,ng,,,no
+µmol,umol,,,no
+AgU,[arb'U]{AgU},,Unidades de antígeno.,no
+U FIP,[arb'U]{FIP},,Unidades de la Federación Farmacéutica Internacional.,no
+UT,,unclear,En el CUM son unidades de tuberculina y también unidades de extractos alergénicos.,no
+m,,unclear,"En UCUM, m es metro; en el CUM parece un mg cortado.",no
+mOsm/kg,mosm/kg,,,no
+ML,mL,,,no
+USP,[USP'U],,USP por unidades USP.,no
+mgmg (titer),mg,typo,mg repetido.,no
+millones de organism,10*6.{organisms},typo,Falta el final de organismos.,no
+% V/V,mL/100.mL,,,no
+%(w/w),g/100.g,,,no
+DAgU,[D'ag'U],,,no
+KIU/ml,,unclear,KIU son miles de UI para el factor VIIa y unidades inhibidoras de calicreína para la aprotinina; el CUM usa las dos.,no
+MILLONUI,10*6.[iU],,,no
+anti-Xa IU,[anti'Xa'U],,,no
+c.s.p,,not_a_unit,"Cantidad suficiente para completar el producto, no una unidad.",no
+c.s.p.,,not_a_unit,"Cantidad suficiente para completar el producto, no una unidad.",no
+log10 CCID50,[CCID_50],log10,,no
+mEq/ml,meq/mL,,,no
+miligramos,mg,,,no
+% (w/w),g/100.g,,,no
+%v/v,mL/100.mL,,,no
+DICT 5O,[TCID_50],typo,O en lugar de 0.,no
+MU,10*6.[arb'U],generic,Millones de unidades.,no
+Mega UI,10*6.[iU],,,no
+Millon de UI,10*6.[iU],,,no
+UFP,[PFU],,,no
+mEq,meq,,,no
+miligramo,mg,,,no
+unidad,[arb'U],generic,,no
+%(W/W),g/100.g,,,no
+CCID50/dose,[CCID_50]/{dose},,,no
+CCLD50.,[CCID_50],typo,L en lugar de I.,no
+IOU,[arb'U]{IOU},,Unidades internacionales de opacidad.,no
+IR (U.reactividad),[IR],,,no
+IR (U/Reactividad),[IR],,,no
+LU,[arb'U]{LU},,,no
+M.U.I.,10*6.[iU],,,no
+MBq/ml,MBq/mL,,,no
+MG.,mg,,,no
+MIU,10*6.[iU],,,no
+UI CGB,[iU],,No se sabe qué es CGB; la unidad es UI.,no
+g/l,g/L,,,no
+kBq,kBq,,,no
+mcg/h,ug/h,,,no
+µG,ug,,,no
+% W/W,g/100.g,,,no
+%W/W,g/100.g,,,no
+Dosis,{dose},,,no
+GBq/ml,GBq/mL,,,no
+KUI,,unclear,KIU son miles de UI para el factor VIIa y unidades inhibidoras de calicreína para la aprotinina; el CUM usa las dos.,no
+LacU,[arb'U]{LacU},,Unidades de lactasa.,no
+M,,unclear,Una letra sola.,no
+Millardos,10*9,incomplete,No dice millardos de qué.,no
+SU,[arb'U]{SU},,,no
+b,,unclear,Una letra sola.,no
+g/ml,g/mL,,,no
+log UFP,[PFU],log10,,no
+mcg/ h,ug/h,,,no
+mg/cm2,mg/cm2,,,no
+q.s,,not_a_unit,"Cantidad suficiente para completar el producto, no una unidad.",no
+uCl,uCi,typo,l en lugar de i.,no
+unidades ELISA,[ELU],,,no
+æmol,umol,encoding,æ en lugar de µ.,no
+% P/P,g/100.g,,,no
+%P/P,g/100.g,,,no
+FTU,[arb'U]{FTU},,,no
+KBq,kBq,,,no
+MBq.,MBq,,,no
+MILLONES DE U.I.,10*6.[iU],,,no
+Mio g.,,unclear,Mio. suele abreviar millones; no se sabe qué es g.,no
+PPM,[ppm],,,no
+UI/ML,[iU]/mL,,,no
+kIU,,unclear,KIU son miles de UI para el factor VIIa y unidades inhibidoras de calicreína para la aprotinina; el CUM usa las dos.,no
+mg /mL,mg/mL,,,no
+millon IU,10*6.[iU],,,no
+millones IU,10*6.[iU],,,no
+millones UI,10*6.[iU],,,no
+vp/mL,{VP}/mL,,,no
+ø,,unclear,Parece ° (grados); para el alcohol serían % v/v.,no
+% p/p,g/100.g,,,no
+0.798g,g,typo,El texto trae la cantidad además de la unidad.,no
+1.14g,g,typo,El texto trae la cantidad además de la unidad.,no
+Billones de esporas,,unclear,"En español, un billón es 10^12; en inglés, billion es 10^9.",no
+CAL,,unclear,Puede ser caloría (cal) o kilocaloría (Cal).,no
+EID50/dose,[EID_50]/{dose},,,no
+Gramos,g,,,no
+IU (milllones),10*6.[iU],typo,milllones por millones.,no
+MUSP,10*6.[USP'U],,Millones de unidades USP.,no
+Mpu,,unclear,No se sabe qué unidad es.,no
+PU,,unclear,No se sabe qué unidad es.,no
+TCID,[TCID_50],typo,Falta el 50.,no
+U CHRISTENSEN,[arb'U]{Christensen},,,no
+U.I./ ML,[iU]/mL,,,no
+U.I.USP,,unclear,"Dice UI y USP a la vez, y son unidades distintas.",no
+U.O,[arb'U]{IOU},,"Unidades de opacidad, como IOU.",no
+UB,,unclear,No se sabe qué unidad es.,no
+UI.,[iU],,,no
+UO,[arb'U]{IOU},,"Unidades de opacidad, como IOU.",no
+Unidades,[arb'U],generic,,no
+Unidades viables,[CFU],,"Unidades viables, como las UFC.",no
+lf,[Lf],,,no
+mCi/mL,mCi/mL,,,no
+mg/vial,mg/{vial},,,no
+millones de UI,10*6.[iU],,,no
+mmol/l,mmol/L,,,no
+u,[arb'U],generic,"U sin más. En UCUM, U es la unidad de actividad enzimática; el CUM usa U también para la heparina, la insulina y la toxina botulínica.",no
+x10^12 Genomas vect.,10*12.{vg},,,no
+æg/kg,ug/kg,encoding,æ en lugar de µ.,no
+æg/m3,ug/m3,encoding,æ en lugar de µ.,no
+æg/ml,ug/mL,encoding,æ en lugar de µ.,no
+æg/æl,ug/uL,encoding,æ en lugar de µ.,no
