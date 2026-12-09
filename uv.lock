@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -68,6 +68,51 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/66/83/6607060659998f00afdea0d8375c1e6e2b7d515ab905090d9a5a02f48851/ast_serialize-0.13.1-cp39-abi3-win32.whl", hash = "sha256:4f98da562e5901d69c7dd30885594c5438f859edf354e9ac7517d188fb026c3a", size = 1131889, upload-time = "2026-10-17T00:04:12.953Z" },
     { url = "https://files.pythonhosted.org/packages/9f/6f/bafd6490fe7b355627fabe95f4417e3d02da93102c8552550eb9a0774e1e/ast_serialize-0.13.1-cp39-abi3-win_amd64.whl", hash = "sha256:ddf7cbc9c8abf70102c4a088efe154bb86bfb825b0a10e556d2b15972cf99bd7", size = 1171153, upload-time = "2026-10-17T00:04:14.362Z" },
     { url = "https://files.pythonhosted.org/packages/11/25/4235f4b375a67a37ac595bf478a5407a744eaf7b64113c1c3a5432b8d954/ast_serialize-0.13.1-cp39-abi3-win_arm64.whl", hash = "sha256:48f11d96c9ec71119612f8e79a8c55c12f2b136716d68347433c561d27a25f43", size = 1139035, upload-time = "2026-10-17T00:04:15.767Z" },
+]
+
+[[package]]
+name = "colombia-medicines-catalog"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "duckdb" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/57/09/093ba4ed6ed60168470960984b1c0fee803a5f74c8e693af24185b338466/colombia_medicines_catalog-1.1.0.tar.gz", hash = "sha256:9e65794a0f5e420177ad0a7190f6f79f359d73a4eb5de575bfc3e654f27e8bec", size = 48162, upload-time = "2026-12-09T02:32:11.682Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e1/91/3217e5ecb8c1c7cdd1b25b4b4d98a332b554c850abdb318af1d04f83b7a3/colombia_medicines_catalog-1.1.0-py3-none-any.whl", hash = "sha256:9346902744ea525768f8721fc5cb7ae1c05b17fbaa30e60fe0153ef50bc1791e", size = 57152, upload-time = "2026-12-09T02:32:10.835Z" },
+]
+
+[[package]]
+name = "colombia-medicines-normalizer"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "colombia-medicines-catalog" },
+    { name = "duckdb" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "coverage" },
+    { name = "mypy" },
+    { name = "poethepoet" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "colombia-medicines-catalog", specifier = ">=1.1.0" },
+    { name = "duckdb", specifier = ">=2.0.1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "coverage", specifier = ">=7.17.4" },
+    { name = "mypy", specifier = ">=2.4.1" },
+    { name = "poethepoet", specifier = ">=0.49.0" },
+    { name = "pytest", specifier = ">=9.0" },
+    { name = "ruff", specifier = ">=0.17.6" },
 ]
 
 [[package]]
@@ -188,35 +233,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/f1/23/53c4a494ff5ee203ca6f0c4462ae48a16593fe0eae0dfdc21927e599fd94/coverage-7.18.0-cp315-cp315t-win_amd64.whl", hash = "sha256:b61fe81af35aad950288659937d23bcabe33800bb2a7da2b98d714bb24e244a9", size = 234304, upload-time = "2026-11-29T20:36:40.159Z" },
     { url = "https://files.pythonhosted.org/packages/2f/0a/6e1b1108e8f4a55f7d833a547d75a65a7c0a6facc4a0e4a396df18a65d3e/coverage-7.18.0-cp315-cp315t-win_arm64.whl", hash = "sha256:18f9e6d346c55eaff13c1ba0c1d0326dfc9db68d3311e8e34ce93ebb57e48d7c", size = 233991, upload-time = "2026-11-29T20:36:41.332Z" },
     { url = "https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl", hash = "sha256:b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185", size = 222287, upload-time = "2026-11-29T20:36:42.892Z" },
-]
-
-[[package]]
-name = "colombia-medicines-normalizer"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "duckdb" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "coverage" },
-    { name = "mypy" },
-    { name = "poethepoet" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "duckdb", specifier = ">=2.0.1" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "coverage", specifier = ">=7.17.4" },
-    { name = "mypy", specifier = ">=2.4.1" },
-    { name = "poethepoet", specifier = ">=0.49.0" },
-    { name = "pytest", specifier = ">=9.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
 ]
 
 [[package]]

@@ -1,7 +1,10 @@
 # 2. How input files are checked
 
 - **Date:** 2026-11-22
-- **Status:** accepted
+- **Status:** superseded. The template's sample pipeline that used this
+  contract was removed before the product's first release. The product
+  checks each source as it reads it instead: every expected table and column
+  is checked, and every problem is reported (see the data card).
 
 ## Context
 

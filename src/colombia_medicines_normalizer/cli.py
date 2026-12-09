@@ -1,59 +1,91 @@
 """Command-line entry point."""
 
 import argparse
-import sys
+import os
 from collections.abc import Sequence
 from pathlib import Path
 
-from colombia_medicines_normalizer import __version__
-from colombia_medicines_normalizer.contract import ContractError
-from colombia_medicines_normalizer.pipeline import EXAMPLE_CONTRACT, run
+from colombia_medicines_normalizer import __version__, sources
 
 PROG = "colnorm"
+DESCRIPTION = (
+    "Turn descriptions of medicines registered in Colombia into active "
+    "ingredients, strengths and dosage forms."
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog=PROG,
-        description="Starting point for small, tested data products.",
-    )
+    parser = argparse.ArgumentParser(prog=PROG, description=DESCRIPTION)
     parser.add_argument("--version", action="version", version=f"{PROG} {__version__}")
-
     commands = parser.add_subparsers(dest="command", title="commands")
-    run_parser = commands.add_parser(
-        "run",
-        help="check a CSV file and write it as Parquet",
-        description="Check a CSV file against the contract and write it as Parquet.",
+    sources_parser = commands.add_parser(
+        "sources",
+        help="download the lists of dosage forms and write them",
+        description=(
+            "Download the dosage forms of INVIMA's Circular 420, the FDA and "
+            "the CUM, and write one list per source, with where each came from."
+        ),
     )
-    run_parser.add_argument("source", type=Path, help="CSV file to read")
-    run_parser.add_argument("dest", type=Path, help="Parquet file to write")
+    sources_parser.add_argument(
+        "--dest",
+        type=Path,
+        default=sources.DEFAULT_DEST,
+        help="folder of the lists (default: the package's own)",
+    )
+    sources_parser.add_argument(
+        "--release",
+        type=Path,
+        help="a release folder of colombia-medicines-catalog "
+        "(default: download the newest published one)",
+    )
+    sources_parser.add_argument(
+        "--check",
+        action="store_true",
+        help="write nothing; fail if a list differs from the sources today",
+    )
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command line and return the process exit code.
 
-    0 means success, 1 means the input was rejected, and argparse exits with 2
-    when the command itself is wrong. A bare call prints the help text.
+    0 means success, 1 means a source could not be read or a list changed,
+    and argparse exits with 2 when the command itself is wrong. A bare call
+    prints the help text.
     """
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
         return 0
-    return _run(args.source, args.dest)
+    return _sources(args.dest, args.release, check=args.check)
 
 
-def _run(source: Path, dest: Path) -> int:
+def _sources(dest: Path, release: Path | None, *, check: bool) -> int:
     try:
-        report = run(source, dest, EXAMPLE_CONTRACT)
-    except FileNotFoundError as error:
-        print(error, file=sys.stderr)
+        if release is None:
+            token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+            release = sources.latest_release(token)
+        if check:
+            changes = sources.check(dest, release)
+        else:
+            report = sources.build(dest, release)
+    except sources.SourceError as error:
+        print("The dosage form sources could not be read:")
+        for problem in error.problems:
+            print(f"  - {problem}")
         return 1
-    except ContractError as error:
-        print(f"{source} does not meet the contract:", file=sys.stderr)
-        for violation in error.violations:
-            print(f"- {violation}", file=sys.stderr)
+    if check:
+        if not changes:
+            print("The dosage form sources are up to date.")
+            return 0
+        print("The dosage form sources changed:")
+        for change in changes:
+            print(f"  - {change}")
+        print("Run `colnorm sources` and commit the result.")
         return 1
-    print(f"Wrote {report.rows_out} rows to {report.output}")
+    print(f"Wrote the dosage form sources to {report.dest}:")
+    width = max(len(name) for name in report.rows)
+    for name, rows in report.rows.items():
+        print(f"  {name.ljust(width)}  {rows} {'row' if rows == 1 else 'rows'}")
     return 0

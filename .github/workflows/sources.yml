@@ -1,0 +1,43 @@
+name: Dosage form sources
+
+# Downloads the dosage form sources from GitHub's servers and checks that the
+# lists in the package are what the sources say today. It is separate from
+# CI: when a source is down, only this workflow fails.
+on:
+  # Run it by hand from the Actions tab.
+  workflow_dispatch:
+  # Run it on pull requests that change how the sources are read or the lists.
+  pull_request:
+    paths:
+      - ".github/workflows/sources.yml"
+      - "src/colombia_medicines_normalizer/sources.py"
+      - "src/colombia_medicines_normalizer/data/sources/**"
+      - "uv.lock"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check the lists against the sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to a full commit. Dependabot keeps them up to date.
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install the pinned dependencies
+        run: uv sync --locked
+
+      # The token lets the newest CUM release be found with more requests an
+      # hour than GitHub allows without one.
+      - name: Download the sources and compare them with the lists
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run colnorm sources --check

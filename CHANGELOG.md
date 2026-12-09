@@ -9,3 +9,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Project started from the data product template.
+- `colnorm sources` downloads the dosage forms of INVIMA's Circular 420 of
+  2006, the FDA's dosage form terms and the forms written in the CUM, and
+  writes one list per source with where each came from. With `--check`, it
+  says which lists differ from the sources today. The "Dosage form sources"
+  workflow runs the check on GitHub's servers.
+
+### Removed
+
+- The template's sample pipeline: the CSV contract, the `run` command, its
+  sample files and its benchmark.
