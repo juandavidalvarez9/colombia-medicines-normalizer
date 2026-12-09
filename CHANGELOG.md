@@ -14,6 +14,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   writes one list per source with where each came from. With `--check`, it
   says which lists differ from the sources today. The "Dosage form sources"
   workflow runs the check on GitHub's servers.
+- One list of 234 dosage forms joined from the four sources, with the sources
+  that list each form, its code in Circular 420 and its relation to the FDA's
+  terms. Every text of the CUM and of the circular leads to a form, and every
+  FDA term matches one form exactly. No row is reviewed yet.
 
 ### Removed
 

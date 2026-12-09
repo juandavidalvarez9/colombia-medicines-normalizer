@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from colombia_medicines_normalizer import sources
+from colombia_medicines_normalizer import forms, sources
 
 from .conftest import ROOT, copy_project, is_generated, run_uv
 
@@ -167,7 +167,10 @@ def test_generated_folders_are_not_checked_for_links(tmp_path: Path) -> None:
     assert found == ["README.md", "docs/guide.md"]
 
 
-@pytest.mark.parametrize("name", list(sources.LISTS))
+FILES: dict[str, type] = {**sources.LISTS, **forms.FILES}
+
+
+@pytest.mark.parametrize("name", list(FILES))
 def test_data_card_lists_every_field_of_each_list(name: str) -> None:
     card = DATA_CARD.read_text(encoding="utf-8")
     part = card.split(f"### `{name}`\n", 1)[1].split("\n#", 1)[0]
@@ -177,7 +180,7 @@ def test_data_card_lists_every_field_of_each_list(name: str) -> None:
         if line.startswith("| `")
     ]
 
-    assert fields == [field.name for field in dataclasses.fields(sources.LISTS[name])]
+    assert fields == [field.name for field in dataclasses.fields(FILES[name])]
 
 
 def test_changelog_releases_match_the_version() -> None:
