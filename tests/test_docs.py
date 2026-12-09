@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from data_product.pipeline import EXAMPLE_CONTRACT
+from colombia_medicines_normalizer.pipeline import EXAMPLE_CONTRACT
 
 from .conftest import ROOT, copy_project, is_generated, run_uv
 
