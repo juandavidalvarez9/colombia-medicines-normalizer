@@ -1,0 +1,173 @@
+Source	Subset Code	Subset Name	Concept Code	Source PT	Source Definition	Source Synonyms(s)
+FDA	C54455	SPL Drug Route of Administration Terminology	C38192	AURICULAR (OTIC)		
+FDA	C54455	SPL Drug Route of Administration Terminology	C38193	BUCCAL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42887	AEROSOL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42888	AEROSOL, FOAM		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42960	AEROSOL, METERED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42971	AEROSOL, POWDER		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42889	AEROSOL, SPRAY		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42892	BAR, CHEWABLE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42890	BEAD		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C25158	CAPSULE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42895	CAPSULE, COATED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42896	CAPSULE, COATED PELLETS		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42917	CAPSULE, COATED, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42902	CAPSULE, DELAYED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42904	CAPSULE, DELAYED RELEASE PELLETS		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42916	CAPSULE, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42928	CAPSULE, FILM COATED, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42936	CAPSULE, GELATIN COATED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42954	CAPSULE, LIQUID FILLED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C100103	CELLULAR SHEET		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C134876	Chewable Gel		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60884	CLOTH		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60891	CONCENTRATE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C28944	CREAM		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60897	CREAM, AUGMENTED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42901	CRYSTAL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C43525	DISC		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42679	DOUCHE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42763	DRESSING		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C17423	DRUG DELIVERY SYSTEM		SYSTEM
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C185352	Drug-eluting Contact Lens		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42912	ELIXIR		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42913	EMULSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42915	ENEMA		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42929	EXTRACT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60926	FIBER, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42932	FILM		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42920	FILM, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42984	FILM, SOLUBLE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60927	FOR SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60928	FOR SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60929	FOR SUSPENSION, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42933	GAS		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42934	GEL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42906	GEL, DENTIFRICE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60930	GEL, METERED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42937	GLOBULE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42938	GRANULE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C87540	GRANULE FOR SUSPENSION, DELAYED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42903	GRANULE, DELAYED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42909	GRANULE, EFFERVESCENT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C69067	GRANULE, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42939	GRANULE, FOR SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42940	GRANULE, FOR SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42921	GRANULE, FOR SUSPENSION, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42894	GUM, CHEWING		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42942	IMPLANT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42944	INHALANT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C113106	INJECTABLE FOAM		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60931	INJECTABLE, LIPOSOMAL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42946	INJECTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42914	INJECTION, EMULSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42950	INJECTION, LIPID COMPLEX		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42974	INJECTION, POWDER, FOR SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42976	INJECTION, POWDER, FOR SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42977	INJECTION, POWDER, FOR SUSPENSION, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42959	INJECTION, POWDER, LYOPHILIZED, FOR LIPOSOMAL SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42957	INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42958	INJECTION, POWDER, LYOPHILIZED, FOR SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42956	INJECTION, POWDER, LYOPHILIZED, FOR SUSPENSION, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42945	INJECTION, SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42899	INJECTION, SOLUTION, CONCENTRATE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42995	INJECTION, SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42926	INJECTION, SUSPENSION, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42951	INJECTION, SUSPENSION, LIPOSOMAL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42988	INJECTION, SUSPENSION, SONICATED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60933	INSERT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42922	INSERT, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C64984	INTRACAMERAL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C87538	INTRARUMINAL DEVICE, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47915	INTRAUTERINE DEVICE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42947	IRRIGANT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42948	JELLY		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47916	KIT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42949	LINIMENT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42952	LIPSTICK		
+FDA	C54455	SPL Drug Route of Administration Terminology	C38194	CONJUNCTIVAL		
+FDA	C54455	SPL Drug Route of Administration Terminology	C38675	CUTANEOUS		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42953	LIQUID		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60934	LIQUID, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C29167	LOTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60957	LOTION, AUGMENTED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60958	LOTION/SHAMPOO		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42955	LOZENGE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C29269	MOUTHWASH		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C48624	NOT APPLICABLE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42965	OIL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42966	OINTMENT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60984	OINTMENT, AUGMENTED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42967	PASTE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42907	PASTE, DENTIFRICE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60985	PASTILLE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42968	PATCH		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42923	PATCH, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42911	PATCH, EXTENDED RELEASE, ELECTRICALLY CONTROLLED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42969	PELLET		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42943	PELLET, IMPLANTABLE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42918	PELLETS, COATED, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C87542	PENDANT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C25394	PILL		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42970	PLASTER		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47913	POULTICE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42972	POWDER		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42908	POWDER, DENTIFRICE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C64884	POWDER, EFFERVESCENT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42973	POWDER, FOR SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42975	POWDER, FOR SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C87541	POWDER, LYOPHILIZED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42961	POWDER, METERED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60988	RING		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42979	RINSE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42980	SALVE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42981	SHAMPOO		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42982	SHAMPOO, SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C87537	SMOKE PAPER		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C87536	SMOKE STICK		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42983	SOAP		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42986	SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42898	SOLUTION, CONCENTRATE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42987	SOLUTION, FOR SLUSH		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42935	SOLUTION, GEL FORMING, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60994	SOLUTION, GEL FORMING/DROPS		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60992	SOLUTION/DROPS		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47912	SPONGE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42989	SPRAY		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42962	SPRAY, METERED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42990	SPRAY, SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42991	STICK		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47914	STRIP		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42993	SUPPOSITORY		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42924	SUPPOSITORY, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42994	SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42925	SUSPENSION, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60995	SUSPENSION/DROPS		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47898	SWAB		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42996	SYRUP		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42998	TABLET		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C147579	Tablet with Sensor		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42893	TABLET, CHEWABLE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C124794	TABLET, CHEWABLE, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42897	TABLET, COATED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C60997	TABLET, COATED PARTICLES		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42905	TABLET, DELAYED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42997	TABLET, DELAYED RELEASE PARTICLES		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42910	TABLET, EFFERVESCENT		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42927	TABLET, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42931	TABLET, FILM COATED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42930	TABLET, FILM COATED, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C61004	TABLET, FOR SOLUTION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C61005	TABLET, FOR SUSPENSION		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42964	TABLET, MULTILAYER		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42963	TABLET, MULTILAYER, EXTENDED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42999	TABLET, ORALLY DISINTEGRATING		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C61006	TABLET, ORALLY DISINTEGRATING, DELAYED RELEASE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42985	TABLET, SOLUBLE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C42992	TABLET, SUGAR COATED		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C87539	TAG		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47892	TAMPON		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C47897	TAPE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C43000	TINCTURE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C43001	TROCHE		
+FDA	C54456	SPL Pharmaceutical Dosage Form Terminology	C43003	WAFER		

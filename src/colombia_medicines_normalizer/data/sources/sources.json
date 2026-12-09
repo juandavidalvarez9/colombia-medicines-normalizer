@@ -1,0 +1,36 @@
+{
+  "invima_circular_420": {
+    "url": "https://normograma.invima.gov.co/normograma/compilacion/docs/circular_invima_0420_2006.htm",
+    "retrieved_at": "2026-12-09T03:50:15Z",
+    "bytes": 71667,
+    "sha256": "bf03c385bb97eb7d49e51b1b9e4b1283b686a9356014e23979659d0efeb555bb"
+  },
+  "fda_dosage_forms_page": {
+    "url": "https://www.fda.gov/industry/structured-product-labeling-resources/dosage-forms",
+    "retrieved_at": "2026-12-09T03:50:16Z",
+    "bytes": 69552,
+    "sha256": "6149f2c729a61116ded1c1ad8e6677be446933f558bbacd52f1604889b5bc37b",
+    "content_date": "2022-02-03"
+  },
+  "nci_spl_subsets": {
+    "url": "https://evs.nci.nih.gov/ftp1/FDA/SPL/FDA-SPL_NCIt_Subsets.txt",
+    "retrieved_at": "2026-12-09T03:50:16Z",
+    "bytes": 203502,
+    "sha256": "a5d19c19bfd974550caac5a19ddd117cf0b62e0720a4816b59c77ae305b3b998",
+    "subset": "C54456"
+  },
+  "cum": {
+    "release": "data-2026-11-16",
+    "sha256": {
+      "registros.parquet": "0881fcfa2b50a058ce2bdacc03484ca21dc8d5ea37d4dd6b6c0fd855139137b5",
+      "presentaciones.parquet": "c0d147207097fc09e488e45a7cbf7cf34f6de753581f43cecb35b2f022477c4d"
+    },
+    "registrations_without_form": 156
+  },
+  "files": {
+    "invima_circular_420_vocabulary.csv": 30,
+    "invima_circular_420_codes.csv": 34,
+    "fda_dosage_forms.csv": 168,
+    "cum_dosage_forms.csv": 111
+  }
+}

@@ -6,6 +6,7 @@ CI runs exactly that command, and running it here would start this test suite
 again from inside itself.
 """
 
+import dataclasses
 import datetime
 import re
 import shlex
@@ -14,6 +15,8 @@ import tomllib
 from pathlib import Path
 
 import pytest
+
+from colombia_medicines_normalizer import sources
 
 from .conftest import ROOT, copy_project, is_generated, run_uv
 
@@ -162,6 +165,19 @@ def test_generated_folders_are_not_checked_for_links(tmp_path: Path) -> None:
     found = [path.relative_to(tmp_path).as_posix() for path in markdown_files(tmp_path)]
 
     assert found == ["README.md", "docs/guide.md"]
+
+
+@pytest.mark.parametrize("name", list(sources.LISTS))
+def test_data_card_lists_every_field_of_each_list(name: str) -> None:
+    card = DATA_CARD.read_text(encoding="utf-8")
+    part = card.split(f"### `{name}`\n", 1)[1].split("\n#", 1)[0]
+    fields = [
+        line.split("|")[1].strip().strip("`")
+        for line in part.splitlines()
+        if line.startswith("| `")
+    ]
+
+    assert fields == [field.name for field in dataclasses.fields(sources.LISTS[name])]
 
 
 def test_changelog_releases_match_the_version() -> None:

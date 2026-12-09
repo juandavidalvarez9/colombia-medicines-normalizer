@@ -17,7 +17,14 @@ This project is being built. It does not normalize descriptions yet.
 
 ## Data
 
-Not written yet. The [data card](docs/data-card.md) will describe each source.
+The package carries four lists of dosage forms: the vocabulary and the codes
+of INVIMA's Circular 420 of 2006, the FDA's dosage form terms, and the forms
+written in the CUM. Each list says where it came from, and `sources.json`
+records the address, time and SHA-256 of each download. The
+[data card](docs/data-card.md) describes each list and its terms of use.
+
+`uv run colnorm sources --check` downloads the sources again and says which
+lists changed.
 
 ## Quick start
 
@@ -47,6 +54,10 @@ Windows with Python 3.12, 3.13 and 3.14.
 <!-- What this product does not do, and where it can be wrong. -->
 
 - It does not normalize descriptions yet.
+- The lists keep each source as published, errors included. They are not
+  joined into one list of forms yet.
+- The definitions of the circular are not copied: the page carries a
+  copyright notice.
 
 ## License
 

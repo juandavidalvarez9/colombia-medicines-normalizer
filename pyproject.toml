@@ -8,6 +8,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Juan David Alvarez Gamez" }]
 dependencies = [
+    "colombia-medicines-catalog>=1.1.0",
     "duckdb>=2.0.1",
 ]
 
