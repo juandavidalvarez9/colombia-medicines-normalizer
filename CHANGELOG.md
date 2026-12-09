@@ -12,12 +12,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - `colnorm sources` downloads the dosage forms of INVIMA's Circular 420 of
   2006, the FDA's dosage form terms and the forms written in the CUM, and
   writes one list per source with where each came from. With `--check`, it
-  says which lists differ from the sources today. The "Dosage form sources"
+  says which lists differ from the sources today. The "Sources"
   workflow runs the check on GitHub's servers.
 - One list of 234 dosage forms joined from the four sources, with the sources
   that list each form, its code in Circular 420 and its relation to the FDA's
   terms. Every text of the CUM and of the circular leads to a form, and every
   FDA term matches one form exactly. No row is reviewed yet.
+- `colnorm sources` also writes two lists of units: the UCUM codes the FDA
+  accepts, from the same NCI file, and the 194 units written in the CUM.
 
 ### Removed
 

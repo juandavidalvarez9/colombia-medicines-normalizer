@@ -1,11 +1,12 @@
 # Data card
 
-The package carries four lists of dosage forms, each read from a public
-source by `colnorm sources`, and one list of forms joined from them. Next to
-the four lists, `sources.json` records the address, time, size and SHA-256
-of each download, and the CUM release the forms were counted in. The four
-lists are in `src/colombia_medicines_normalizer/data/sources/`, and the
-joined list is in `src/colombia_medicines_normalizer/data/forms/`.
+The package carries six source lists, each read from a public source by
+`colnorm sources`: four of dosage forms and two of units. Next to them,
+`sources.json` records the address, time, size and SHA-256 of each
+download, and the CUM release the forms and units were counted in. The
+source lists are in `src/colombia_medicines_normalizer/data/sources/`. The
+list of forms joined from them is in
+`src/colombia_medicines_normalizer/data/forms/`.
 
 ## Sources
 
@@ -14,6 +15,8 @@ joined list is in `src/colombia_medicines_normalizer/data/forms/`.
 | `invima_circular_420_vocabulary.csv`, `invima_circular_420_codes.csv` | [INVIMA, Circular 420 of 2006](https://normograma.invima.gov.co/normograma/compilacion/docs/circular_invima_0420_2006.htm) | The page carries a copyright notice of INVIMA and Avance Jurídico Casa Editorial. Only names, synonyms, sources and codes are copied; the definitions are not. | The circular is from 2006 |
 | `fda_dosage_forms.csv` | The [NCI file of FDA terms](https://evs.nci.nih.gov/ftp1/FDA/SPL/FDA-SPL_NCIt_Subsets.txt), subset C54456, and the FDA's [Dosage Forms page](https://www.fda.gov/industry/structured-product-labeling-resources/dosage-forms) | Works of the US government; the NCI asks to be credited as the source | The NCI file monthly; the FDA page says it is current as of 2022-02-03 |
 | `cum_dosage_forms.csv` | The newest release of [colombia-medicines-catalog](https://github.com/juandavidalvarez9/colombia-medicines-catalog), made from the CUM of INVIMA | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
+| `fda_units.csv` | The same NCI file of FDA terms, subset C168632 | Works of the US government; the NCI asks to be credited as the source | Monthly |
+| `cum_units.csv` | The same release of colombia-medicines-catalog | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
 
 ## Lists
 
@@ -58,9 +61,31 @@ registrations have no form and are not counted.
 | `registrations` | Registrations with that form |
 | `presentations` | The presentations of those registrations |
 
+### `fda_units.csv`
+
+The UCUM codes the FDA accepts in its labels: 61 rows, in order of their code.
+
+| Field | Meaning |
+| --- | --- |
+| `code` | The unit's NCI Thesaurus code |
+| `ucum` | The UCUM code |
+| `name` | The name the NCI file gives it |
+
+### `cum_units.csv`
+
+The units written in the CUM's composition: 194 units, most used first. Each
+spelling counts as a unit: "mg" and "MG" are two rows. 7 components have no
+unit and are not counted.
+
+| Field | Meaning |
+| --- | --- |
+| `unit` | The unit, as the CUM writes it |
+| `components` | Rows of the composition with that unit; a row is one active ingredient of one presentation |
+| `registrations` | Registrations with that unit |
+
 ## The list of forms
 
-Two files join the four lists into one list of 234 forms. 116 are forms
+Two files join the four lists of forms into one list of 234 forms. 116 are forms
 that INVIMA writes, in the CUM or in Circular 420; 118 are forms that only
 the FDA has. Every FDA term is the exact match of one form, and every text
 of the CUM and of the circular leads to a form.
@@ -164,7 +189,7 @@ CUM, the 30 of the circular's vocabulary and the 34 of its table of codes.
 
 `uv run colnorm sources` downloads the sources and writes the lists, and
 `uv run colnorm sources --check` says which lists differ from the sources
-today. The "Dosage form sources" workflow runs the check on GitHub's servers
+today. The "Sources" workflow runs the check on GitHub's servers
 for every pull request that changes how the sources are read.
 
 The list of forms is written by hand. When a source list gains or loses a

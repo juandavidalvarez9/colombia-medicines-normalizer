@@ -1,4 +1,4 @@
-"""The sources of dosage forms, read as published, with where each came from.
+"""The sources of dosage forms and units, read as published, with their origin.
 
 Three public lists name the dosage forms, and the CUM shows the ones in use:
 
@@ -11,6 +11,9 @@ Three public lists name the dosage forms, and the CUM shows the ones in use:
   own page, older, says which terms it shows and how it spells them.
 - The CUM, through the newest release of colombia-medicines-catalog: each
   form in use, with its number of registrations and presentations.
+
+For units, the same NCI file has the UCUM codes the FDA accepts in its
+labels, and the CUM shows each unit as it is written, with how much uses it.
 
 `build` downloads them and writes one CSV file per list, plus sources.json
 with the address, time, size and SHA-256 of each download. `check` builds
@@ -47,6 +50,7 @@ FDA_PAGE_URL = (
 )
 NCI_URL = "https://evs.nci.nih.gov/ftp1/FDA/SPL/FDA-SPL_NCIt_Subsets.txt"
 DOSAGE_FORM_SUBSET = "C54456"  # SPL Pharmaceutical Dosage Form Terminology
+UCUM_SUBSET = "C168632"  # SPL UCUM Terminology
 NCI_COLUMNS = (
     "Source",
     "Subset Code",
@@ -64,7 +68,9 @@ USER_AGENT = (
 )
 ATTEMPTS = 3
 TIMEOUT_SECONDS = 60.0
-CUM_TABLES = ("registros.parquet", "presentaciones.parquet")
+FORM_TABLES = ("registros.parquet", "presentaciones.parquet")
+UNIT_TABLES = ("composicion.parquet",)
+CUM_TABLES = (*FORM_TABLES, *UNIT_TABLES)
 DEFAULT_DEST = Path(__file__).parent / "data" / "sources"
 MANIFEST = "sources.json"
 
@@ -113,6 +119,24 @@ class CumForm:
     form: str
     registrations: int
     presentations: int
+
+
+@dataclass(frozen=True)
+class FdaUnit:
+    """A UCUM code that the FDA accepts in its labels, with its NCI code."""
+
+    code: str
+    ucum: str
+    name: str
+
+
+@dataclass(frozen=True)
+class CumUnit:
+    """A unit as written in the CUM's composition, with how much uses it."""
+
+    unit: str
+    components: int
+    registrations: int
 
 
 @dataclass(frozen=True)
@@ -279,25 +303,39 @@ def read_fda_page(html: str) -> tuple[dict[str, str], date | None]:
 
 def read_nci_subset(text: str, subset: str = DOSAGE_FORM_SUBSET) -> dict[str, str]:
     """The terms of one subset of the NCI file of FDA terms, by NCI code."""
+    return {row[3]: row[4] for row in _nci_rows(text, subset)}
+
+
+def read_nci_units(text: str) -> list[FdaUnit]:
+    """The UCUM codes of the NCI file of FDA terms, in order of their code."""
+    units = [
+        FdaUnit(code=row[3], ucum=row[4], name=row[6])
+        for row in _nci_rows(text, UCUM_SUBSET)
+    ]
+    return sorted(units, key=lambda unit: (unit.ucum, unit.code))
+
+
+def _nci_rows(text: str, subset: str) -> list[list[str]]:
     rows = list(csv.reader(text.splitlines(), delimiter="\t"))
     if not rows or tuple(rows[0]) != NCI_COLUMNS:
         raise SourceError(
             ("the NCI file does not have the columns " + ", ".join(NCI_COLUMNS),)
         )
-    terms: dict[str, str] = {}
+    found: list[list[str]] = []
+    seen: set[str] = set()
     problems = []
     for number, row in enumerate(rows[1:], start=2):
         if len(row) != len(NCI_COLUMNS) or row[1] != subset:
             continue
-        code, term = row[3], row[4]
-        if code in terms:
-            problems.append(f"line {number}: the code {code} appears twice")
-        terms[code] = term
-    if not terms:
+        if row[3] in seen:
+            problems.append(f"line {number}: the code {row[3]} appears twice")
+        seen.add(row[3])
+        found.append(row)
+    if not found:
         problems.append(f"the NCI file has no terms in the subset {subset}")
     if problems:
         raise SourceError(problems)
-    return terms
+    return found
 
 
 def fda_forms(nci: dict[str, str], page: dict[str, str]) -> list[FdaForm]:
@@ -316,11 +354,7 @@ def fda_forms(nci: dict[str, str], page: dict[str, str]) -> list[FdaForm]:
 
 def cum_forms(release: Path) -> tuple[list[CumForm], int]:
     """Each form in the release, most used first, and the registrations with none."""
-    missing = [name for name in CUM_TABLES if not (release / name).is_file()]
-    if missing:
-        raise SourceError(
-            [f"the release in {release} has no {name}" for name in missing]
-        )
+    _need(release, FORM_TABLES)
     registros = quote_text((release / "registros.parquet").as_posix())
     presentaciones = quote_text((release / "presentaciones.parquet").as_posix())
     with duckdb.connect() as connection:
@@ -339,6 +373,37 @@ def cum_forms(release: Path) -> tuple[list[CumForm], int]:
         ).fetchone()
     forms = [CumForm(str(form), int(n), int(p)) for form, n, p in rows]
     return forms, int(empty[0]) if empty else 0
+
+
+def cum_units(release: Path) -> tuple[list[CumUnit], int]:
+    """Each unit in the release, most used first, and the components with none.
+
+    A unit is counted as written: "mg" and "MG" are two units here.
+    """
+    _need(release, UNIT_TABLES)
+    composicion = quote_text((release / "composicion.parquet").as_posix())
+    with duckdb.connect() as connection:
+        rows = connection.execute(
+            "SELECT unidadmedida, count(*), "
+            "count(DISTINCT (source_dataset, expediente)) "
+            f"FROM read_parquet({composicion}) "
+            "WHERE unidadmedida IS NOT NULL "
+            "GROUP BY unidadmedida ORDER BY 2 DESC, 1"
+        ).fetchall()
+        empty = connection.execute(
+            f"SELECT count(*) FROM read_parquet({composicion}) "
+            "WHERE unidadmedida IS NULL"
+        ).fetchone()
+    units = [CumUnit(str(unit), int(n), int(r)) for unit, n, r in rows]
+    return units, int(empty[0]) if empty else 0
+
+
+def _need(release: Path, tables: Sequence[str]) -> None:
+    missing = [name for name in tables if not (release / name).is_file()]
+    if missing:
+        raise SourceError(
+            [f"the release in {release} has no {name}" for name in missing]
+        )
 
 
 def latest_release(token: str | None) -> Path:
@@ -402,6 +467,8 @@ LISTS: dict[str, type] = {
     "invima_circular_420_codes.csv": InvimaCode,
     "fda_dosage_forms.csv": FdaForm,
     "cum_dosage_forms.csv": CumForm,
+    "fda_units.csv": FdaUnit,
+    "cum_units.csv": CumUnit,
 }
 
 
@@ -438,10 +505,21 @@ def build(dest: Path, release: Path) -> Report:
         nci = read_nci_subset(_text(downloads["nci_spl_subsets"]))
     except SourceError as error:
         problems.extend(f"NCI: {problem}" for problem in error.problems)
+    fda_units: list[FdaUnit] = []
+    try:
+        fda_units = read_nci_units(_text(downloads["nci_spl_subsets"]))
+    except SourceError as error:
+        problems.extend(f"NCI: {problem}" for problem in error.problems)
     cum: list[CumForm] = []
     without_form = 0
     try:
         cum, without_form = cum_forms(release)
+    except SourceError as error:
+        problems.extend(f"CUM: {problem}" for problem in error.problems)
+    units: list[CumUnit] = []
+    without_unit = 0
+    try:
+        units, without_unit = cum_units(release)
     except SourceError as error:
         problems.extend(f"CUM: {problem}" for problem in error.problems)
     if problems:
@@ -452,6 +530,8 @@ def build(dest: Path, release: Path) -> Report:
         "invima_circular_420_codes.csv": codes,
         "fda_dosage_forms.csv": fda_forms(nci, page),
         "cum_dosage_forms.csv": cum,
+        "fda_units.csv": fda_units,
+        "cum_units.csv": units,
     }
     manifest: dict[str, Any] = {
         key: {
@@ -465,11 +545,12 @@ def build(dest: Path, release: Path) -> Report:
     manifest["fda_dosage_forms_page"]["content_date"] = (
         page_date.isoformat() if page_date else None
     )
-    manifest["nci_spl_subsets"]["subset"] = DOSAGE_FORM_SUBSET
+    manifest["nci_spl_subsets"]["subsets"] = [DOSAGE_FORM_SUBSET, UCUM_SUBSET]
     manifest["cum"] = {
         "release": _release_tag(release),
         "sha256": _release_checksums(release),
         "registrations_without_form": without_form,
+        "components_without_unit": without_unit,
     }
     rows = {name: len(items) for name, items in lists.items()}
     manifest["files"] = rows

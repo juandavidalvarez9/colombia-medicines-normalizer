@@ -17,16 +17,18 @@ This project is being built. It does not normalize descriptions yet.
 
 ## Data
 
-The package carries four lists of dosage forms: the vocabulary and the codes
-of INVIMA's Circular 420 of 2006, the FDA's dosage form terms, and the forms
-written in the CUM. Each list says where it came from, and `sources.json`
-records the address, time and SHA-256 of each download. The
+The package carries six source lists. Four are of dosage forms: the
+vocabulary and the codes of INVIMA's Circular 420 of 2006, the FDA's dosage
+form terms, and the forms written in the CUM. Two are of units: the UCUM
+codes the FDA accepts and the units written in the CUM. Each list says where
+it came from, and `sources.json` records the address, time and SHA-256 of
+each download. The
 [data card](docs/data-card.md) describes each list and its terms of use.
 
 `uv run colnorm sources --check` downloads the sources again and says which
 lists changed.
 
-From the four lists, the package builds one list of 234 dosage forms. Each
+From the four lists of forms, the package builds one list of 234 dosage forms. Each
 form says which sources list it, its code in Circular 420 and how it relates
 to the FDA's terms. Each text that INVIMA writes for a form, in the CUM or in
 the circular, leads to its form, with a flag when it is misspelled, generic

@@ -1,6 +1,6 @@
-name: Dosage form sources
+name: Sources
 
-# Downloads the dosage form sources from GitHub's servers and checks that the
+# Downloads the sources of dosage forms and units from GitHub's servers and checks that the
 # lists in the package are what the sources say today. It is separate from
 # CI: when a source is down, only this workflow fails.
 on:
