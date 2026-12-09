@@ -526,6 +526,33 @@ def test_check_reports_a_list_that_is_missing(
     assert sources.check(tmp_path / "out", release) == ["cum_dosage_forms.csv: missing"]
 
 
+def test_read_list_returns_the_rows_build_wrote(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake_downloads(monkeypatch)
+    sources.build(tmp_path / "out", make_release(tmp_path / "release"))
+
+    cum = sources.read_list(tmp_path / "out", "cum_dosage_forms.csv")
+    codes = sources.read_list(tmp_path / "out", "invima_circular_420_codes.csv")
+
+    assert cum[0] == CumForm(form="TABLETA", registrations=3, presentations=3)
+    assert codes[0] == InvimaCode(name="GASES", code="GA")
+    assert len(codes) == 34
+
+
+def test_read_list_refuses_a_list_with_other_columns(tmp_path: Path) -> None:
+    (tmp_path / "invima_circular_420_codes.csv").write_text(
+        "nombre,codigo\nGASES,GA\n", encoding="utf-8"
+    )
+
+    with pytest.raises(SourceError) as raised:
+        sources.read_list(tmp_path, "invima_circular_420_codes.csv")
+
+    assert raised.value.problems == (
+        "invima_circular_420_codes.csv: the columns should be name, code",
+    )
+
+
 def test_committed_lists_are_listed_in_their_manifest() -> None:
     manifest = json.loads(
         (sources.DEFAULT_DEST / "sources.json").read_text(encoding="utf-8")

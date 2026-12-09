@@ -511,6 +511,30 @@ def check(dest: Path, release: Path) -> list[str]:
         return changes
 
 
+def read_list(dest: Path, name: str) -> list[Any]:
+    """Read back a list that `build` wrote, one item per row.
+
+    Raises `SourceError` if the file does not have the list's columns.
+    """
+    kind = LISTS[name]
+    columns = fields(kind)
+    with (dest / name).open(encoding="utf-8", newline="") as file:
+        rows = csv.reader(file)
+        header = next(rows, [])
+        if header != [column.name for column in columns]:
+            expected = ", ".join(column.name for column in columns)
+            raise SourceError([f"{name}: the columns should be {expected}"])
+        return [
+            kind(
+                *(
+                    int(value) if column.type is int else value
+                    for column, value in zip(columns, row, strict=True)
+                )
+            )
+            for row in rows
+        ]
+
+
 def _text(download: tuple[str, datetime, bytes]) -> str:
     return download[2].decode("utf-8")
 
