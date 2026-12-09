@@ -2,21 +2,22 @@
 
 [![CI](https://github.com/juandavidalvarez9/colombia-medicines-normalizer/actions/workflows/ci.yml/badge.svg)](https://github.com/juandavidalvarez9/colombia-medicines-normalizer/actions/workflows/ci.yml)
 
-<!-- One sentence: what this product does and for whom. -->
+Turn descriptions of medicines registered in Colombia into active
+ingredients, strengths and dosage forms, each with the source it comes from.
 
 ## Problem
 
-<!-- Who uses this product, what they do today, and what changes for them. -->
+The same medicine is written in many ways, even inside the CUM, the register
+of medicines of INVIMA: 21,018 different texts for active ingredients, 194
+for units and 111 for dosage forms. Prices and purchases cannot be compared,
+and sources cannot be joined, until each description is reduced to its
+active ingredient, strength and dosage form.
 
-Not written yet.
+This project is being built. It does not normalize descriptions yet.
 
 ## Data
 
-<!-- Where the data comes from, its license and how often it changes.
-     The details go in docs/data-card.md. -->
-
-The project still reads the sample files of the template, in `tests/data/`.
-They are described in the [data card](docs/data-card.md).
+Not written yet. The [data card](docs/data-card.md) will describe each source.
 
 ## Quick start
 
@@ -26,46 +27,26 @@ if it is missing.
 ```console
 uv sync
 uv run poe check
-uv run colnorm run tests/data/products.csv out/products.parquet
+uv run colnorm --version
 ```
 
 The last command prints:
 
 ```text
-Wrote 5 rows to out/products.parquet
-```
-
-## Example
-
-<!-- Show one real use of the product with its real output. The tests run
-     every line that starts with "$ " in a console block and compare what it
-     prints with the lines under it. -->
-
-When a file breaks the data contract, nothing is written and every problem is
-listed:
-
-```console
-$ uv run colnorm run tests/data/products_broken.csv out/broken.parquet
-tests/data/products_broken.csv does not meet the contract:
-- column 'name': 1 empty value, but the column is required
-- column 'registered_on': 1 value is not DATE, for example '15/01/2024'
-- column 'units': 1 value is not BIGINT, for example 'twenty'
+colnorm 0.1.0
 ```
 
 ## How it is tested
 
 `uv run poe check` runs the format check, the linter, the type checker and the
 tests, and fails if branch coverage is under 90%. CI runs it on Ubuntu and
-Windows with Python 3.12, 3.13 and 3.14. Time and memory at two sizes are in
-[docs/benchmarks.md](docs/benchmarks.md).
+Windows with Python 3.12, 3.13 and 3.14.
 
 ## Limits
 
 <!-- What this product does not do, and where it can be wrong. -->
 
-- Only comma-separated UTF-8 files are accepted.
-- The figures in [docs/benchmarks.md](docs/benchmarks.md) come from the
-  template until `uv run poe bench` runs in this project.
+- It does not normalize descriptions yet.
 
 ## License
 

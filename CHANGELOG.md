@@ -9,3 +9,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Project started from the data product template.
+
+### Removed
+
+- The template's sample pipeline: the CSV contract, the `run` command, its
+  sample files and its benchmark.
