@@ -6,8 +6,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from data_product.contract import ContractError
-from data_product.pipeline import EXAMPLE_CONTRACT, RunReport, run
+from colombia_medicines_normalizer.contract import ContractError
+from colombia_medicines_normalizer.pipeline import EXAMPLE_CONTRACT, RunReport, run
 
 from .conftest import CsvWriter
 
