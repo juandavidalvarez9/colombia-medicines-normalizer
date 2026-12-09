@@ -1,0 +1,176 @@
+text,source,form,flag,note,reviewed
+TABLETA,cum,tableta,,,no
+TABLETA RECUBIERTA,cum,tableta-recubierta,,,no
+SOLUCION INYECTABLE,cum,solucion-inyectable,,,no
+CAPSULA DURA,cum,capsula-dura,,,no
+TABLETA CUBIERTA CON PELICULA,cum,tableta-cubierta-con-pelicula,,,no
+POLVO LIOFILIZADO PARA RECONSTITUIR A SOLUCION INYECTABLE,cum,polvo-liofilizado-para-reconstituir-a-solucion-inyectable,,,no
+JARABE,cum,jarabe,,,no
+SOLUCION ORAL,cum,solucion-oral,,,no
+SUSPENSION ORAL,cum,suspension-oral,,,no
+CAPSULA BLANDA,cum,capsula-blanda,,,no
+SOLUCION OFTALMICA,cum,solucion-oftalmica,,,no
+CREMA TOPICA,cum,crema-topica,,,no
+POLVO ESTERIL PARA RECONSTITUIR A SOLUCION INYECTABLE,cum,polvo-esteril-para-reconstituir-a-solucion-inyectable,,,no
+POLVO PARA RECONSTITUIR A SUSPENSION ORAL,cum,polvo-para-reconstituir-a-suspension-oral,,,no
+SOLUCION TOPICA,cum,solucion-topica,,,no
+TABLETA CUBIERTA (GRAGEA),cum,tableta-recubierta,synonym,"Cubierta y recubierta dicen lo mismo. Varios productos con esta forma se describen como tabletas recubiertas, no como grageas.",no
+TABLETA DE LIBERACION PROLONGADA,cum,tableta-de-liberacion-prolongada,,,no
+GEL TOPICO,cum,gel-topico,,,no
+POLVO PARA RECONSTITUIR A SOLUCION ORAL,cum,polvo-para-reconstituir-a-solucion-oral,,,no
+INYECTABLES,cum,inyectable,generic,,no
+TABLETA MASTICABLE,cum,tableta-masticable,,,no
+GRANULOS,cum,granulado,synonym,,no
+UNGUENTO TOPICO,cum,unguento-topico,,,no
+SUSPENSION INYECTABLE,cum,suspension-inyectable,,,no
+POLVO ESTERIL PARA RECONSTITUIR A SUSPENSIONINYECTABLE,cum,polvo-esteril-para-reconstituir-a-suspension-inyectable,typo,Falta un espacio en SUSPENSIONINYECTABLE.,no
+LOCION,cum,locion,,,no
+CREMA VAGINAL,cum,crema-vaginal,,,no
+SOLUCIÓN CONCENTRADA PARA INFUSIÓN,cum,solucion-concentrada-para-infusion,,,no
+CAPSULA DE LIBERACION PROLONGADA,cum,capsula-de-liberacion-prolongada,,,no
+SOLUCIONNASAL,cum,solucion-nasal,typo,Falta un espacio en SOLUCIONNASAL.,no
+AEROSOLES,cum,aerosol,,,no
+SUSPENSION PARA INHALACION,cum,suspension-para-inhalacion,,,no
+TABLETA CON CUBIERTA ENTERICA CON PELICULA,cum,tableta-con-cubierta-enterica-con-pelicula,,,no
+TABLETA DISPERSABLE,cum,tableta-dispersable,,,no
+SUSPENSION OFTALMICA,cum,suspension-oftalmica,,,no
+OVULO,cum,ovulo,,,no
+SUSPENSIONES,cum,suspension,generic,,no
+SOLUCION PARA INHALACION,cum,solucion-para-inhalacion,,,no
+EMULSION INYECTABLE,cum,emulsion-inyectable,,,no
+TABLETA CON CUBIERTA ENTERICA(GRAGEA),cum,tableta-con-cubierta-enterica,typo,Falta un espacio antes de (GRAGEA).,no
+GAS,cum,gas,,,no
+SOLUCION BUCAL,cum,solucion-bucal,,,no
+EMULSION (CHAMPOO),cum,emulsion-champu,typo,CHAMPOO por champú.,no
+POLVO LIOFILIZADO,cum,polvo-liofilizado,,,no
+TABLETA VAGINAL,cum,tableta-vaginal,,,no
+TRANSDERMICOS,cum,sistema-transdermico,,,no
+MEDICAMENTOS NO ESTERILES SOLIDOS - POLVOS Y GRANULADOS,cum,,groups,Nombra polvos y granulados.,no
+POLVO MEDICADO PARA USO TOPICO,cum,polvo-medicado-para-uso-topico,,,no
+POLVO PARA INHALACION,cum,polvo-para-inhalacion,,,no
+UNGUENTO OFTALMICO,cum,unguento-oftalmico,,,no
+TABLETA EFERVESCENTE,cum,tableta-efervescente,,,no
+SOLUCION ESTERIL PARA IRRIGACION,cum,solucion-esteril-para-irrigacion,,,no
+TABLETA DE LIBERACION RETARDADA,cum,tableta-de-liberacion-retardada,,,no
+SUPOSITORIO,cum,supositorio,,,no
+SUSPENSION NASAL,cum,suspension-nasal,,,no
+SOLUCION OTICA,cum,solucion-otica,,,no
+SOLUCIÓN PARA INFUSIÓN,cum,solucion-para-infusion,,,no
+TABLETA ORODISPERSABLE,cum,tableta-orodispersable,,,no
+CAPSULA CON CUBIERTA ENTERICA,cum,capsula-con-cubierta-enterica,,,no
+COMPRIMIDO,cum,tableta,synonym,,no
+POMADA,cum,pomada,,,no
+TABLETA CON RECUBRIMIENTO ENTÉRICO,cum,tableta-con-cubierta-enterica,synonym,Recubrimiento y cubierta dicen lo mismo.,no
+CREMAS. GELES. UNGUENTOS Y PASTAS,cum,,groups,"Nombra cremas, geles, ungüentos y pastas.",no
+ELIXIR,cum,elixir,,,no
+SISTEMAS DE LIBERACION,cum,sistema,generic,,no
+TABLETA BUCAL,cum,tableta-bucal,,,no
+EMULSIÓN,cum,emulsion,,,no
+POLVO PARA SOLUCIÓN INYECTABLE,cum,polvo-esteril-para-reconstituir-a-solucion-inyectable,synonym,,no
+SOLUCION BUCOFARINGUEA,cum,solucion-bucofaringea,typo,BUCOFARINGUEA por bucofaríngea.,no
+GRANULOS EFERVESCENTES,cum,granulado-efervescente,synonym,,no
+TABLETA SUBLINGUAL,cum,tableta-sublingual,,,no
+EMULSION ORAL,cum,emulsion-oral,,,no
+GEL ORAL,cum,gel-oral,,,no
+PASTA,cum,pasta,,,no
+POLVO,cum,polvo,,,no
+TABLETA DE LIBERACIÓN MODIFICADA,cum,tableta-de-liberacion-modificada,,,no
+JALEA,cum,jalea,,,no
+SUSPENSION TOPICA,cum,suspension-topica,,,no
+JABON LIQUIDO,cum,jabon-liquido,,,no
+GEL VAGINAL,cum,gel-vaginal,,,no
+SOLUCION PARA NEBULIZACION,cum,solucion-para-nebulizacion,,,no
+CAPSULA VAGINAL,cum,capsula-vaginal,,,no
+LIQUIDO ESTERIL PARA INYECCION (AGUA),cum,liquido-esteril-para-inyeccion-agua,,,no
+SOLUCION PARA USO TRANSDERMICO(PARCHE),cum,solucion-para-uso-transdermico-parche,typo,Falta un espacio antes de (PARCHE).,no
+GEL ESTERIL INTRAOCULAR,cum,gel-esteril-intraocular,,,no
+SISTEMA TRANSDÉRMICO DE LIBERACIÓN PROLONGADA (PARCHE),cum,sistema-transdermico-de-liberacion-prolongada-parche,,,no
+SOLUCION ESTERIL PARA DIÁLISIS PERITONEAL,cum,solucion-esteril-para-dialisis-peritoneal,,,no
+SUSPENSION OTICA,cum,suspension-otica,,,no
+IMPLANTE,cum,implante,,,no
+CAPSULAS DURAS Y BLANDAS,cum,capsula,groups,Nombra cápsulas duras y blandas.,no
+LAMINAS DISPERSABLES,cum,lamina-dispersable,,,no
+SUSPENSION PARA NEBULIZACION,cum,suspension-para-nebulizacion,,,no
+TINTURA TOPICA,cum,tintura-topica,,,no
+IMPLANTES Y SISTEMAS INTRAUTERINOS E INTRAOCULARES,cum,,groups,Nombra implantes y sistemas intrauterinos e intraoculares.,no
+LIQUIDO OLEOSO (ACEITE),cum,liquido-oleoso-aceite,,,no
+SOLUCION PARA ADMINISTRAR POR VIA RECTAL,cum,solucion-para-administrar-por-via-rectal,,,no
+UNGUENTO PROCTOLOGICO,cum,unguento-proctologico,,,no
+CÁPSULA BLANDA DE GELATINA CON CUBIERTA ENTÉRICA,cum,capsula-blanda-de-gelatina-con-cubierta-enterica,,,no
+PASTA DE JABON,cum,pasta-de-jabon,,,no
+SUSPENSION PARA ADMINISTRAR POR VIA RECTAL,cum,suspension-para-administrar-por-via-rectal,,,no
+ESPONJA MEDICADA,cum,esponja-medicada,,,no
+TINTURA ORAL,cum,tintura-oral,,,no
+SOLUCION PARA PRESERVACION DE ORGANOS EN TRANSPLANTES,cum,solucion-para-preservacion-de-organos-en-transplantes,,,no
+SOLUCIÓN SUBLINGUAL,cum,solucion-sublingual,,,no
+LIOFILIZADO ORAL DE DISPERSION RAPIDA,cum,liofilizado-oral-de-dispersion-rapida,,,no
+CÁPSULA BLANDA TWIST OFF,cum,capsula-blanda-twist-off,,,no
+UNGUENTO OFTÁLMICO,cum,unguento-oftalmico,,,no
+CONDON,cum,condon,,,no
+GOMAS,cum,goma-de-mascar,,El único registro con esta forma es una goma de mascar con nicotina.,no
+SISTEMAS,cum,sistema,generic,,no
+TABLETA MULTICAPAS,cum,tableta-multicapa,,,no
+Gas,circular_420_vocabulary,gas,,,no
+Solución,circular_420_vocabulary,solucion,,,no
+Solución para Inhaladores o Nebulizadores,circular_420_vocabulary,solucion-para-inhaladores-o-nebulizadores,,,no
+Espuma,circular_420_vocabulary,espuma,,,no
+Nebulizador y/o Aerosol con Dispositivo Mecánico para Administrar el Medicamento,circular_420_vocabulary,aerosol,,La circular la define como un producto presurizado que sale por una válvula.,no
+Suspensión,circular_420_vocabulary,suspension,,,no
+Suspensión para Nebulizador o Inhalador,circular_420_vocabulary,suspension-para-nebulizador-o-inhalador,,,no
+Supositorios,circular_420_vocabulary,supositorio,,,no
+Ovulos,circular_420_vocabulary,ovulo,,,no
+Gel,circular_420_vocabulary,gel,,,no
+Emulsión,circular_420_vocabulary,emulsion,,,no
+Polvos,circular_420_vocabulary,polvo,,,no
+Polvos efervescentes,circular_420_vocabulary,polvo-efervescente,,,no
+Granulado,circular_420_vocabulary,granulado,,,no
+Granulado Efervescente,circular_420_vocabulary,granulado-efervescente,,,no
+Tableta con o sin recubrimiento que no modifique la velocidad de liberación del fármaco,circular_420_vocabulary,tableta-con-o-sin-recubrimiento-que-no-modifique-la-velocidad-de-liberacion-del-farmaco,,,no
+Tableta de liberación retardada,circular_420_vocabulary,tableta-de-liberacion-retardada,,,no
+Tableta de liberación prolongada (sostenida),circular_420_vocabulary,tableta-de-liberacion-prolongada,,,no
+Tableta efervescente,circular_420_vocabulary,tableta-efervescente,,,no
+Tableta masticable,circular_420_vocabulary,tableta-masticable,,,no
+Tableta dispersable,circular_420_vocabulary,tableta-dispersable,,,no
+Tabletas orodispersables,circular_420_vocabulary,tableta-orodispersable,,,no
+Glóbulos,circular_420_vocabulary,globulo,,,no
+Cápsula Dura,circular_420_vocabulary,capsula-dura,,,no
+Cápsula de liberación retardada del fármaco.,circular_420_vocabulary,capsula-de-liberacion-retardada-del-farmaco,,,no
+Cápsula de Liberación Prolongada del Fármaco.,circular_420_vocabulary,capsula-de-liberacion-prolongada,,,no
+Cápsula blanda,circular_420_vocabulary,capsula-blanda,,,no
+Tiras,circular_420_vocabulary,tira,,,no
+Implantes,circular_420_vocabulary,implante,,,no
+Sistemas,circular_420_vocabulary,sistema,,,no
+GASES,circular_420_codes,gas,,,no
+SOLUCIONES PARA NEBULIZADORES O INHALADORES,circular_420_codes,solucion-para-inhaladores-o-nebulizadores,,,no
+TINTURAS,circular_420_codes,tintura,,,no
+SOLUCIONES,circular_420_codes,solucion,,,no
+ESPUMAS,circular_420_codes,espuma,,,no
+MEDICAMENTOS CON DISPOSITIVO MECANICO PARA ADMINISTRAR EL PRINCIPIO ACTIVO (AEROSOL Y/O NEBULIZADOR),circular_420_codes,aerosol,,,no
+SUSPENSIONES PARA NEBULIZADORES O INHALADORES,circular_420_codes,suspension-para-nebulizador-o-inhalador,,,no
+SUSPENSIONES,circular_420_codes,suspension,,,no
+SUPOSITORIOS,circular_420_codes,supositorio,,,no
+OVULOS,circular_420_codes,ovulo,,,no
+GELES,circular_420_codes,gel,,,no
+EMULSIONES,circular_420_codes,emulsion,,,no
+POLVOS,circular_420_codes,polvo,,,no
+POLVOS EFERVECENTES,circular_420_codes,polvo-efervescente,typo,EFERVECENTES por efervescentes.,no
+GRANULADOS,circular_420_codes,granulado,,,no
+GRANULADOS EFERVECENTES,circular_420_codes,granulado-efervescente,typo,EFERVECENTES por efervescentes.,no
+TABLETAS CON O SIN RECUBRIMIENTO QUE NO MODIFIQUEN LA LIBERACIÓN DEL FARMACO,circular_420_codes,tableta-con-o-sin-recubrimiento-que-no-modifique-la-velocidad-de-liberacion-del-farmaco,,,no
+TABLETAS DE LIBERACION RETARDADA,circular_420_codes,tableta-de-liberacion-retardada,,,no
+TABLETAS DE LIBERACION SOSTENIDA,circular_420_codes,tableta-de-liberacion-prolongada,synonym,La circular da sostenida como otro nombre de prolongada.,no
+TABLETA EFERVECENTE,circular_420_codes,tableta-efervescente,typo,EFERVECENTE por efervescente.,no
+TABLETA MASTICABLE,circular_420_codes,tableta-masticable,,,no
+TABLETA DISPERSABLE,circular_420_codes,tableta-dispersable,,,no
+TABLETA ORODISPERSABLE,circular_420_codes,tableta-orodispersable,,,no
+GLOBULOS,circular_420_codes,globulo,,,no
+CAPSULA DURA,circular_420_codes,capsula-dura,,,no
+CAPSULA DE LIBERACION RETARDADA,circular_420_codes,capsula-de-liberacion-retardada-del-farmaco,,,no
+CAPSULAS DE LIBERACION PROLONGADA,circular_420_codes,capsula-de-liberacion-prolongada,,,no
+CAPSULA BLANDA,circular_420_codes,capsula-blanda,,,no
+TIRAS,circular_420_codes,tira,,,no
+IMPLANTES,circular_420_codes,implante,,,no
+S. ANILLOS VAGINALES,circular_420_codes,anillo-vaginal,,S. parece abreviar sistemas.,no
+SISTEMA OCULAR,circular_420_codes,sistema-ocular,,,no
+SISTEMAS TRANSDERMICO,circular_420_codes,sistema-transdermico,typo,SISTEMAS TRANSDERMICO no concuerda en número.,no
+S. DISPOSITIVOS INTRAUTERINOS,circular_420_codes,dispositivo-intrauterino,,S. parece abreviar sistemas.,no

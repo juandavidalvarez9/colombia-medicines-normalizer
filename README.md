@@ -26,6 +26,12 @@ records the address, time and SHA-256 of each download. The
 `uv run colnorm sources --check` downloads the sources again and says which
 lists changed.
 
+From the four lists, the package builds one list of 234 dosage forms. Each
+form says which sources list it, its code in Circular 420 and how it relates
+to the FDA's terms. Each text that INVIMA writes for a form, in the CUM or in
+the circular, leads to its form, with a flag when it is misspelled, generic
+or names several forms. The list is a proposal: no row is reviewed yet.
+
 ## Quick start
 
 You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 or newer
@@ -54,8 +60,11 @@ Windows with Python 3.12, 3.13 and 3.14.
 <!-- What this product does not do, and where it can be wrong. -->
 
 - It does not normalize descriptions yet.
-- The lists keep each source as published, errors included. They are not
-  joined into one list of forms yet.
+- The source lists keep each source as published, errors included.
+- No row of the list of forms is reviewed yet. Each relation to the FDA and
+  each code of the circular is a proposal.
+- The list of forms follows what each text of the CUM says, not the
+  products filed under it.
 - The definitions of the circular are not copied: the page carries a
   copyright notice.
 

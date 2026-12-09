@@ -1,0 +1,235 @@
+id,name,name_source,sources,circular_420_code,fda_codes,fda_terms,fda_relation,note,reviewed
+tableta,Tableta,cum,cum+fda,TN,C42998,TABLET,exact,,no
+tableta-recubierta,Tableta recubierta,cum,cum+fda,TN,C42897,"TABLET, COATED",exact,,no
+tableta-cubierta-con-pelicula,Tableta cubierta con película,cum,cum+fda,TN,C42931,"TABLET, FILM COATED",exact,,no
+tableta-con-o-sin-recubrimiento-que-no-modifique-la-velocidad-de-liberacion-del-farmaco,Tableta con o sin recubrimiento que no modifique la velocidad de liberación del fármaco,circular_420,circular_420,TN,C42998,TABLET,fda_broader,,no
+tableta-de-liberacion-prolongada,Tableta de liberación prolongada,cum,cum+circular_420+fda,TS,C42927,"TABLET, EXTENDED RELEASE",exact,,no
+tableta-de-liberacion-retardada,Tableta de liberación retardada,cum,cum+circular_420+fda,TR,C42905,"TABLET, DELAYED RELEASE",exact,,no
+tableta-con-cubierta-enterica,Tableta con cubierta entérica,cum,cum,TR,C42905,"TABLET, DELAYED RELEASE",fda_broader,,no
+tableta-con-cubierta-enterica-con-pelicula,Tableta con cubierta entérica con película,cum,cum,TR,C42905,"TABLET, DELAYED RELEASE",fda_broader,,no
+tableta-de-liberacion-modificada,Tableta de liberación modificada,cum,cum,,C42905 C42927,"TABLET, DELAYED RELEASE; TABLET, EXTENDED RELEASE",fda_narrower,Puede ser de liberación retardada (TR) o prolongada (TS).,no
+tableta-masticable,Tableta masticable,cum,cum+circular_420+fda,TM,C42893,"TABLET, CHEWABLE",exact,,no
+tableta-efervescente,Tableta efervescente,cum,cum+circular_420+fda,TE,C42910,"TABLET, EFFERVESCENT",exact,,no
+tableta-dispersable,Tableta dispersable,cum,cum+circular_420+fda,TD,C61005,"TABLET, FOR SUSPENSION",exact,"La FDA la llama TABLET, FOR SUSPENSION; antes la llamaba dispersable.",no
+tableta-orodispersable,Tableta orodispersable,cum,cum+circular_420+fda,TO,C42999,"TABLET, ORALLY DISINTEGRATING",exact,,no
+tableta-multicapa,Tableta multicapa,cum,cum+fda,TN,C42964,"TABLET, MULTILAYER",exact,,no
+tableta-vaginal,Tableta vaginal,cum,cum,TN,C42998,TABLET,fda_broader,,no
+tableta-bucal,Tableta bucal,cum,cum,TN,C42998,TABLET,fda_broader,,no
+tableta-sublingual,Tableta sublingual,cum,cum,TN,C42998,TABLET,fda_broader,,no
+liofilizado-oral-de-dispersion-rapida,Liofilizado oral de dispersión rápida,cum,cum,,C42999,"TABLET, ORALLY DISINTEGRATING",fda_broader,La Circular 420 no tiene un código para esta forma.,no
+capsula,Cápsula,fda,cum+fda,,C25158,CAPSULE,exact,La Circular 420 separa la cápsula dura (CD) de la blanda (CB).,no
+capsula-dura,Cápsula dura,cum,cum+circular_420,CD,C25158,CAPSULE,fda_broader,,no
+capsula-blanda,Cápsula blanda,cum,cum+circular_420,CB,C25158,CAPSULE,fda_broader,,no
+capsula-blanda-twist-off,Cápsula blanda twist off,cum,cum,CB,C25158,CAPSULE,fda_broader,,no
+capsula-de-liberacion-prolongada,Cápsula de liberación prolongada,cum,cum+circular_420+fda,CM,C42916,"CAPSULE, EXTENDED RELEASE",exact,,no
+capsula-de-liberacion-retardada-del-farmaco,Cápsula de liberación retardada del fármaco,circular_420,circular_420+fda,CE,C42902,"CAPSULE, DELAYED RELEASE",exact,,no
+capsula-con-cubierta-enterica,Cápsula con cubierta entérica,cum,cum,CE,C42902,"CAPSULE, DELAYED RELEASE",fda_broader,,no
+capsula-blanda-de-gelatina-con-cubierta-enterica,Cápsula blanda de gelatina con cubierta entérica,cum,cum,CE,C42902,"CAPSULE, DELAYED RELEASE",fda_broader,,no
+capsula-vaginal,Cápsula vaginal,cum,cum,,C25158,CAPSULE,fda_broader,"La Circular 420 separa la cápsula dura (CD) de la blanda (CB), y el CUM no dice cuál es.",no
+inyectable,Inyectable,cum,cum+fda,,C42946,INJECTION,exact,"Puede ser solución, suspensión, emulsión o polvo. La Circular 420 no tiene un código para esta forma.",no
+solucion-inyectable,Solución inyectable,cum,cum+fda,SH,C42945,"INJECTION, SOLUTION",exact,,no
+solucion-para-infusion,Solución para infusión,cum,cum,SH,C42945,"INJECTION, SOLUTION",fda_broader,,no
+solucion-concentrada-para-infusion,Solución concentrada para infusión,cum,cum+fda,SH,C42899,"INJECTION, SOLUTION, CONCENTRATE",exact,,no
+suspension-inyectable,Suspensión inyectable,cum,cum+fda,SS,C42995,"INJECTION, SUSPENSION",exact,,no
+emulsion-inyectable,Emulsión inyectable,cum,cum+fda,EM,C42914,"INJECTION, EMULSION",exact,,no
+polvo-liofilizado-para-reconstituir-a-solucion-inyectable,Polvo liofilizado para reconstituir a solución inyectable,cum,cum+fda,PO,C42957,"INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",exact,,no
+polvo-esteril-para-reconstituir-a-solucion-inyectable,Polvo estéril para reconstituir a solución inyectable,cum,cum+fda,PO,C42974,"INJECTION, POWDER, FOR SOLUTION",exact,,no
+polvo-esteril-para-reconstituir-a-suspension-inyectable,Polvo estéril para reconstituir a suspensión inyectable,cum,cum+fda,PO,C42976,"INJECTION, POWDER, FOR SUSPENSION",exact,,no
+liquido-esteril-para-inyeccion-agua,Líquido estéril para inyección (agua),cum,cum,,C42946,INJECTION,fda_broader,"Agua estéril, sin principio activo. La Circular 420 no tiene un código para esta forma.",no
+solucion,Solución,circular_420,circular_420+fda,SH,C42986,SOLUTION,exact,,no
+solucion-oral,Solución oral,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+jarabe,Jarabe,cum,cum+fda,SH,C42996,SYRUP,exact,,no
+elixir,Elixir,cum,cum+fda,SH,C42912,ELIXIR,exact,,no
+suspension,Suspensión,cum,cum+circular_420+fda,SS,C42994,SUSPENSION,exact,,no
+suspension-oral,Suspensión oral,cum,cum,SS,C42994,SUSPENSION,fda_broader,,no
+emulsion,Emulsión,cum,cum+circular_420+fda,EM,C42913,EMULSION,exact,,no
+emulsion-oral,Emulsión oral,cum,cum,EM,C42913,EMULSION,fda_broader,,no
+polvo-para-reconstituir-a-suspension-oral,Polvo para reconstituir a suspensión oral,cum,cum,PO,C42975,"POWDER, FOR SUSPENSION",fda_broader,,no
+polvo-para-reconstituir-a-solucion-oral,Polvo para reconstituir a solución oral,cum,cum,PO,C42973,"POWDER, FOR SOLUTION",fda_broader,,no
+tintura,Tintura,circular_420,circular_420+fda,ST,C43000,TINCTURE,exact,,no
+tintura-oral,Tintura oral,cum,cum,ST,C43000,TINCTURE,fda_broader,,no
+tintura-topica,Tintura tópica,cum,cum,ST,C43000,TINCTURE,fda_broader,,no
+liquido-oleoso-aceite,Líquido oleoso (aceite),cum,cum+fda,,C42965,OIL,exact,La Circular 420 no tiene un código para esta forma.,no
+solucion-oftalmica,Solución oftálmica,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+suspension-oftalmica,Suspensión oftálmica,cum,cum,SS,C42994,SUSPENSION,fda_broader,,no
+solucion-otica,Solución ótica,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+suspension-otica,Suspensión ótica,cum,cum,SS,C42994,SUSPENSION,fda_broader,,no
+solucion-nasal,Solución nasal,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+suspension-nasal,Suspensión nasal,cum,cum,SS,C42994,SUSPENSION,fda_broader,,no
+solucion-bucal,Solución bucal,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+solucion-bucofaringea,Solución bucofaríngea,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+solucion-sublingual,Solución sublingual,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+solucion-topica,Solución tópica,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+suspension-topica,Suspensión tópica,cum,cum,SS,C42994,SUSPENSION,fda_broader,,no
+solucion-esteril-para-irrigacion,Solución estéril para irrigación,cum,cum+fda,SH,C42947,IRRIGANT,exact,,no
+solucion-esteril-para-dialisis-peritoneal,Solución estéril para diálisis peritoneal,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+solucion-para-preservacion-de-organos-en-transplantes,Solución para preservación de órganos en transplantes,cum,cum,SH,C42986,SOLUTION,fda_broader,,no
+solucion-para-administrar-por-via-rectal,Solución para administrar por vía rectal,cum,cum,SH,C42915,ENEMA,fda_broader,,no
+suspension-para-administrar-por-via-rectal,Suspensión para administrar por vía rectal,cum,cum,SS,C42915,ENEMA,fda_broader,,no
+aerosol,Aerosol,cum,cum+circular_420+fda,NB,C42887,AEROSOL,exact,"La Circular 420 la define como un producto presurizado que sale por una válvula, y da aerosoles como sinónimo.",no
+solucion-para-inhaladores-o-nebulizadores,Solución para inhaladores o nebulizadores,circular_420,circular_420,SN,C42986,SOLUTION,fda_broader,,no
+solucion-para-inhalacion,Solución para inhalación,cum,cum,SN,C42986,SOLUTION,fda_broader,,no
+solucion-para-nebulizacion,Solución para nebulización,cum,cum,SN,C42986,SOLUTION,fda_broader,,no
+suspension-para-nebulizador-o-inhalador,Suspensión para nebulizador o inhalador,circular_420,circular_420,SI,C42994,SUSPENSION,fda_broader,,no
+suspension-para-inhalacion,Suspensión para inhalación,cum,cum,SI,C42994,SUSPENSION,fda_broader,,no
+suspension-para-nebulizacion,Suspensión para nebulización,cum,cum,SI,C42994,SUSPENSION,fda_broader,,no
+polvo-para-inhalacion,Polvo para inhalación,cum,cum,PO,C42972,POWDER,fda_broader,,no
+gas,Gas,cum,cum+circular_420+fda,GA,C42933,GAS,exact,,no
+polvo,Polvo,cum,cum+circular_420+fda,PO,C42972,POWDER,exact,,no
+polvo-efervescente,Polvo efervescente,circular_420,circular_420+fda,PE,C64884,"POWDER, EFFERVESCENT",exact,,no
+polvo-liofilizado,Polvo liofilizado,cum,cum+fda,PO,C87541,"POWDER, LYOPHILIZED",exact,,no
+polvo-medicado-para-uso-topico,Polvo medicado para uso tópico,cum,cum,PO,C42972,POWDER,fda_broader,,no
+granulado,Granulado,circular_420,cum+circular_420+fda,GN,C42938,GRANULE,exact,,no
+granulado-efervescente,Granulado efervescente,circular_420,cum+circular_420+fda,GE,C42909,"GRANULE, EFFERVESCENT",exact,,no
+globulo,Glóbulo,circular_420,circular_420+fda,GB,C42937,GLOBULE,exact,,no
+goma-de-mascar,Goma de mascar,fda,cum+fda,,C42894,"GUM, CHEWING",exact,En el CUM se escribe GOMAS. La Circular 420 no tiene un código para esta forma.,no
+crema-topica,Crema tópica,cum,cum,EM,C28944,CREAM,fda_broader,,no
+crema-vaginal,Crema vaginal,cum,cum,EM,C28944,CREAM,fda_broader,,no
+pomada,Pomada,cum,cum+fda,EM,C42966,OINTMENT,exact,,no
+unguento-topico,Ungüento tópico,cum,cum,EM,C42966,OINTMENT,fda_broader,,no
+unguento-oftalmico,Ungüento oftálmico,cum,cum,EM,C42966,OINTMENT,fda_broader,,no
+unguento-proctologico,Ungüento proctológico,cum,cum,EM,C42966,OINTMENT,fda_broader,,no
+pasta,Pasta,cum,cum+fda,EM,C42967,PASTE,exact,,no
+gel,Gel,circular_420,circular_420+fda,GS,C42934,GEL,exact,,no
+gel-topico,Gel tópico,cum,cum,GS,C42934,GEL,fda_broader,,no
+gel-oral,Gel oral,cum,cum,GS,C42934,GEL,fda_broader,,no
+gel-vaginal,Gel vaginal,cum,cum,GS,C42934,GEL,fda_broader,,no
+gel-esteril-intraocular,Gel estéril intraocular,cum,cum,GS,C42934,GEL,fda_broader,,no
+jalea,Jalea,cum,cum+fda,GS,C42948,JELLY,exact,La Circular 420 da jaleas como sinónimo de gel.,no
+locion,Loción,cum,cum+fda,SS,C29167,LOTION,exact,La Circular 420 da loción como sinónimo de suspensión tópica.,no
+espuma,Espuma,circular_420,circular_420+fda,GL,C42888,"AEROSOL, FOAM",exact,La Circular 420 la define como un producto presurizado.,no
+emulsion-champu,Emulsión (champú),cum,cum,EM,C42981,SHAMPOO,fda_broader,,no
+jabon-liquido,Jabón líquido,cum,cum,,C42983,SOAP,fda_broader,La Circular 420 no tiene un código para esta forma.,no
+pasta-de-jabon,Pasta de jabón,cum,cum,,C42983,SOAP,fda_broader,La Circular 420 no tiene un código para esta forma.,no
+supositorio,Supositorio,cum,cum+circular_420+fda,MS,C42993,SUPPOSITORY,exact,,no
+ovulo,Óvulo,cum,cum+circular_420,MO,C42993,SUPPOSITORY,fda_broader,,no
+sistema,Sistema,cum,cum+circular_420+fda,,C17423,DRUG DELIVERY SYSTEM,exact,"La Circular 420 tiene un código por cada tipo de sistema: DV, DO, DD y DI.",no
+sistema-transdermico,Sistema transdérmico,circular_420,cum+circular_420,DD,C42968,PATCH,fda_broader,,no
+sistema-transdermico-de-liberacion-prolongada-parche,Sistema transdérmico de liberación prolongada (parche),cum,cum,DD,C42923,"PATCH, EXTENDED RELEASE",fda_broader,,no
+solucion-para-uso-transdermico-parche,Solución para uso transdérmico (parche),cum,cum,DD,C42968,PATCH,fda_broader,Los productos del CUM con esta forma son parches.,no
+anillo-vaginal,Anillo vaginal,circular_420,circular_420,DV,C60988,RING,fda_broader,,no
+sistema-ocular,Sistema ocular,circular_420,circular_420,DO,C17423,DRUG DELIVERY SYSTEM,fda_broader,,no
+dispositivo-intrauterino,Dispositivo intrauterino,circular_420,circular_420+fda,DI,C47915,INTRAUTERINE DEVICE,exact,,no
+implante,Implante,cum,cum+circular_420+fda,IP,C42942,IMPLANT,exact,,no
+tira,Tira,circular_420,circular_420+fda,TI,C47914,STRIP,exact,,no
+lamina-dispersable,Lámina dispersable,cum,cum,TI,C42932,FILM,fda_broader,,no
+esponja-medicada,Esponja medicada,cum,cum+fda,,C47912,SPONGE,exact,La Circular 420 no tiene un código para esta forma.,no
+condon,Condón,cum,cum,,,,none,La FDA no tiene una forma farmacéutica para él. La Circular 420 no tiene un código para esta forma.,no
+aerosol-dosificador,Aerosol dosificador,fda,fda,,C42960,"AEROSOL, METERED",exact,,no
+aerosol-en-polvo,Aerosol en polvo,fda,fda,,C42971,"AEROSOL, POWDER",exact,,no
+aerosol-en-spray,Aerosol en spray,fda,fda,,C42889,"AEROSOL, SPRAY",exact,,no
+barra-masticable,Barra masticable,fda,fda,,C42892,"BAR, CHEWABLE",exact,,no
+perla,Perla,fda,fda,,C42890,BEAD,exact,,no
+capsula-recubierta,Cápsula recubierta,fda,fda,,C42895,"CAPSULE, COATED",exact,,no
+capsula-con-microgranulos-recubiertos,Cápsula con microgránulos recubiertos,fda,fda,,C42896,"CAPSULE, COATED PELLETS",exact,,no
+capsula-recubierta-de-liberacion-prolongada,Cápsula recubierta de liberación prolongada,fda,fda,,C42917,"CAPSULE, COATED, EXTENDED RELEASE",exact,,no
+capsula-con-microgranulos-de-liberacion-retardada,Cápsula con microgránulos de liberación retardada,fda,fda,,C42904,"CAPSULE, DELAYED RELEASE PELLETS",exact,,no
+capsula-cubierta-con-pelicula-de-liberacion-prolongada,Cápsula cubierta con película de liberación prolongada,fda,fda,,C42928,"CAPSULE, FILM COATED, EXTENDED RELEASE",exact,,no
+capsula-recubierta-de-gelatina,Cápsula recubierta de gelatina,fda,fda,,C42936,"CAPSULE, GELATIN COATED",exact,,no
+capsula-llena-de-liquido,Cápsula llena de líquido,fda,fda,,C42954,"CAPSULE, LIQUID FILLED",exact,,no
+lamina-celular,Lámina celular,fda,fda,,C100103,CELLULAR SHEET,exact,,no
+pano,Paño,fda,fda,,C60884,CLOTH,exact,,no
+concentrado,Concentrado,fda,fda,,C60891,CONCENTRATE,exact,,no
+crema,Crema,fda,fda,,C28944,CREAM,exact,,no
+crema-aumentada,Crema aumentada,fda,fda,,C60897,"CREAM, AUGMENTED",exact,,no
+cristal,Cristal,fda,fda,,C42901,CRYSTAL,exact,,no
+gel-masticable,Gel masticable,fda,fda,,C134876,Chewable Gel,exact,,no
+disco,Disco,fda,fda,,C43525,DISC,exact,,no
+ducha-vaginal,Ducha vaginal,fda,fda,,C42679,DOUCHE,exact,,no
+aposito,Apósito,fda,fda,,C42763,DRESSING,exact,,no
+lente-de-contacto-que-libera-el-farmaco,Lente de contacto que libera el fármaco,fda,fda,,C185352,Drug-eluting Contact Lens,exact,,no
+enema,Enema,fda,fda,,C42915,ENEMA,exact,,no
+extracto,Extracto,fda,fda,,C42929,EXTRACT,exact,,no
+fibra-de-liberacion-prolongada,Fibra de liberación prolongada,fda,fda,,C60926,"FIBER, EXTENDED RELEASE",exact,,no
+lamina,Lámina,fda,fda,,C42932,FILM,exact,,no
+lamina-de-liberacion-prolongada,Lámina de liberación prolongada,fda,fda,,C42920,"FILM, EXTENDED RELEASE",exact,,no
+lamina-soluble,Lámina soluble,fda,fda,,C42984,"FILM, SOLUBLE",exact,,no
+para-solucion,Para solución,fda,fda,,C60927,FOR SOLUTION,exact,,no
+para-suspension,Para suspensión,fda,fda,,C60928,FOR SUSPENSION,exact,,no
+para-suspension-de-liberacion-prolongada,Para suspensión de liberación prolongada,fda,fda,,C60929,"FOR SUSPENSION, EXTENDED RELEASE",exact,,no
+gel-dental,Gel dental,fda,fda,,C42906,"GEL, DENTIFRICE",exact,,no
+gel-dosificado,Gel dosificado,fda,fda,,C60930,"GEL, METERED",exact,,no
+granulado-para-suspension-de-liberacion-retardada,Granulado para suspensión de liberación retardada,fda,fda,,C87540,"GRANULE FOR SUSPENSION, DELAYED RELEASE",exact,,no
+granulado-de-liberacion-retardada,Granulado de liberación retardada,fda,fda,,C42903,"GRANULE, DELAYED RELEASE",exact,,no
+granulado-de-liberacion-prolongada,Granulado de liberación prolongada,fda,fda,,C69067,"GRANULE, EXTENDED RELEASE",exact,,no
+granulado-para-solucion,Granulado para solución,fda,fda,,C42939,"GRANULE, FOR SOLUTION",exact,,no
+granulado-para-suspension,Granulado para suspensión,fda,fda,,C42940,"GRANULE, FOR SUSPENSION",exact,,no
+granulado-para-suspension-de-liberacion-prolongada,Granulado para suspensión de liberación prolongada,fda,fda,,C42921,"GRANULE, FOR SUSPENSION, EXTENDED RELEASE",exact,,no
+inhalante,Inhalante,fda,fda,,C42944,INHALANT,exact,,no
+espuma-inyectable,Espuma inyectable,fda,fda,,C113106,INJECTABLE FOAM,exact,,no
+inyectable-liposomal,Inyectable liposomal,fda,fda,,C60931,"INJECTABLE, LIPOSOMAL",exact,,no
+inyectable-de-complejo-lipidico,Inyectable de complejo lipídico,fda,fda,,C42950,"INJECTION, LIPID COMPLEX",exact,,no
+polvo-para-suspension-inyectable-de-liberacion-prolongada,Polvo para suspensión inyectable de liberación prolongada,fda,fda,,C42977,"INJECTION, POWDER, FOR SUSPENSION, EXTENDED RELEASE",exact,,no
+polvo-liofilizado-para-suspension-liposomal-inyectable,Polvo liofilizado para suspensión liposomal inyectable,fda,fda,,C42959,"INJECTION, POWDER, LYOPHILIZED, FOR LIPOSOMAL SUSPENSION",exact,,no
+polvo-liofilizado-para-suspension-inyectable,Polvo liofilizado para suspensión inyectable,fda,fda,,C42958,"INJECTION, POWDER, LYOPHILIZED, FOR SUSPENSION",exact,,no
+polvo-liofilizado-para-suspension-inyectable-de-liberacion-prolongada,Polvo liofilizado para suspensión inyectable de liberación prolongada,fda,fda,,C42956,"INJECTION, POWDER, LYOPHILIZED, FOR SUSPENSION, EXTENDED RELEASE",exact,,no
+suspension-inyectable-de-liberacion-prolongada,Suspensión inyectable de liberación prolongada,fda,fda,,C42926,"INJECTION, SUSPENSION, EXTENDED RELEASE",exact,,no
+suspension-inyectable-liposomal,Suspensión inyectable liposomal,fda,fda,,C42951,"INJECTION, SUSPENSION, LIPOSOMAL",exact,,no
+suspension-inyectable-sonicada,Suspensión inyectable sonicada,fda,fda,,C42988,"INJECTION, SUSPENSION, SONICATED",exact,,no
+inserto,Inserto,fda,fda,,C60933,INSERT,exact,,no
+inserto-de-liberacion-prolongada,Inserto de liberación prolongada,fda,fda,,C42922,"INSERT, EXTENDED RELEASE",exact,,no
+intracameral,Intracameral,fda,fda,,C64984,INTRACAMERAL,exact,"Es una vía de administración, no una forma.",no
+dispositivo-intrarruminal-de-liberacion-prolongada,Dispositivo intrarruminal de liberación prolongada,fda,fda,,C87538,"INTRARUMINAL DEVICE, EXTENDED RELEASE",exact,,no
+kit,Kit,fda,fda,,C47916,KIT,exact,,no
+linimento,Linimento,fda,fda,,C42949,LINIMENT,exact,,no
+barra-labial,Barra labial,fda,fda,,C42952,LIPSTICK,exact,,no
+liquido,Líquido,fda,fda,,C42953,LIQUID,exact,,no
+liquido-de-liberacion-prolongada,Líquido de liberación prolongada,fda,fda,,C60934,"LIQUID, EXTENDED RELEASE",exact,,no
+locion-aumentada,Loción aumentada,fda,fda,,C60957,"LOTION, AUGMENTED",exact,,no
+locion-champu,Loción/champú,fda,fda,,C60958,LOTION/SHAMPOO,exact,,no
+pastilla-para-chupar,Pastilla para chupar,fda,fda,,C42955,LOZENGE,exact,,no
+enjuague-bucal,Enjuague bucal,fda,fda,,C29269,MOUTHWASH,exact,,no
+no-aplica,No aplica,fda,fda,,C48624,NOT APPLICABLE,exact,No es una forma farmacéutica.,no
+pomada-aumentada,Pomada aumentada,fda,fda,,C60984,"OINTMENT, AUGMENTED",exact,,no
+pasta-dental,Pasta dental,fda,fda,,C42907,"PASTE, DENTIFRICE",exact,,no
+pastilla,Pastilla,fda,fda,,C60985,PASTILLE,exact,,no
+parche,Parche,fda,fda,,C42968,PATCH,exact,,no
+parche-de-liberacion-prolongada,Parche de liberación prolongada,fda,fda,,C42923,"PATCH, EXTENDED RELEASE",exact,,no
+parche-de-liberacion-prolongada-controlado-electricamente,Parche de liberación prolongada controlado eléctricamente,fda,fda,,C42911,"PATCH, EXTENDED RELEASE, ELECTRICALLY CONTROLLED",exact,,no
+microgranulo,Microgránulo,fda,fda,,C42969,PELLET,exact,,no
+microgranulo-implantable,Microgránulo implantable,fda,fda,,C42943,"PELLET, IMPLANTABLE",exact,,no
+microgranulos-recubiertos-de-liberacion-prolongada,Microgránulos recubiertos de liberación prolongada,fda,fda,,C42918,"PELLETS, COATED, EXTENDED RELEASE",exact,,no
+colgante,Colgante,fda,fda,,C87542,PENDANT,exact,,no
+pildora,Píldora,fda,fda,,C25394,PILL,exact,,no
+emplasto,Emplasto,fda,fda,,C42970,PLASTER,exact,,no
+cataplasma,Cataplasma,fda,fda,,C47913,POULTICE,exact,,no
+polvo-dental,Polvo dental,fda,fda,,C42908,"POWDER, DENTIFRICE",exact,,no
+polvo-para-solucion,Polvo para solución,fda,fda,,C42973,"POWDER, FOR SOLUTION",exact,,no
+polvo-para-suspension,Polvo para suspensión,fda,fda,,C42975,"POWDER, FOR SUSPENSION",exact,,no
+polvo-dosificado,Polvo dosificado,fda,fda,,C42961,"POWDER, METERED",exact,,no
+anillo,Anillo,fda,fda,,C60988,RING,exact,,no
+enjuague,Enjuague,fda,fda,,C42979,RINSE,exact,,no
+balsamo,Bálsamo,fda,fda,,C42980,SALVE,exact,,no
+champu,Champú,fda,fda,,C42981,SHAMPOO,exact,,no
+champu-en-suspension,Champú en suspensión,fda,fda,,C42982,"SHAMPOO, SUSPENSION",exact,,no
+papel-fumigeno,Papel fumígeno,fda,fda,,C87537,SMOKE PAPER,exact,,no
+varilla-fumigena,Varilla fumígena,fda,fda,,C87536,SMOKE STICK,exact,,no
+jabon,Jabón,fda,fda,,C42983,SOAP,exact,,no
+solucion-concentrada,Solución concentrada,fda,fda,,C42898,"SOLUTION, CONCENTRATE",exact,,no
+solucion-para-granizado,Solución para granizado,fda,fda,,C42987,"SOLUTION, FOR SLUSH",exact,,no
+solucion-formadora-de-gel-de-liberacion-prolongada,Solución formadora de gel de liberación prolongada,fda,fda,,C42935,"SOLUTION, GEL FORMING, EXTENDED RELEASE",exact,,no
+solucion-formadora-de-gel-gotas,Solución formadora de gel/gotas,fda,fda,,C60994,"SOLUTION, GEL FORMING/DROPS",exact,,no
+solucion-gotas,Solución/gotas,fda,fda,,C60992,SOLUTION/DROPS,exact,,no
+spray,Spray,fda,fda,,C42989,SPRAY,exact,,no
+spray-dosificador,Spray dosificador,fda,fda,,C42962,"SPRAY, METERED",exact,,no
+spray-en-suspension,Spray en suspensión,fda,fda,,C42990,"SPRAY, SUSPENSION",exact,,no
+barra,Barra,fda,fda,,C42991,STICK,exact,,no
+supositorio-de-liberacion-prolongada,Supositorio de liberación prolongada,fda,fda,,C42924,"SUPPOSITORY, EXTENDED RELEASE",exact,,no
+suspension-de-liberacion-prolongada,Suspensión de liberación prolongada,fda,fda,,C42925,"SUSPENSION, EXTENDED RELEASE",exact,,no
+suspension-gotas,Suspensión/gotas,fda,fda,,C60995,SUSPENSION/DROPS,exact,,no
+hisopo,Hisopo,fda,fda,,C47898,SWAB,exact,,no
+tableta-masticable-de-liberacion-prolongada,Tableta masticable de liberación prolongada,fda,fda,,C124794,"TABLET, CHEWABLE, EXTENDED RELEASE",exact,,no
+tableta-con-particulas-recubiertas,Tableta con partículas recubiertas,fda,fda,,C60997,"TABLET, COATED PARTICLES",exact,,no
+tableta-con-particulas-de-liberacion-retardada,Tableta con partículas de liberación retardada,fda,fda,,C42997,"TABLET, DELAYED RELEASE PARTICLES",exact,,no
+tableta-cubierta-con-pelicula-de-liberacion-prolongada,Tableta cubierta con película de liberación prolongada,fda,fda,,C42930,"TABLET, FILM COATED, EXTENDED RELEASE",exact,,no
+tableta-para-solucion,Tableta para solución,fda,fda,,C61004,"TABLET, FOR SOLUTION",exact,,no
+tableta-multicapa-de-liberacion-prolongada,Tableta multicapa de liberación prolongada,fda,fda,,C42963,"TABLET, MULTILAYER, EXTENDED RELEASE",exact,,no
+tableta-orodispersable-de-liberacion-retardada,Tableta orodispersable de liberación retardada,fda,fda,,C61006,"TABLET, ORALLY DISINTEGRATING, DELAYED RELEASE",exact,,no
+tableta-soluble,Tableta soluble,fda,fda,,C42985,"TABLET, SOLUBLE",exact,,no
+tableta-recubierta-con-azucar,Tableta recubierta con azúcar,fda,fda,,C42992,"TABLET, SUGAR COATED",exact,,no
+arete,Arete,fda,fda,,C87539,TAG,exact,El NCI da ear tag (arete) como término relacionado.,no
+tampon,Tampón,fda,fda,,C47892,TAMPON,exact,,no
+cinta,Cinta,fda,fda,,C47897,TAPE,exact,,no
+trocisco,Trocisco,fda,fda,,C43001,TROCHE,exact,,no
+tableta-con-sensor,Tableta con sensor,fda,fda,,C147579,Tablet with Sensor,exact,,no
+oblea,Oblea,fda,fda,,C43003,WAFER,exact,,no
