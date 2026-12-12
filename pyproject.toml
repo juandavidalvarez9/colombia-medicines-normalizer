@@ -22,6 +22,7 @@ dev = [
     "poethepoet>=0.49.0",
     "pytest>=9.0",
     "ruff>=0.17.6",
+    "ucumvert>=0.3.3",
 ]
 
 [build-system]
@@ -55,6 +56,11 @@ select = [
 strict = true
 files = ["src", "tests"]
 warn_unreachable = true
+
+# ucumvert checks the UCUM codes in the tests and ships no type hints.
+[[tool.mypy.overrides]]
+module = ["ucumvert"]
+ignore_missing_imports = true
 
 [tool.coverage.run]
 branch = true

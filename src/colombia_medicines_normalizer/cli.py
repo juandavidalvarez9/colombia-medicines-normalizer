@@ -20,10 +20,11 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", title="commands")
     sources_parser = commands.add_parser(
         "sources",
-        help="download the lists of dosage forms and write them",
+        help="download the lists of dosage forms and units and write them",
         description=(
             "Download the dosage forms of INVIMA's Circular 420, the FDA and "
-            "the CUM, and write one list per source, with where each came from."
+            "the CUM, and the units of the FDA and the CUM, and write one list "
+            "per source, with where each came from."
         ),
     )
     sources_parser.add_argument(
@@ -71,20 +72,20 @@ def _sources(dest: Path, release: Path | None, *, check: bool) -> int:
         else:
             report = sources.build(dest, release)
     except sources.SourceError as error:
-        print("The dosage form sources could not be read:")
+        print("The sources could not be read:")
         for problem in error.problems:
             print(f"  - {problem}")
         return 1
     if check:
         if not changes:
-            print("The dosage form sources are up to date.")
+            print("The sources are up to date.")
             return 0
-        print("The dosage form sources changed:")
+        print("The sources changed:")
         for change in changes:
             print(f"  - {change}")
         print("Run `colnorm sources` and commit the result.")
         return 1
-    print(f"Wrote the dosage form sources to {report.dest}:")
+    print(f"Wrote the sources to {report.dest}:")
     width = max(len(name) for name in report.rows)
     for name, rows in report.rows.items():
         print(f"  {name.ljust(width)}  {rows} {'row' if rows == 1 else 'rows'}")

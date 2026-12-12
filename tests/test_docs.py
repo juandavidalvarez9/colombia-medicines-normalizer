@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from colombia_medicines_normalizer import forms, sources
+from colombia_medicines_normalizer import forms, sources, units
 
 from .conftest import ROOT, copy_project, is_generated, run_uv
 
@@ -167,7 +167,7 @@ def test_generated_folders_are_not_checked_for_links(tmp_path: Path) -> None:
     assert found == ["README.md", "docs/guide.md"]
 
 
-FILES: dict[str, type] = {**sources.LISTS, **forms.FILES}
+FILES: dict[str, type] = {**sources.LISTS, **forms.FILES, **units.FILES}
 
 
 @pytest.mark.parametrize("name", list(FILES))

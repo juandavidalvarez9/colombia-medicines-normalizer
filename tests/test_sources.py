@@ -1,4 +1,4 @@
-"""The sources of dosage forms: read as published, with where each came from.
+"""The sources of dosage forms and units: read as published, with their origin.
 
 The INVIMA, FDA and NCI copies in tests/data/sources were downloaded on
 GitHub's servers on 2026-12-09 and cut to the parts the reader uses.
@@ -22,7 +22,9 @@ from colombia_medicines_normalizer import sources
 from colombia_medicines_normalizer.cli import main
 from colombia_medicines_normalizer.sources import (
     CumForm,
+    CumUnit,
     FdaForm,
+    FdaUnit,
     InvimaCode,
     InvimaForm,
     SourceError,
@@ -200,11 +202,36 @@ def test_a_term_only_on_the_page_is_kept() -> None:
     assert forms == [FdaForm("C99999", "", "NEW FORM")]
 
 
+def test_nci_file_gives_the_fda_ucum_units_in_order_of_their_code() -> None:
+    units = sources.read_nci_units(NCI)
+
+    assert len(units) == 61
+    assert FdaUnit("C48579", "[iU]", "INTERNATIONAL UNITS") in units
+    assert FdaUnit("C28253", "mg", "MILLIGRAM") in units
+    assert [unit.ucum for unit in units] == sorted(unit.ucum for unit in units)
+
+
+def test_nci_file_without_the_ucum_subset_is_refused() -> None:
+    forms_only = "\n".join(
+        line for line in NCI.splitlines() if "\tC168632\t" not in line
+    )
+
+    with pytest.raises(SourceError, match="C168632"):
+        sources.read_nci_units(forms_only)
+
+
+def test_nci_file_with_a_repeated_unit_is_refused() -> None:
+    gram = next(line for line in NCI.splitlines() if "\tC48155\t" in line)
+
+    with pytest.raises(SourceError, match="the code C48155 appears twice"):
+        sources.read_nci_units(NCI + gram + "\n")
+
+
 # The CUM ------------------------------------------------------------------------
 
 
 def make_release(folder: Path) -> Path:
-    """A release with the two tables the forms are read from."""
+    """A release with the tables the forms and units are read from."""
     folder.mkdir(parents=True)
     with duckdb.connect() as connection:
         connection.execute(
@@ -222,11 +249,20 @@ def make_release(folder: Path) -> Path:
             "AS t(source_dataset, expediente, consecutivocum)) "
             f"TO {quote_text((folder / 'presentaciones.parquet').as_posix())}"
         )
+        connection.execute(
+            "COPY (SELECT * FROM (VALUES "
+            "('ds1', '1', '1', 'mg'), ('ds1', '1', '2', 'mg'), "
+            "('ds1', '2', '1', 'mg'), ('ds2', '1', '1', 'MG'), "
+            "('ds2', '3', '1', NULL), ('ds2', '4', '1', 'IU')) "
+            "AS t(source_dataset, expediente, consecutivocum, unidadmedida)) "
+            f"TO {quote_text((folder / 'composicion.parquet').as_posix())}"
+        )
     (folder / "manifest.json").write_text(
         json.dumps({"snapshot": "2026-11-16"}), encoding="utf-8"
     )
     (folder / "SHA256SUMS").write_text(
-        "aa  registros.parquet\nbb  presentaciones.parquet\ncc  atc.parquet\n",
+        "aa  registros.parquet\nbb  presentaciones.parquet\ncc  atc.parquet\n"
+        "dd  composicion.parquet\n",
         encoding="utf-8",
     )
     return folder
@@ -245,12 +281,42 @@ def test_cum_forms_are_counted_by_registration_and_presentation(
     assert without_form == 1
 
 
+def test_cum_units_are_counted_by_component_and_registration(
+    tmp_path: Path,
+) -> None:
+    units, without_unit = sources.cum_units(make_release(tmp_path / "release"))
+
+    # Each spelling is its own unit: "MG" is not merged with "mg".
+    assert units == [
+        CumUnit("mg", components=3, registrations=2),
+        CumUnit("IU", components=1, registrations=1),
+        CumUnit("MG", components=1, registrations=1),
+    ]
+    assert without_unit == 1
+
+
 def test_cum_forms_are_read_from_a_folder_with_a_quote_in_its_name(
     tmp_path: Path,
 ) -> None:
     forms, _without_form = sources.cum_forms(make_release(tmp_path / "O'Brien"))
 
     assert [form.form for form in forms] == ["TABLETA", "CREMA TOPICA"]
+
+
+def test_cum_units_are_read_from_a_folder_with_a_quote_in_its_name(
+    tmp_path: Path,
+) -> None:
+    units, _without_unit = sources.cum_units(make_release(tmp_path / "O'Brien"))
+
+    assert [unit.unit for unit in units] == ["mg", "IU", "MG"]
+
+
+def test_cum_units_need_the_composition_table(tmp_path: Path) -> None:
+    release = make_release(tmp_path / "release")
+    (release / "composicion.parquet").unlink()
+
+    with pytest.raises(SourceError, match=r"composicion\.parquet"):
+        sources.cum_units(release)
 
 
 def test_cum_forms_need_the_two_tables(tmp_path: Path) -> None:
@@ -389,6 +455,8 @@ def test_build_writes_each_list_and_where_it_came_from(
         "invima_circular_420_codes.csv": 34,
         "fda_dosage_forms.csv": 168,
         "cum_dosage_forms.csv": 2,
+        "fda_units.csv": 61,
+        "cum_units.csv": 3,
     }
     assert read_csv(out / "invima_circular_420_codes.csv")[0] == {
         "name": "GASES",
@@ -407,11 +475,26 @@ def test_build_writes_each_list_and_where_it_came_from(
         "sha256": sources.sha256(INVIMA.encode()),
     }
     assert manifest["fda_dosage_forms_page"]["content_date"] == "2022-02-03"
-    assert manifest["nci_spl_subsets"]["subset"] == "C54456"
+    assert manifest["nci_spl_subsets"]["subsets"] == ["C54456", "C168632"]
     assert manifest["cum"] == {
         "release": "data-2026-11-16",
-        "sha256": {"registros.parquet": "aa", "presentaciones.parquet": "bb"},
+        "sha256": {
+            "registros.parquet": "aa",
+            "presentaciones.parquet": "bb",
+            "composicion.parquet": "dd",
+        },
         "registrations_without_form": 1,
+        "components_without_unit": 1,
+    }
+    assert read_csv(out / "cum_units.csv")[0] == {
+        "unit": "mg",
+        "components": "3",
+        "registrations": "2",
+    }
+    assert read_csv(out / "fda_units.csv")[0] == {
+        "code": "C66832",
+        "ucum": "1",
+        "name": "1*",
     }
     assert manifest["files"] == report.rows
 
@@ -433,14 +516,18 @@ def test_files_are_the_same_on_every_system(
 def test_build_reports_every_source_it_cannot_read(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    forms_only = "\n".join(
+        line for line in NCI.splitlines() if "\tC168632\t" not in line
+    )
     bodies = {
         sources.INVIMA_URL: b"<html></html>",
         sources.FDA_PAGE_URL: b"<html></html>",
-        sources.NCI_URL: NCI.encode(),
+        sources.NCI_URL: forms_only.encode(),
     }
     monkeypatch.setattr(sources, "download", lambda url: bodies[url])
     release = make_release(tmp_path / "release")
     (release / "registros.parquet").unlink()
+    (release / "composicion.parquet").unlink()
 
     with pytest.raises(SourceError) as raised:
         sources.build(tmp_path / "out", release)
@@ -449,6 +536,8 @@ def test_build_reports_every_source_it_cannot_read(
         "INVIMA",
         "INVIMA",
         "FDA",
+        "NCI",
+        "CUM",
         "CUM",
     ]
     assert not (tmp_path / "out").exists()
@@ -575,11 +664,13 @@ def test_cli_sources_writes_the_lists(
 
     assert code == 0
     assert capsys.readouterr().out.splitlines() == [
-        f"Wrote the dosage form sources to {tmp_path / 'o'}:",
+        f"Wrote the sources to {tmp_path / 'o'}:",
         "  invima_circular_420_vocabulary.csv  30 rows",
         "  invima_circular_420_codes.csv       34 rows",
         "  fda_dosage_forms.csv                168 rows",
         "  cum_dosage_forms.csv                2 rows",
+        "  fda_units.csv                       61 rows",
+        "  cum_units.csv                       3 rows",
     ]
 
 
@@ -595,7 +686,7 @@ def test_cli_sources_check_says_when_the_lists_are_current(
     code = main(["sources", "--check", "--release", str(release), "--dest", str(dest)])
 
     assert code == 0
-    assert capsys.readouterr().out == "The dosage form sources are up to date.\n"
+    assert capsys.readouterr().out == "The sources are up to date.\n"
 
 
 def test_cli_sources_check_fails_when_a_list_changed(
@@ -612,7 +703,7 @@ def test_cli_sources_check_fails_when_a_list_changed(
 
     assert code == 1
     assert capsys.readouterr().out.splitlines() == [
-        "The dosage form sources changed:",
+        "The sources changed:",
         "  - invima_circular_420_codes.csv: 34 rows added",
         "Run `colnorm sources` and commit the result.",
     ]
@@ -628,7 +719,7 @@ def test_cli_sources_reports_a_source_it_cannot_read(
 
     assert code == 1
     out = capsys.readouterr().out
-    assert out.startswith("The dosage form sources could not be read:\n  - ")
+    assert out.startswith("The sources could not be read:\n  - ")
     assert "C54456" in out
     assert not (tmp_path / "o").exists()
 

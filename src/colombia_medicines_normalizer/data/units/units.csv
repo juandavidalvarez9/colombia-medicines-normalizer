@@ -1,0 +1,79 @@
+ucum,name,source,fda_code,note,reviewed
+mg,miligramo,fda,C28253,,no
+g,gramo,fda,C48155,,no
+ug,microgramo,fda,C48152,,no
+[iU],unidad internacional,fda,C48579,,no
+%,porcentaje,ucum,,,no
+mL,mililitro,fda,C28254,,no
+mL/100.mL,mililitros por 100 mililitros (% v/v),ucum,,,no
+[arb'U],unidad arbitraria,fda,C75765,Unidad sin definición común; no se puede convertir a otra.,no
+[CFU],unidad formadora de colonias,fda,C68742,,no
+mg/mL,miligramos por mililitro,ucum,,,no
+10*6.[iU],millón de unidades internacionales,ucum,,,no
+[CCID_50],dosis infectiva 50 % en cultivo celular,fda,C70534,,no
+g/100.g,gramos por 100 gramos (% p/p),ucum,,,no
+10*6.{organisms},millón de organismos,ucum,,,no
+m3,metro cúbico,ucum,,,no
+g/100.mL,gramos por 100 mililitros (% p/v),ucum,,,no
+[Lf],unidad de floculación,fda,C73566,,no
+[D'ag'U],unidad de antígeno D,fda,C70501,,no
+MBq,megabecquerel,ucum,,,no
+10*6.[CFU],millón de unidades formadoras de colonias,ucum,,,no
+10*13.{vg},10^13 genomas de vector,ucum,,,no
+[TCID_50]/{dose},dosis infectivas 50 % en cultivo de tejido por dosis,ucum,,,no
+mmol,milimol,fda,C48513,,no
+ug/h,microgramos por hora,ucum,,,no
+10*9.{organisms},mil millones de organismos,ucum,,,no
+[iU]/mL,unidades internacionales por mililitro,ucum,,,no
+[arb'U]{Ph.Eur},unidad de la Farmacopea Europea,ucum,,,no
+mCi,milicurie,fda,C48511,,no
+10*9.[CFU],mil millones de unidades formadoras de colonias,ucum,,,no
+[PFU],unidad formadora de placas,fda,C67264,,no
+[CFU]/g,unidades formadoras de colonias por gramo,ucum,,,no
+10*9.{organisms}/mg,mil millones de organismos por miligramo,ucum,,,no
+GBq,gigabecquerel,ucum,,,no
+[ELU],unidad ELISA,ucum,,,no
+10*6.[arb'U],millón de unidades arbitrarias,ucum,,,no
+10*6,millón,ucum,,,no
+umol,micromol,fda,C48509,,no
+mg/{patch},miligramos por parche,ucum,,,no
+mg/{capsule},miligramos por cápsula,ucum,,,no
+[arb'U]/mL,unidades arbitrarias por mililitro,ucum,,,no
+[TCID_50],dosis infectiva 50 % en cultivo de tejido,fda,C67450,,no
+ng,nanogramo,fda,C48516,,no
+[arb'U]{AgU},unidad de antígeno,ucum,,,no
+[arb'U]{FIP},unidad FIP,ucum,,,no
+mosm/kg,miliosmoles por kilogramo,ucum,,,no
+[USP'U],unidad USP,fda,C48469,,no
+[anti'Xa'U],unidad anti-Xa,ucum,,,no
+meq/mL,miliequivalentes por mililitro,ucum,,,no
+meq,miliequivalente,fda,C48512,,no
+[CCID_50]/{dose},dosis infectivas 50 % en cultivo celular por dosis,ucum,,,no
+[arb'U]{IOU},unidad internacional de opacidad,ucum,,,no
+[IR],índice de reactividad,ucum,,,no
+[arb'U]{LU},unidad LU,ucum,,,no
+MBq/mL,megabecquerels por mililitro,ucum,,,no
+g/L,gramos por litro,ucum,,,no
+kBq,kilobecquerel,fda,C70511,,no
+{dose},dosis,ucum,,,no
+GBq/mL,gigabecquerels por mililitro,ucum,,,no
+[arb'U]{LacU},unidad de lactasa,ucum,,,no
+10*9,mil millones,ucum,,,no
+[arb'U]{SU},unidad SU,ucum,,,no
+g/mL,gramos por mililitro,ucum,,,no
+mg/cm2,miligramos por centímetro cuadrado,ucum,,,no
+uCi,microcurie,fda,C48507,,no
+[arb'U]{FTU},unidad FTU,ucum,,,no
+[ppm],partes por millón,fda,C48523,,no
+{VP}/mL,partículas virales por mililitro,ucum,,,no
+[EID_50]/{dose},dosis infectivas 50 % en embrión por dosis,ucum,,,no
+10*6.[USP'U],millón de unidades USP,ucum,,,no
+[arb'U]{Christensen},unidad Christensen,ucum,,,no
+mCi/mL,milicuries por mililitro,ucum,,,no
+mg/{vial},miligramos por vial,ucum,,,no
+mmol/L,milimoles por litro,ucum,,,no
+10*12.{vg},10^12 genomas de vector,ucum,,,no
+ug/kg,microgramos por kilogramo,ucum,,,no
+ug/m3,microgramos por metro cúbico,ucum,,,no
+ug/mL,microgramos por mililitro,ucum,,,no
+ug/uL,microgramos por microlitro,ucum,,,no

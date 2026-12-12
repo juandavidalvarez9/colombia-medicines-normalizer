@@ -17,20 +17,27 @@
     "retrieved_at": "2026-12-09T03:50:16Z",
     "bytes": 203502,
     "sha256": "a5d19c19bfd974550caac5a19ddd117cf0b62e0720a4816b59c77ae305b3b998",
-    "subset": "C54456"
+    "subsets": [
+      "C54456",
+      "C168632"
+    ]
   },
   "cum": {
     "release": "data-2026-11-16",
     "sha256": {
       "registros.parquet": "0881fcfa2b50a058ce2bdacc03484ca21dc8d5ea37d4dd6b6c0fd855139137b5",
-      "presentaciones.parquet": "c0d147207097fc09e488e45a7cbf7cf34f6de753581f43cecb35b2f022477c4d"
+      "presentaciones.parquet": "c0d147207097fc09e488e45a7cbf7cf34f6de753581f43cecb35b2f022477c4d",
+      "composicion.parquet": "6f2f67c61a0a5a94bcb0a39a99a4fd4825d55e017f6d26957c88e1f5e1a0cbae"
     },
-    "registrations_without_form": 156
+    "registrations_without_form": 156,
+    "components_without_unit": 7
   },
   "files": {
     "invima_circular_420_vocabulary.csv": 30,
     "invima_circular_420_codes.csv": 34,
     "fda_dosage_forms.csv": 168,
-    "cum_dosage_forms.csv": 111
+    "cum_dosage_forms.csv": 111,
+    "fda_units.csv": 61,
+    "cum_units.csv": 194
   }
 }
