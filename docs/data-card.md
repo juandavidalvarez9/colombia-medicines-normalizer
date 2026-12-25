@@ -87,14 +87,16 @@ unit and are not counted.
 
 ## The list of forms
 
-Two files join the four lists of forms into one list of 234 forms. 116 are forms
-that INVIMA writes, in the CUM or in Circular 420; 118 are forms that only
+Two files join the four lists of forms into one list of 230 forms. 110 are forms
+that INVIMA writes, in the CUM or in Circular 420; 120 are forms that only
 the FDA has. Every FDA term is the exact match of one form, and every text
 of the CUM and of the circular leads to a form.
 
-No row is reviewed yet. Each relation and each code is a proposal until a
-person who knows the regulation reviews it, and the `reviewed` column says
-which rows have been.
+A person who knows the regulation reviewed which form each text leads to:
+172 of the 175 texts of INVIMA. The other 3 name several forms and lead to none.
+The review did not cover the relations to the FDA or the codes of the circular,
+so no row of `dosage_forms.csv` is reviewed yet: each relation and each code is
+a proposal. The `reviewed` column of each file says which rows have been.
 
 ### `dosage_forms.csv`
 
@@ -133,6 +135,13 @@ CUM, the 30 of the circular's vocabulary and the 34 of its table of codes.
   may differ in accents, plural, spacing or a typo, or use a synonym, such
   as COMPRIMIDO for TABLETA. A text that adds something, such as a route or
   a coating, is a form of its own.
+- The review joined six texts to a wider or a more common form. LOCION leads to
+  "Suspensión tópica" and POMADA to "Ungüento tópico", as the circular groups
+  them, though a few of their products have another route. The transdermal
+  solution (patch) leads to "Sistema transdérmico", the twist-off capsule to
+  "Cápsula blanda", and the circular's tablet "con o sin recubrimiento" to
+  "Tableta". The enteric tablet with a film leads to "Tableta con cubierta
+  entérica de liberación retardada". The FDA terms LOTION and OINTMENT keep a form of their own.
 - Most of the FDA's terms do not include the route of administration:
   labels give the route in another field. So a form with a route, such as "Solución
   oftálmica", is related to the term without it, SOLUTION, as
@@ -174,7 +183,7 @@ codes, and those units cover 99.9% of the composition rows that have a
 unit. 21 of the codes are on the FDA's list; they alone cover 98.8% of the
 rows.
 
-No row is reviewed yet, as in the list of forms.
+No row of this list is reviewed yet.
 
 ### `units.csv`
 

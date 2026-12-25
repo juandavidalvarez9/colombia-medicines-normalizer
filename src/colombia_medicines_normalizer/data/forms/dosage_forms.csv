@@ -1,12 +1,10 @@
 id,name,name_source,sources,circular_420_code,fda_codes,fda_terms,fda_relation,note,reviewed
-tableta,Tableta,cum,cum+fda,TN,C42998,TABLET,exact,,no
+tableta,Tableta,cum,cum+circular_420+fda,TN,C42998,TABLET,exact,,no
 tableta-recubierta,Tableta recubierta,cum,cum+fda,TN,C42897,"TABLET, COATED",exact,,no
 tableta-cubierta-con-pelicula,Tableta cubierta con película,cum,cum+fda,TN,C42931,"TABLET, FILM COATED",exact,,no
-tableta-con-o-sin-recubrimiento-que-no-modifique-la-velocidad-de-liberacion-del-farmaco,Tableta con o sin recubrimiento que no modifique la velocidad de liberación del fármaco,circular_420,circular_420,TN,C42998,TABLET,fda_broader,,no
 tableta-de-liberacion-prolongada,Tableta de liberación prolongada,cum,cum+circular_420+fda,TS,C42927,"TABLET, EXTENDED RELEASE",exact,,no
 tableta-de-liberacion-retardada,Tableta de liberación retardada,cum,cum+circular_420+fda,TR,C42905,"TABLET, DELAYED RELEASE",exact,,no
-tableta-con-cubierta-enterica,Tableta con cubierta entérica,cum,cum,TR,C42905,"TABLET, DELAYED RELEASE",fda_broader,,no
-tableta-con-cubierta-enterica-con-pelicula,Tableta con cubierta entérica con película,cum,cum,TR,C42905,"TABLET, DELAYED RELEASE",fda_broader,,no
+tableta-con-cubierta-enterica-de-liberacion-retardada,Tableta con cubierta entérica de liberación retardada,cum,cum,TR,C42905,"TABLET, DELAYED RELEASE",fda_broader,El CUM no escribe la liberación. La cubierta entérica la retarda.,no
 tableta-de-liberacion-modificada,Tableta de liberación modificada,cum,cum,,C42905 C42927,"TABLET, DELAYED RELEASE; TABLET, EXTENDED RELEASE",fda_narrower,Puede ser de liberación retardada (TR) o prolongada (TS).,no
 tableta-masticable,Tableta masticable,cum,cum+circular_420+fda,TM,C42893,"TABLET, CHEWABLE",exact,,no
 tableta-efervescente,Tableta efervescente,cum,cum+circular_420+fda,TE,C42910,"TABLET, EFFERVESCENT",exact,,no
@@ -20,7 +18,6 @@ liofilizado-oral-de-dispersion-rapida,Liofilizado oral de dispersión rápida,cu
 capsula,Cápsula,fda,cum+fda,,C25158,CAPSULE,exact,La Circular 420 separa la cápsula dura (CD) de la blanda (CB).,no
 capsula-dura,Cápsula dura,cum,cum+circular_420,CD,C25158,CAPSULE,fda_broader,,no
 capsula-blanda,Cápsula blanda,cum,cum+circular_420,CB,C25158,CAPSULE,fda_broader,,no
-capsula-blanda-twist-off,Cápsula blanda twist off,cum,cum,CB,C25158,CAPSULE,fda_broader,,no
 capsula-de-liberacion-prolongada,Cápsula de liberación prolongada,cum,cum+circular_420+fda,CM,C42916,"CAPSULE, EXTENDED RELEASE",exact,,no
 capsula-de-liberacion-retardada-del-farmaco,Cápsula de liberación retardada del fármaco,circular_420,circular_420+fda,CE,C42902,"CAPSULE, DELAYED RELEASE",exact,,no
 capsula-con-cubierta-enterica,Cápsula con cubierta entérica,cum,cum,CE,C42902,"CAPSULE, DELAYED RELEASE",fda_broader,,no
@@ -85,7 +82,6 @@ globulo,Glóbulo,circular_420,circular_420+fda,GB,C42937,GLOBULE,exact,,no
 goma-de-mascar,Goma de mascar,fda,cum+fda,,C42894,"GUM, CHEWING",exact,En el CUM se escribe GOMAS. La Circular 420 no tiene un código para esta forma.,no
 crema-topica,Crema tópica,cum,cum,EM,C28944,CREAM,fda_broader,,no
 crema-vaginal,Crema vaginal,cum,cum,EM,C28944,CREAM,fda_broader,,no
-pomada,Pomada,cum,cum+fda,EM,C42966,OINTMENT,exact,,no
 unguento-topico,Ungüento tópico,cum,cum,EM,C42966,OINTMENT,fda_broader,,no
 unguento-oftalmico,Ungüento oftálmico,cum,cum,EM,C42966,OINTMENT,fda_broader,,no
 unguento-proctologico,Ungüento proctológico,cum,cum,EM,C42966,OINTMENT,fda_broader,,no
@@ -96,7 +92,6 @@ gel-oral,Gel oral,cum,cum,GS,C42934,GEL,fda_broader,,no
 gel-vaginal,Gel vaginal,cum,cum,GS,C42934,GEL,fda_broader,,no
 gel-esteril-intraocular,Gel estéril intraocular,cum,cum,GS,C42934,GEL,fda_broader,,no
 jalea,Jalea,cum,cum+fda,GS,C42948,JELLY,exact,La Circular 420 da jaleas como sinónimo de gel.,no
-locion,Loción,cum,cum+fda,SS,C29167,LOTION,exact,La Circular 420 da loción como sinónimo de suspensión tópica.,no
 espuma,Espuma,circular_420,circular_420+fda,GL,C42888,"AEROSOL, FOAM",exact,La Circular 420 la define como un producto presurizado.,no
 emulsion-champu,Emulsión (champú),cum,cum,EM,C42981,SHAMPOO,fda_broader,,no
 jabon-liquido,Jabón líquido,cum,cum,,C42983,SOAP,fda_broader,La Circular 420 no tiene un código para esta forma.,no
@@ -106,7 +101,6 @@ ovulo,Óvulo,cum,cum+circular_420,MO,C42993,SUPPOSITORY,fda_broader,,no
 sistema,Sistema,cum,cum+circular_420+fda,,C17423,DRUG DELIVERY SYSTEM,exact,"La Circular 420 tiene un código por cada tipo de sistema: DV, DO, DD y DI.",no
 sistema-transdermico,Sistema transdérmico,circular_420,cum+circular_420,DD,C42968,PATCH,fda_broader,,no
 sistema-transdermico-de-liberacion-prolongada-parche,Sistema transdérmico de liberación prolongada (parche),cum,cum,DD,C42923,"PATCH, EXTENDED RELEASE",fda_broader,,no
-solucion-para-uso-transdermico-parche,Solución para uso transdérmico (parche),cum,cum,DD,C42968,PATCH,fda_broader,Los productos del CUM con esta forma son parches.,no
 anillo-vaginal,Anillo vaginal,circular_420,circular_420,DV,C60988,RING,fda_broader,,no
 sistema-ocular,Sistema ocular,circular_420,circular_420,DO,C17423,DRUG DELIVERY SYSTEM,fda_broader,,no
 dispositivo-intrauterino,Dispositivo intrauterino,circular_420,circular_420+fda,DI,C47915,INTRAUTERINE DEVICE,exact,,no
@@ -175,11 +169,13 @@ linimento,Linimento,fda,fda,,C42949,LINIMENT,exact,,no
 barra-labial,Barra labial,fda,fda,,C42952,LIPSTICK,exact,,no
 liquido,Líquido,fda,fda,,C42953,LIQUID,exact,,no
 liquido-de-liberacion-prolongada,Líquido de liberación prolongada,fda,fda,,C60934,"LIQUID, EXTENDED RELEASE",exact,,no
+locion,Loción,fda,fda,,C29167,LOTION,exact,,no
 locion-aumentada,Loción aumentada,fda,fda,,C60957,"LOTION, AUGMENTED",exact,,no
 locion-champu,Loción/champú,fda,fda,,C60958,LOTION/SHAMPOO,exact,,no
 pastilla-para-chupar,Pastilla para chupar,fda,fda,,C42955,LOZENGE,exact,,no
 enjuague-bucal,Enjuague bucal,fda,fda,,C29269,MOUTHWASH,exact,,no
 no-aplica,No aplica,fda,fda,,C48624,NOT APPLICABLE,exact,No es una forma farmacéutica.,no
+unguento,Ungüento,fda,fda,,C42966,OINTMENT,exact,,no
 pomada-aumentada,Pomada aumentada,fda,fda,,C60984,"OINTMENT, AUGMENTED",exact,,no
 pasta-dental,Pasta dental,fda,fda,,C42907,"PASTE, DENTIFRICE",exact,,no
 pastilla,Pastilla,fda,fda,,C60985,PASTILLE,exact,,no

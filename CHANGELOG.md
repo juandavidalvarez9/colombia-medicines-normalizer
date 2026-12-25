@@ -14,10 +14,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
   writes one list per source with where each came from. With `--check`, it
   says which lists differ from the sources today. The "Sources"
   workflow runs the check on GitHub's servers.
-- One list of 234 dosage forms joined from the four sources, with the sources
+- One list of 230 dosage forms joined from the four sources, with the sources
   that list each form, its code in Circular 420 and its relation to the FDA's
   terms. Every text of the CUM and of the circular leads to a form, and every
-  FDA term matches one form exactly. No row is reviewed yet.
+  FDA term matches one form exactly. The form that 172 of the 175 texts lead
+  to is reviewed; the relations to the FDA and the codes are not.
 - `colnorm sources` also writes two lists of units: the UCUM codes the FDA
   accepts, from the same NCI file, and the 194 units written in the CUM.
 - A list of units: each of the 194 units of the CUM leads to one of 78 UCUM
