@@ -28,11 +28,12 @@ each download. The
 `uv run colnorm sources --check` downloads the sources again and says which
 lists changed.
 
-From the four lists of forms, the package builds one list of 234 dosage forms. Each
+From the four lists of forms, the package builds one list of 230 dosage forms. Each
 form says which sources list it, its code in Circular 420 and how it relates
 to the FDA's terms. Each text that INVIMA writes for a form, in the CUM or in
 the circular, leads to its form, with a flag when it is misspelled, generic
-or names several forms. The list is a proposal: no row is reviewed yet.
+or names several forms. A person reviewed the form that 172 of the 175 texts
+lead to. The FDA terms and the codes of the circular are proposals.
 
 The package also writes each of the 194 units of the CUM as a code of
 [UCUM](https://ucum.org/), the standard the FDA uses: "mg", "MG" and
@@ -69,8 +70,8 @@ Windows with Python 3.12, 3.13 and 3.14.
 
 - It does not normalize descriptions yet.
 - The source lists keep each source as published, errors included.
-- No row of the list of forms is reviewed yet. Each relation to the FDA and
-  each code of the circular is a proposal.
+- The form each text leads to is reviewed, but no relation to the FDA and no
+  code of the circular is reviewed yet.
 - The list of forms follows what each text of the CUM says, not the
   products filed under it.
 - 17 units of the CUM have two readings or none, such as KIU, and lead to

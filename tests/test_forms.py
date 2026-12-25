@@ -336,3 +336,43 @@ def test_the_package_list_covers_every_fda_term_once() -> None:
 
     exact = sorted(f.fda_codes for f in package_forms if f.fda_relation == "exact")
     assert exact == sorted(row.code for row in fda)
+
+
+@pytest.mark.parametrize(
+    ("text", "form"),
+    [
+        ("LOCION", "suspension-topica"),
+        ("POMADA", "unguento-topico"),
+        ("SOLUCION PARA USO TRANSDERMICO(PARCHE)", "sistema-transdermico"),
+        ("CÁPSULA BLANDA TWIST OFF", "capsula-blanda"),
+        (
+            "TABLETA CON CUBIERTA ENTERICA CON PELICULA",
+            "tableta-con-cubierta-enterica-de-liberacion-retardada",
+        ),
+        ("SUSPENSION PARA INHALACION", "suspension-para-inhalacion"),
+        ("TABLETA VAGINAL", "tableta-vaginal"),
+        (
+            "TABLETA CON CUBIERTA ENTERICA(GRAGEA)",
+            "tableta-con-cubierta-enterica-de-liberacion-retardada",
+        ),
+        (
+            "TABLETAS CON O SIN RECUBRIMIENTO QUE NO MODIFIQUEN LA LIBERACIÓN "
+            "DEL FARMACO",
+            "tableta",
+        ),
+    ],
+)
+def test_the_package_list_keeps_what_the_review_decided(text: str, form: str) -> None:
+    _forms, variants = forms.read(forms.DEFAULT_DIR)
+
+    assert [(v.form, v.reviewed) for v in variants if v.text == text] == [(form, "yes")]
+
+
+def test_the_documentation_counts_the_reviewed_texts() -> None:
+    _forms, variants = forms.read(forms.DEFAULT_DIR)
+    reviewed = [variant for variant in variants if variant.reviewed == "yes"]
+    root = Path(__file__).parent.parent
+    count = f"{len(reviewed)} of the {len(variants)} texts"
+
+    for name in ("README.md", "docs/data-card.md", "CHANGELOG.md"):
+        assert count in (root / name).read_text(encoding="utf-8")
