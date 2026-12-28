@@ -1,14 +1,16 @@
 # Data card
 
-The package carries six source lists, each read from a public source by
-`colnorm sources`: four of dosage forms and two of units. Next to them,
-`sources.json` records the address, time, size and SHA-256 of each
-download, and the CUM release the forms and units were counted in. The
+The package carries seven source lists, each read from a public source by
+`colnorm sources`: four of dosage forms, two of units and one of active
+ingredients. Next to them, `sources.json` records the address, time, size and
+SHA-256 of each download, and the CUM release the forms, units and
+ingredients were counted in. The
 source lists are in `src/colombia_medicines_normalizer/data/sources/`. The
 list of forms joined from them is in
 `src/colombia_medicines_normalizer/data/forms/`, and the list of units, with
 each unit of the CUM written as a UCUM code, is in
-`src/colombia_medicines_normalizer/data/units/`.
+`src/colombia_medicines_normalizer/data/units/`. The list of active
+ingredients is in `src/colombia_medicines_normalizer/data/ingredients/`.
 
 ## Sources
 
@@ -18,7 +20,7 @@ each unit of the CUM written as a UCUM code, is in
 | `fda_dosage_forms.csv` | The [NCI file of FDA terms](https://evs.nci.nih.gov/ftp1/FDA/SPL/FDA-SPL_NCIt_Subsets.txt), subset C54456, and the FDA's [Dosage Forms page](https://www.fda.gov/industry/structured-product-labeling-resources/dosage-forms) | Works of the US government; the NCI asks to be credited as the source | The NCI file monthly; the FDA page says it is current as of 2022-02-03 |
 | `cum_dosage_forms.csv` | The newest release of [colombia-medicines-catalog](https://github.com/juandavidalvarez9/colombia-medicines-catalog), made from the CUM of INVIMA | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
 | `fda_units.csv` | The same NCI file of FDA terms, subset C168632 | Works of the US government; the NCI asks to be credited as the source | Monthly |
-| `cum_units.csv` | The same release of colombia-medicines-catalog | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
+| `cum_units.csv`, `cum_ingredients.csv` | The same release of colombia-medicines-catalog | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
 
 ## Lists
 
@@ -84,6 +86,19 @@ unit and are not counted.
 | `unit` | The unit, as the CUM writes it |
 | `components` | Rows of the composition with that unit; a row is one active ingredient of one presentation |
 | `registrations` | Registrations with that unit |
+
+### `cum_ingredients.csv`
+
+The texts that name an active ingredient in the CUM's composition: 21,047
+texts, most used first. Each spelling counts as a text. 17,027 of them are in
+a single registration.
+
+| Field | Meaning |
+| --- | --- |
+| `text` | The text, as the CUM writes it |
+| `components` | Rows of the composition with that text |
+| `registrations` | Registrations with that text |
+| `held_out_registrations` | How many of those registrations are set apart to measure the rules |
 
 ## The list of forms
 
@@ -252,6 +267,145 @@ of the CUM names, which is what UCUM is for. It does not copy UCUM's table
 or its definitions. The license does not say whether a list like this one
 counts as a derived work.
 
+## The list of active ingredients
+
+Two files lead each text of the CUM to an active ingredient, named without
+its salt. Rules make them, and `overrides.csv` holds the exceptions, written
+by hand. The list is CC BY-SA 4.0, like the CUM it comes from.
+
+20,709 of the 21,047 texts lead to one of 3,733 ingredients. The 500 most
+used ingredients cover 84% of the composition rows. 2,064 ingredients come
+from a single text.
+
+A person who knows the regulation reviewed, on 2026-12-27, the names of the 500
+most used ingredients and what 400 texts lead to: 398 texts are reviewed. The
+other two were corrected after the review and are not. A reviewed name does not mean that
+every text that leads to it is reviewed. The `reviewed` column of each file
+says which rows are.
+
+### `ingredients.csv`
+
+One row per active ingredient.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The name the CUM used most when the ingredient entered the list, in lowercase, without accents, with hyphens between the words; it never changes later |
+| `name` | The ingredient's name in Spanish |
+| `name_source` | Where the name comes from; always `cum` for now |
+| `note` | The reason for a choice, in Spanish; empty when there is nothing to explain |
+| `reviewed` | `yes` when a person has reviewed the row, `no` until then |
+
+### `ingredient_variants.csv`
+
+One row per text of the CUM: 21,047 rows.
+
+| Field | Meaning |
+| --- | --- |
+| `text` | The text, as the CUM writes it |
+| `ingredient` | The `id` of the ingredient it leads to; empty when the flag says it is not one ingredient |
+| `declared` | What the text says the product has, without amounts or words about its quality |
+| `salt` | The salt or ester of what is declared; empty when the text gives none |
+| `reference` | What the text says it is equivalent to; empty when it says nothing |
+| `stated_amount` | The amounts written in the text, as written; two are separated by `; ` |
+| `stated_unit` | The UCUM code of the unit of each amount |
+| `amount_of` | The side each amount measures: `declared`, `reference` or `both` |
+| `method` | `rule` when the rules lead the text to its ingredient, `manual` when an override does |
+| `flag` | What is special about the text: `typo`, `groups`, `not_active`, `contradiction` or `unclear`; empty for nothing |
+| `split` | `held_out` when every registration with the text is held out, `train` for the rest |
+| `note` | The reason, in Spanish; empty when there is nothing to explain |
+| `reviewed` | `yes` when a person has reviewed the row, `no` until then |
+
+### `overrides.csv`
+
+1,322 names or texts that the rules cannot lead to the right ingredient:
+misspellings, other ways to write a name and texts that name several
+substances. They come from reading, one by one, the names that at most three
+texts share, except the texts that are only in held-out registrations. When a
+misspelling could be more than one medicine, the ATC code of the same
+registration settled it, and the text is left `unclear` when it did not.
+
+| Field | Meaning |
+| --- | --- |
+| `scope` | `name` when `text` is a name the rules give, `text` when it is a whole text of the CUM |
+| `text` | The name or the text |
+| `ingredient` | The `id` of the ingredient it leads to; empty when the flag says it is not one ingredient |
+| `flag` | The flag of the texts it applies to; empty for nothing |
+| `note` | The reason, in Spanish; empty when there is nothing to explain |
+
+### How the rules read a text
+
+- The name is the active part, without its salt: metoprolol succinate and
+  metoprolol tartrate lead to "Metoprolol", each with its salt.
+- A mineral is named by its compound: "Carbonato de calcio", not "Calcio".
+  A text that names only the element leads to the element.
+- The salt may be written among words about the product, as in "PELLETS DE
+  ESOMEPRAZOL MAGNESICO". A text with two forms of one acid has no single salt.
+- What follows "equivalente a" is not always the base. "METOPROLOL SUCCINATO
+  EQUIVALENTE A METOPROLOL TARTRATO" is measured as another salt, so both
+  sides are kept as written.
+- The amounts are kept with the side they measure and are not converted.
+  Percentages are left out: they say how pure the substance is. A number
+  written in pieces, such as "98 .00 MG", gives no amount.
+- Words that say how the substance was prepared, its quality or its strain,
+  such as "micronizado", "USP" or "cepa Oka", are not part of the name.
+- A word of 9 letters or more used in at most 2 registrations is read as a
+  common one when they are one letter apart; from 13 letters, two letters. In a
+  shorter word one letter tells medicines apart, as in tacrina and taurina, so
+  only salts and other common words are corrected. Pairs of real words that look
+  alike, such as inulina and insulina, are listed in the rules and stay apart.
+- Texts that differ only in accents, spaces or signs lead to the same place.
+- Different names of one substance, such as dipirona and metamizol, are not
+  joined yet. Different endings, such as ciprofloxacino and ciprofloxacina,
+  are.
+- The flags:
+  - `typo`: the text is misspelled.
+  - `groups`: the text names several ingredients.
+  - `not_active`: the text is an excipient, a color or a flavor.
+  - `contradiction`: the text says two things that cannot both be true.
+    "RIBOFLAVINA 98% (EQUIVALENTE A 3.4 MG DE VITAMINA B12)" is one:
+    riboflavin is vitamin B2.
+  - `unclear`: no single ingredient can be read in the text.
+
+### How the rules were measured
+
+A registration is held out when the SHA-256 of its number, as an integer, is a
+multiple of 5: 7,323 of 36,267 registrations. It depends on nothing else, so a
+registration is on the same side in every release. 3,488 texts are only in
+held-out registrations. The rules, the overrides and the words the rules know
+come from the rest.
+
+Four samples of held-out texts were read one by one, each used once:
+
+| Sample | Right ingredient or flag | When |
+| --- | --- | --- |
+| First | 119 of 150 (79%) | Before the rules corrected misspelled words |
+| Second | 126 of 150 (84%) | After that; the errors it showed were then fixed |
+| Third | 175 of 200 (87.5%) | Before the review of 2026-12-27 |
+| Fourth | 173 of 200 (86.5%) | After the rules took in what the review asked for |
+
+With 200 texts, the margin is about 5 points. So a text that is new to the
+rules has led to the right ingredient about six times in seven, and more rules
+have not changed that: what is left are rare cases, each one different.
+
+The list also has the exceptions, so it does better than the rules alone. Three
+samples of 200 texts were drawn at random from the whole list, each without the
+texts of the ones before:
+
+| Sample | Right ingredient or flag | Who read it |
+| --- | --- | --- |
+| First | 179 of 200 (89.5%) | The reviewer; the errors led to new rules |
+| Second | 193 of 200 (96.5%) | Whoever built the list |
+| Third | 195 of 200 (97.5%) | The reviewer |
+
+In the third sample the reviewer approved the ingredient of the 200 texts. A
+second look found five errors among them: the reviewer confirmed four, and the
+fifth, a text on colistimethate that led to colistin, is corrected and not yet
+reviewed. The errors of the three samples are fixed.
+
+The four samples of held-out texts were read while building the list, not by the
+reviewer. The texts read are not new to the rules any more: another
+measure needs other texts.
+
 ## Known problems
 
 - The circular is from 2006 and coarser than current use: 34 codes against
@@ -270,6 +424,12 @@ counts as a derived work.
   them: ESPONJA MEDICADA includes alcohol wipes and a box of tablets.
 - The CUM writes the same unit in many ways: 194 texts lead to 78 codes.
   The microgram is broken as "æg" in 3,153 rows.
+- The CUM is the only source of the ingredients, so an error of the CUM shows
+  only when a text contradicts itself.
+- Vaccines, blood factors and immunoglobulins keep the words of each text, so
+  one substance can have several names.
+- An isotope is part of the name: "molibdato de sodio Mo-99" is a
+  radiopharmaceutical and "molibdato de sodio" a trace element.
 - 17 units of the CUM are unclear and lead to no code, such as KIU and UT.
   The normalizer cannot use their amounts.
 - The FDA's list of UCUM codes has no %, megabecquerel or gigabecquerel, so
@@ -286,6 +446,11 @@ counts as a derived work.
 `uv run colnorm sources --check` says which lists differ from the sources
 today. The "Sources" workflow runs the check on GitHub's servers
 for every pull request that changes how the sources are read.
+
+`uv run colnorm ingredients` makes the list of active ingredients again from
+`cum_ingredients.csv` and `overrides.csv`. The tests fail when the list is not
+what the rules and the overrides give. Rows that a person has reviewed stay as
+they are, and the tests fail if a new rule would lead them somewhere else.
 
 The lists of forms and units are written by hand. When a source list gains
 or loses a text, the tests fail until `dosage_form_variants.csv` or

@@ -1,0 +1,1323 @@
+scope,text,ingredient,flag,note
+name,1-CAFEINA,cafeina,,Otra forma de escribir el nombre
+name,17B-ESTRADIOL,17-beta-estradiol,,Otra forma de escribir el nombre
+name,17SS-ESTRADIOL,17-beta-estradiol,typo,
+name,200DL50 VENENO DE LACHESSIS SP,veneno-de-lachesis-sp,,Otra forma de escribir el nombre
+name,4-METIL-2 OXI,4-metil-2-oxovalerato,,Otra forma de escribir el nombre
+name,5-FLUOROURACILO,fluorouracilo,,Otra forma de escribir el nombre
+name,AACIDO MICOFENOLICO,acido-micofenolico,typo,
+name,ABIRATERONA ACETONA,abiraterona,typo,
+name,ACECLOFENAC,aceclofenaco,,
+name,ACEFILINATO HEMIALCOHOLATO CIPROHEPTADINA,ciproheptadina,,Otra forma de escribir el nombre
+name,ACEITE DE EUCALIPTOL,aceite-de-eucalipto,typo,
+name,ACEITE DE EUCALIPTUS,aceite-de-eucalipto,typo,
+name,ACEITE DE HIERBABUENA SIN TREPANOS,aceite-de-hierbabuena,,Otra forma de escribir el nombre
+name,ACEITE DE HIGADO DE BACALAO VITAMINA A,,groups,Nombra más de un principio
+name,ACEITE DE HIGADO DE TUIBURON,aceite-de-higado-de-tiburon,typo,
+name,ACEITE DE OLIVA Y ACEITE DE SOYA,,groups,Nombra más de un principio
+name,ACEITE DE ONAGRA EVENING PRIMROSE OIL GLA COLD PRESSED,aceite-de-onagra,,Otra forma de escribir el nombre
+name,ACEITE DE RICINO OFICINAL,aceite-de-ricino,,Otra forma de escribir el nombre
+name,ACEITE DE SILICONA AK-100 COLORANTE LACA AMARILLO QUINOLINA,aceite-de-silicona,,Otra forma de escribir el nombre
+name,ACEITE DE SILICONA AK-100 ISOPROPANOL AGUA DESMINERALIZADA SE PIERDE,aceite-de-silicona,,Otra forma de escribir el nombre
+name,ACEITE DE SOJA,aceite-de-soya,typo,
+name,ACEITE DE SOJA+ ACEITE DE OLIVA REFINADOS,,groups,Nombra más de un principio
+name,ACEITE ESENCIAL DE EUCALIPTOL,aceite-esencial-de-eucalipto,typo,
+name,ACEITE MINERIAL,aceite-mineral,typo,
+name,ACETAMINOFEN ACETAMIDA N PARACETAMOL,acetaminofen,,Otra forma de escribir el nombre
+name,ACETAMINOFEN PARACETAMOL,acetaminofen,,Otra forma de escribir el nombre
+name,ACETAMINOFEN POVIDONA K-30 ALMIDON PREGELATINIZADO ACIDO ESTEARICO CROSCARMELOSA,acetaminofen,,Otra forma de escribir el nombre
+name,ACETAMONIFEN,acetaminofen,typo,
+name,ACETIL,acetilcolina,,Otra forma de escribir el nombre
+name,ACETILSALICINATO DE LISINA,acetilsalicilato-de-lisina,typo,
+name,ACETOSULFISOXAZOL,acetilsulfisoxazol,typo,
+name,ACICLOVIR MICRO,aciclovir,,Otra forma de escribir el nombre
+name,ACIDO 4-ACETICO,acido-bifenilacetico,,Otra forma de escribir el nombre
+name,ACIDO ACETICO GLACIAL GR,acido-acetico-glacial,typo,
+name,ACIDO ALENDRONATO,acido-alendronico,typo,
+name,ACIDO ASCORBICO + ASCORBATO DE SODIO,,groups,Nombra más de un principio
+name,ACIDO ASCORBICO CALIDAD ESPECIAL,acido-ascorbico,,Otra forma de escribir el nombre
+name,ACIDO ASCORBICO MALLA ESPECIAL,acido-ascorbico,,Otra forma de escribir el nombre
+name,ACIDO ASCORBICO Y ASCORBATO DE SODIO,,groups,Nombra más de un principio
+name,ACIDO BRICO,acido-borico,typo,
+name,ACIDO CAPRILICO EN CLORURO SODIO,acido-caprilico,,Otra forma de escribir el nombre
+name,ACIDO CLAVULONICO,acido-clavulanico,typo,
+name,ACIDO D PANTOTENICO,acido-pantotenico,typo,
+name,ACIDO DE NOREPINEFRINA,norepinefrina,,Otra forma de escribir el nombre
+name,ACIDO DECOSAHEXAENOICO,acido-docosahexaenoico,typo,
+name,ACIDO ESTEARICO VEGETAL,acido-estearico,,Otra forma de escribir el nombre
+name,ACIDO GLICOLICOLICO,,unclear,Escritura dudosa: el texto y su registro no dejan claro qué principio es
+name,ACIDO GLUTAMINICO,acido-glutamico,typo,
+name,ACIDO HIALURONICO ESTABILIZADO,acido-hialuronico,,Otra forma de escribir el nombre
+name,ACIDO HIALURONIICO DE SODIO,acido-hialuronico,typo,
+name,ACIDO METILENDISFOSFONICO,acido-metilen-difosfonico,typo,
+name,ACIDO METILENO DIFOSFONICO,acido-metilen-difosfonico,,Otra forma de escribir el nombre
+name,ACIDO URSODEOXICOLICO,acido-ursodesoxicolico,typo,
+name,ACIO FOLICO,acido-folico,typo,
+name,ACIOD PANTOTENICO,acido-pantotenico,typo,
+name,ACITE DE HIGADO DE BACALAO,aceite-de-higado-de-bacalao,typo,
+name,ACTIVIDAD A CEFRADINA,cefradina,,Otra forma de escribir el nombre
+name,ACYCLOVIR,aciclovir,typo,
+name,ADALAPENO,adapaleno,typo,
+name,ADAPALENE,adapaleno,,
+name,ADENOSINE,adenosina,,
+name,ADICO PANTOTENICO,acido-pantotenico,typo,
+name,ADRENALINA ACIDO,adrenalina,,Otra forma de escribir el nombre
+name,ADRENALINA BAASE,adrenalina,typo,
+name,AESCINA,escina,,Otra forma de escribir el nombre
+name,AGUA PURIFICADAPOR,agua-purificada,,Otra forma de escribir el nombre
+name,ALANINA L-ARGININA GLICINA L-HISTIDINA L-ISOLEUCINA L-LEUCINA,,groups,Nombra más de un principio
+name,ALANINA Y DE L-GLUTAMINA,alanil-glutamina,,Otra forma de escribir el nombre
+name,ALCHOLETILICO,alcohol-etilico,typo,
+name,ALCOHOL DESNATURALIZADO DE GL,alcohol-desnaturalizado,,Otra forma de escribir el nombre
+name,ALCOHOL DICLOBENXILICO,alcohol-diclorobencilico,typo,
+name,ALFETANILO,alfentanilo,typo,
+name,ALIZAPRIDE,alizaprida,,
+name,ALMIDON HIDROXIETILADO POLI ALMIDON DE SUSTITUCION 0 PESO MOLECULAR,almidon-hidroxietilado,,Otra forma de escribir el nombre
+name,ALMIDON POLI,almidon-hidroxietilado,,Otra forma de escribir el nombre
+name,ALQUITRAN DE HUILA,alquitran-de-hulla,typo,
+name,ALTEPLASE,alteplasa,,Otra forma de escribir el nombre
+name,AMANTIDINA,amantadina,typo,
+name,AMFOTERICINA B,anfotericina-b,typo,
+name,AMIKACINA XXXXX,amikacina,,Otra forma de escribir el nombre
+name,AMILASA SE REPORTAN VALORES EN FIP,amilasa,,Otra forma de escribir el nombre
+name,AMINO SALICILATO,acido-aminosalicilico,,Otra forma de escribir el nombre
+name,AMINOACIDO ESENCIALES ISOLEUCINA,aminoacidos-esenciales-isoleucina,typo,
+name,AMITRIPTINA,amitriptilina,typo,
+name,AMLODIPINA,amlodipino,,
+name,AMOXACILINA,amoxicilina,typo,
+name,AMOXACILINA EXTRADRY,amoxicilina,typo,
+name,AMPICILLIN,ampicilina,,Otra forma de escribir el nombre
+name,ANASTRAZOL,anastrozol,typo,
+name,ANATOXINA DIFTERICA PURIFICA,anatoxina-difterica,,Otra forma de escribir el nombre
+name,ANDUSOMERAN UNA VACUNA DE ARNM CONTRA LA COVID19,andusomeran,,Otra forma de escribir el nombre
+name,ANIFROLUMAB VIAL,anifrolumab,,Otra forma de escribir el nombre
+name,ANTIGENO DE LA SUPERFICIE DEL VIRUS DE LA HEPATITIS B,antigeno-de-superficie-del-virus-de-la-hepatitis-b,typo,
+name,ANTIGENO DEL VIRUS DE HEPATITIS AMAYOR,antigeno-del-virus-de-hepatitis-a,typo,
+name,ANTIPRINA,antipirina,typo,
+name,ANTITROMBINA DEANTITROMBINAIII,antitrombina-iii,typo,
+name,ANTITROMBINAI I HUMANA,antitrombina-iii-humana,typo,
+name,APROTINA SINTETICA,aprotinina,typo,
+name,APROTININA APROTININA 00UIC,aprotinina,,Otra forma de escribir el nombre
+name,APROTININA DE PULMON BOVINO,aprotinina,,Otra forma de escribir el nombre
+name,APROTININA DE PULMON BOVINO 500 KIU,aprotinina,,Otra forma de escribir el nombre
+name,APROTININA DE PULMON DE BOVINO,aprotinina,,Otra forma de escribir el nombre
+name,APROTININA UIC,aprotinina,,Otra forma de escribir el nombre
+name,ARGININA DE PERINDOPRIL,perindopril,,Otra forma de escribir el nombre
+name,ARIPRIPAZOL,aripiprazol,typo,
+name,ARMODAFINILIO,armodafinilo,typo,
+name,ASPARTAMO,aspartame,,
+name,ATAPULGITA,atapulguita,typo,
+name,ATORVASTINA,atorvastatina,typo,
+name,ATROPIMA,atropina,typo,
+name,AZITRIMCINA,azitromicina,typo,
+name,AZTREONAM MASARGININA EL AZTREONAM,aztreonam,,Otra forma de escribir el nombre
+name,AZUL DE TRIPAN RA,azul-de-tripano,,Otra forma de escribir el nombre
+name,AZUL NO 1 FD C CI 42090,azul-no-1,,Otra forma de escribir el nombre
+name,B BICARBONATO DE SODIO,bicarbonato-de-sodio,typo,
+name,B PERTUSIS,bordetella-pertussis,typo,
+name,B PERTUSIS INACTIVADO,bordetella-pertussis-inactivada,typo,
+name,B PERTUSIS IOU,bordetella-pertussis,typo,
+name,B PERTUSSIS 16UO,bordetella-pertussis,,Otra forma de escribir el nombre
+name,B PETRUSSIS,bordetella-pertussis,typo,
+name,B-CAROTENO,betacaroteno,,Otra forma de escribir el nombre
+name,B-ESCINA,escina,,Otra forma de escribir el nombre
+name,B-ESTRADIOL,estradiol,typo,
+name,BACILOS LACTICOS ACIDOFILOS,lactobacillus-acidophilus,,Otra forma de escribir el nombre
+name,BACITRACINA DE ZN,bacitracina,,Otra forma de escribir el nombre
+name,BACITRACINA ZINC,bacitracina,,Otra forma de escribir el nombre
+name,BACLOFEN,baclofeno,,
+name,BARIO,sulfato-de-bario,,Otra forma de escribir el nombre
+name,BARIO BARITA,sulfato-de-bario,,Otra forma de escribir el nombre
+name,BARIO ESPARMITA,sulfato-de-bario,,Otra forma de escribir el nombre
+name,BENFLUOOREX,benfluorex,typo,
+name,BENZAFIBRATO,bezafibrato,typo,
+name,BENZOIL PEROXIDO,peroxido-de-benzoilo,,Otra forma de escribir el nombre
+name,BENZOILO PEROXIDO,peroxido-de-benzoilo,,Otra forma de escribir el nombre
+name,BENZONIDAZOL,benznidazol,typo,
+name,BETA HISTIDINA,betahistina,typo,
+name,BETACAROTENO DILUCION DE BETACAROTENO,betacaroteno,,Otra forma de escribir el nombre
+name,BETACAROTENO OLEOSO,betacaroteno,,Otra forma de escribir el nombre
+name,BETACAROTENO75MGSUMINISTRANDO,betacaroteno,,Otra forma de escribir el nombre
+name,BETAMETASONA VALERATO DE COMO BETAMETASONA,betametasona,,Otra forma de escribir el nombre
+name,BETAXONOL,betaxolol,typo,
+name,BILIS DE BUEY PURIFICADA SECADA,bilis-de-buey,,Otra forma de escribir el nombre
+name,BIMONIDRINA,brimonidina,typo,
+name,BIOTIAN,biotina,typo,
+name,BIOTINA VIOTINA,biotina,typo,
+name,BISGLICINATO FERROSO QUELATO,bisglicinato-ferroso,,Otra forma de escribir el nombre
+name,BISGLICINATO FERROSO QUELATO FEEQUIVALENTE A DE HIERRO,bisglicinato-ferroso,,Otra forma de escribir el nombre
+name,BISGLICINATO FERROSO QUELATO HIERRO,bisglicinato-ferroso,,Otra forma de escribir el nombre
+name,BOLSA DE CLORURO,cloruro-de-sodio,,Otra forma de escribir el nombre
+name,BOLSA DE GLUCOSA,glucosa,,Otra forma de escribir el nombre
+name,BOPAMINA,ibopamina,typo,
+name,BORDATELLA PERTUSSIS,bordetella-pertussis,typo,
+name,BORDETELLA PERTUSSIS INACTIVADO,bordetella-pertussis-inactivada,,Otra forma de escribir el nombre
+name,BORMFENIRAMINA,bromfeniramina,typo,
+name,BORTEDELLA PERTUSSIS INACTIVADA POR CALOR EN PRESENCIA DE FORMALDEHIDO Y FENOXIETANOL,bordetella-pertussis-inactivada,typo,
+name,BORTEZOMIB ANHIDRIDO,bortezomib,,Otra forma de escribir el nombre
+name,BOSETAN,bosentan,typo,
+name,BROMAZEPAN,bromazepam,typo,
+name,BROMFENAC,bromfenaco,,
+name,BROMIPRIDE,bromopride,typo,
+name,BUCLICINA,buclizina,typo,
+name,BUPICAINA,bupivacaina,typo,
+name,BUPRENORPHINE,buprenorfina,,Otra forma de escribir el nombre
+name,CADA DE EMULSION DE LIPIDOS O20 CONTIENE FOSFATO DE HUEVO,fosfatidos-de-huevo,,Otra forma de escribir el nombre
+name,CADA DE GLUCOSA CON CALCIO CONTIENE CLUCOSA,glucosa,typo,
+name,CADA DE VACUNA VIRUS SARAMPIOSN,virus-del-sarampion,typo,
+name,CADA PARCHE CON13 DE ROTIGOTINA LIBERA EN24HORAS ROTIGOTINA,rotigotina,,Otra forma de escribir el nombre
+name,CADA PARCHE CON18MGDE ROTIGOTINA LIBERA 8MGDE ROTIGOTINA EN24HORAS,rotigotina,,Otra forma de escribir el nombre
+name,CALAMINA OXIDO DE HIERRO,calamina,,Otra forma de escribir el nombre
+name,CALAMINA OXIDO DE ZINC,calamina,,Otra forma de escribir el nombre
+name,CALAMINA OXIDO DE ZINC OXIDO FERRICO ROJO OXIDO FERRICO AMARILLO,calamina,,Otra forma de escribir el nombre
+name,CALCIO 15OO,citrato-de-calcio,,Otra forma de escribir el nombre
+name,CALCIO AAC,calcio,,Otra forma de escribir el nombre
+name,CALCIO BIHHIDRATADO,cloruro-de-calcio,typo,
+name,CALCIO CALCIO FOSFORO,fosfato-de-calcio,,Otra forma de escribir el nombre
+name,CALCIO CARBONATO PURISIMO,carbonato-de-calcio,,Otra forma de escribir el nombre
+name,CALCIO CITRATO MGCOMO CALCIO,citrato-de-calcio,,Otra forma de escribir el nombre
+name,CALCIO D PANTOTENATO,acido-pantotenico,,Otra forma de escribir el nombre
+name,CALCIO FOSFATO TRIBASICO FN,fosfato-tribasico-de-calcio,,Otra forma de escribir el nombre
+name,CALCIO PANTOTENICO,acido-pantotenico,,
+name,CALCIO SENOSIDOS,senosidos,,Otra forma de escribir el nombre
+name,CALCIO TETRHIDRATO,citrato-de-calcio,typo,
+name,CALCITONINA SALMON,calcitonina-de-salmon,,Otra forma de escribir el nombre
+name,CALCITONINA SINTETICA DE SALMON,calcitonina-de-salmon,,Otra forma de escribir el nombre
+name,CALCITROL,calcitriol,typo,
+name,CAMARA L-ALANINA,alanina,,Otra forma de escribir el nombre
+name,CANNABIDIOL CBD,cannabidiol,,Otra forma de escribir el nombre
+name,CAOLIN CHINA CLAY,caolin,,Otra forma de escribir el nombre
+name,CAOLIN COLOIDAL,caolin,,Otra forma de escribir el nombre
+name,CAPA DE LIBERACION 1 METILFENIDATO,metilfenidato,,Otra forma de escribir el nombre
+name,CAPECITABINE,capecitabina,,
+name,CAPO DE LIBERACION 2 METILFENIDATO,metilfenidato,typo,
+name,CAPSULAR PURIFICADO HIB POLISACARIDO CONJUGADO CON TOXOIDE TETANICO,polisacarido-capsular-de-haemophilus-influenzae-tipo-b-conjugado-con-toxoide-tetanico,,Otra forma de escribir el nombre
+name,CARBAZEPINA,,unclear,Escritura dudosa: el texto y su registro no dejan claro qué principio es
+name,CARBOHIDRATO,carbohidratos,typo,
+name,CARBOMER 974P,carbomero-974-p,typo,
+name,CARBOMER P,carbomero,,Otra forma de escribir el nombre
+name,CARBONATO,carbonato-de-calcio,,Otra forma de escribir el nombre
+name,CARBONATO DE CAL,carbonato-de-calcio,,Otra forma de escribir el nombre
+name,CARBONATO DE CALCIO PG,carbonato-de-calcio,typo,
+name,CARBONATO DE CALCIO1500GM,carbonato-de-calcio,,Otra forma de escribir el nombre
+name,CARBONATO DE HIDROGENO Y SODIO,bicarbonato-de-sodio,,Otra forma de escribir el nombre
+name,CARBONATODECALCIOHEAVY,carbonato-de-calcio,,Otra forma de escribir el nombre
+name,CARBOXINAMINA,carbinoxamina,typo,
+name,CARNITINA,levocarnitina,,
+name,CARVELIDOL,carvedilol,typo,
+name,CASCARA DE ISPAGULA,cascara-de-ispaghula,typo,
+name,CASCARILLA DE PSYLLIUM PLANTAGO,cascarilla-de-psyllium,,Otra forma de escribir el nombre
+name,CASTANA DE INDIAS,castano-de-indias,typo,
+name,CEFADRINA,cefradina,typo,
+name,CEFADROXIL,cefadroxilo,,
+name,CEFALOTINA SODICO NEUTRA,cefalotina,,Otra forma de escribir el nombre
+name,CEFEPIME,cefepima,,
+name,CEFEPIME HIDROCLORHIDRATOY L-ARGININA,cefepima,,Otra forma de escribir el nombre
+name,CEFEPINA,cefepima,typo,
+name,CEFIXIME,cefixima,,
+name,CEFOPARAZONA,cefoperazona,typo,
+name,CEFOTAXIME,cefotaxima,,
+name,CEFRADILO,cefadroxilo,typo,
+name,CEFRADOXILO,cefadroxilo,typo,
+name,CEFTADIZIMA PRA INYECCION,ceftazidima,typo,
+name,CEFTAZIDIME,ceftazidima,,
+name,CELECOXIBIHT,celecoxib,,Otra forma de escribir el nombre
+name,CELULA DE BORDETELA PERTUSSIS INACTIVADA,bordetella-pertussis-inactivada,typo,
+name,CELULAS INACTIVAS DE BORDETELLA PERTUSSIS,bordetella-pertussis-inactivada,,Otra forma de escribir el nombre
+name,CETERIZINA,cetirizina,typo,
+name,CETILPIRIDINO,cetilpiridinio,typo,
+name,CHAMPIOJO CIPERMETRINA,cipermetrina,,Otra forma de escribir el nombre
+name,CHOLECALCIFEROL,colecalciferol,typo,
+name,CHROMIUN AAC,cromo,typo,
+name,CIANOCOBALAMINA WS,cianocobalamina,typo,
+name,CIANOCOBOLAMINA,cianocobalamina,typo,
+name,CINC,zinc,,Otra forma de escribir el nombre
+name,CINITRAPIDA,cinitaprida,typo,
+name,CINNARIZINA,cinarizina,typo,
+name,CIPROFLOXACINA ON,ciprofloxacina,typo,
+name,CIPROFLOXACINO,ciprofloxacina,,
+name,CIPROFLOXACINO BETAINA,ciprofloxacina,,Otra forma de escribir el nombre
+name,CIPROFLOXACINO CLORHIDRATO C D,ciprofloxacina,,Otra forma de escribir el nombre
+name,CIPROHEPTADINA PIRIDOXAL,ciproheptadina,,Otra forma de escribir el nombre
+name,CIPROTERONA ACETAT,ciproterona,typo,
+name,CIPROTERONA CETATO,ciproterona,typo,
+name,CISAPRIDA CLORHIDRATO EQUIVLENTEACISAPRIDA,cisaprida,typo,
+name,CISTEAMINE,cisteamina,,
+name,CISTEINA MENOS QUE,cisteina,,Otra forma de escribir el nombre
+name,CITRATO TRICALCICO,citrato-de-calcio,,El mismo compuesto con otro nombre químico
+name,CITRATO TRISODICO,citrato-de-sodio,,El mismo compuesto con otro nombre químico
+name,CITRATRATO DE HIERRO Y AMONIO,citrato-de-hierro-y-amonio,typo,
+name,CLADRIBINE,cladribina,,
+name,CLAVULANATO POTASIO DIOXIDO DE SILICIO,acido-clavulanico,,Otra forma de escribir el nombre
+name,CLEBOPRIDE,cleboprida,,Otra forma de escribir el nombre
+name,CLEMASTINA HIDROFUMARATO,clemastina,,Otra forma de escribir el nombre
+name,CLEMBUTEROL,clenbuterol,typo,
+name,CLEMIZOL PENICILINA G,penicilina-g,,Otra forma de escribir el nombre
+name,CLOBETAZOL,clobetasol,typo,
+name,CLONIXINIO,clonixina,typo,
+name,CLOPIDOGREL SULFATO HIDROGENADO,clopidogrel,,Otra forma de escribir el nombre
+name,CLOPIDROGEL,clopidogrel,typo,
+name,CLORAL,hidrato-de-cloral,,Otra forma de escribir el nombre
+name,CLORHEXIDINA B P,clorhexidina,typo,
+name,CLOROQUINONA,cloroquina,typo,
+name,CLOROZEPATO,clorazepato,typo,
+name,CLORPROMAZINACLORHIDRATOEEQUIVALENTEACLORPROMAZINA,clorpromazina,,Otra forma de escribir el nombre
+name,CLORURO DE SODICO,cloruro-de-sodio,typo,
+name,CLORURO DE TIAMINA,tiamina,,Otra forma de escribir el nombre
+name,CLOSTRIDIUM BOTULINUM TOXINA TIPO A,toxina-botulinica-tipo-a,,Otra forma de escribir el nombre
+name,COBALTOUS,cobalto,,Otra forma de escribir el nombre
+name,COBRE AAC,cobre,,Otra forma de escribir el nombre
+name,COENZIME Q-10,coenzima-q10,typo,
+name,COLECALCIFEROL EN ACEITE,colecalciferol,,Otra forma de escribir el nombre
+name,COLECALCIFEROL SEMIELABORADO,colecalciferol,,Otra forma de escribir el nombre
+name,COLECALCIFEROL TIPO,colecalciferol,,Otra forma de escribir el nombre
+name,COLESTIRAMINA RESINA,colestiramina,,Otra forma de escribir el nombre
+name,COMO CALCIO FOSFATO DIBASICO,fosfato-dibasico-de-calcio,,Otra forma de escribir el nombre
+name,COMPLEJO CROMO,cromo,,Otra forma de escribir el nombre
+name,COMPLEJO DE HIERRO SACARATO,sacarato-de-hierro,,Otra forma de escribir el nombre
+name,COMPLEJO DE MOLIBDENO,molibdeno,,Otra forma de escribir el nombre
+name,COMPLEJO SELENIO,selenio,,Otra forma de escribir el nombre
+name,COMPLEJO YODO POLAMAXER,complejo-yodo-poloxamero,typo,
+name,COMPLEJO YODO-POLAXAMER,complejo-yodo-poloxamero,typo,
+name,COMPLEJO YODO-POLAXAMERO,complejo-yodo-poloxamero,typo,
+name,CONDROITINA SULFATADA,condroitina,,Otra forma de escribir el nombre
+name,CONDROITINA SULFATO ALTA DENSIDAD,condroitina,,Otra forma de escribir el nombre
+name,CONDROITINA SULFATO NOC,condroitina,,Otra forma de escribir el nombre
+name,CONTENIDO EN PROTEINA PLASMATICA PROMEDIO ENTRE,proteina-plasmatica-humana,,Otra forma de escribir el nombre
+name,CORURO DE SODIO,cloruro-de-sodio,typo,
+name,CROMIO,cromo,typo,
+name,CROSCARAMELOSA,croscarmelosa,typo,
+name,CRYSTALLINE BOVINE SERUM ALBUMIN,albumina-serica-bovina,,Otra forma de escribir el nombre
+name,CULTIVO DE LACTOBACILLUS CASEI RHAMNOSUS DODERLEINI,lactobacillus-casei-variedad-rhamnosus,,Otra forma de escribir el nombre
+name,CULTIVO DE LACTOBACILLUS CASEI VARIEDAD RHAMNOSUS DODERLEINI,lactobacillus-casei-variedad-rhamnosus,,Otra forma de escribir el nombre
+name,CURCUMIN,curcumina,,Otra forma de escribir el nombre
+name,D-BIOTINA,biotina,,
+name,D-GLUCONA DE COBRE III,gluconato-de-cobre,,Otra forma de escribir el nombre
+name,D-GLUCOSAMINA,glucosamina,typo,
+name,D-PANTENOL,dexpantenol,,
+name,D-PSEUDOEFEDRINA,pseudoefedrina,typo,
+name,D-SORBITA,sorbitol,,Otra forma de escribir el nombre
+name,DACLIXIMAB,daclizumab,typo,
+name,DANURAVIR,darunavir,typo,
+name,DAPAGLIFOZINA,dapagliflozina,typo,
+name,DASATINIB ANHIDRIDO,dasatinib,,Otra forma de escribir el nombre
+name,DAUNORRUBICINA,daunorubicina,typo,
+name,DEMAGNESIO,magnesio,typo,
+name,DESASONIDA,desonida,typo,
+name,DESKETOPROFENO,dexketoprofeno,typo,
+name,DESLORADINA,desloratadina,typo,
+name,DESLORATADINA NO,desloratadina,typo,
+name,DESOMATOSTATINA,somatostatina,typo,
+name,DEXAMETASONA ALCOHOL,dexametasona,,Otra forma de escribir el nombre
+name,DEXAMETASONA FOSFATO DE SODIOUSP,dexametasona,,Otra forma de escribir el nombre
+name,DEXCLORFENIDAMINA,dexclorfeniramina,typo,
+name,DEXKETROPROFENO,dexketoprofeno,typo,
+name,DEXLANSOPRAZOLL,dexlansoprazol,typo,
+name,DEXLANZOPLAZOL,dexlansoprazol,typo,
+name,DEXLANZOPRAZOL,dexlansoprazol,typo,
+name,DEXTOSA,dextrosa,typo,
+name,DEXTRAN,dextrano,,Otra forma de escribir el nombre
+name,DEXTRAN 70,dextrano-70,,Otra forma de escribir el nombre
+name,DEXTROCLORFENIRAMINA,dexclorfeniramina,,Otra forma de escribir el nombre
+name,DEXTROSA GLUCOSA,dextrosa,,Otra forma de escribir el nombre
+name,DHIDRATADO,cloruro-de-calcio,typo,
+name,DIACIDO DE POTASIO,fosfato-monobasico-de-potasio,,Otra forma de escribir el nombre
+name,DIAZEPAN,diazepam,typo,
+name,DIBASICO CALCICO Y CALCIO CARBONATO,,groups,Nombra más de un principio
+name,DICLOFENAC,diclofenaco,,
+name,DICLOFENACOSODICO,diclofenaco,,Otra forma de escribir el nombre
+name,DICLOXACINA,dicloxacilina,typo,
+name,DIETILAMINA SALICILATO,salicilato-de-dietilamina,,Otra forma de escribir el nombre
+name,DIFLUCORTOLONA M20,diflucortolona,,Otra forma de escribir el nombre
+name,DIFLUOCORTOLONA VALERIANATO,diflucortolona,,Otra forma de escribir el nombre
+name,DIHIDROGENO,fosfato-monobasico-de-sodio,,Otra forma de escribir el nombre
+name,DIHIDROXIDO DE POTASIO,hidroxido-de-potasio,,
+name,DIHIDROXIDO DE SODIO,hidroxido-de-sodio,,
+name,DILUIR TROMBINA HUMANA,trombina-humana,,Otra forma de escribir el nombre
+name,DINITRATO DE ISOSORBIDE,dinitrato-de-isosorbida,,Otra forma de escribir el nombre
+name,DIOSMINA DIOSMINA FLAVONOIDES,diosmina,,Otra forma de escribir el nombre
+name,DIOSMINA FLAVONOIDE,diosmina,,Otra forma de escribir el nombre
+name,DIOXIDO DE SILICE,dioxido-de-silicio,,Otra forma de escribir el nombre
+name,DIOXIO SILICIO,dioxido-de-silicio,typo,
+name,DISMUTASE SUPEROXIDE,superoxido-dismutasa,,Otra forma de escribir el nombre
+name,DITIAZEM,diltiazem,typo,
+name,DIVALPROEX,acido-valproico,,Otra forma de escribir el nombre
+name,DIYODOHIDROXIQUINOLINA,diyodohidroxiquinoleina,,Otra forma de escribir el nombre
+name,DL50VENENO DE CROTALUS SP,veneno-de-crotalus-sp,,Otra forma de escribir el nombre
+name,DL50VENENO DEBOTHROPSSP,veneno-de-bothrops-sp,,Otra forma de escribir el nombre
+name,DOBLE DE SODIO Y POTASIO,tartrato-de-sodio-y-potasio,,Otra forma de escribir el nombre
+name,DOMPERODINA,domperidona,typo,
+name,DONEPECILO,donepezilo,typo,
+name,DONEPEZIL,donepezilo,,
+name,DORNASA DESOXIRRIBONUCLEASA I HUMANA RECOMBINANTE,dornasa,,Otra forma de escribir el nombre
+name,DOROPINEM,doripenem,typo,
+name,DORZALAMINA,dorzolamida,typo,
+name,DOS ANTERIORES,,unclear,Remite a otras filas del registro
+name,DOS CON DE EZETIMIBA,ezetimiba,,Otra forma de escribir el nombre
+name,DOXASOZINA,doxazosina,typo,
+name,DOXAZOSIN,doxazosina,,
+name,DOXIMALINA,doxilamina,typo,
+name,DOXORRUBICINA,doxorubicina,typo,
+name,DOXORUBICINA CLORHIDRATO LIPOSOMAL,doxorubicina-liposomal,,Otra forma de escribir el nombre
+name,DOXORUBICINA CLORHIDRATO LIPOSOMAL PEGILADA,doxorubicina-liposomal-pegilada,,Otra forma de escribir el nombre
+name,DROSPERINONA,drospirenona,typo,
+name,DROSPIRENONA ROSA,drospirenona,,Otra forma de escribir el nombre
+name,DROXIOPA,,unclear,Escritura dudosa: el texto y su registro no dejan claro qué principio es
+name,DUBESUNIDA,budesonida,typo,
+name,DUTASTERIDE,dutasterida,,
+name,EBASTATINE,ebastina,typo,
+name,EDOXAVAN,edoxaban,typo,
+name,EFMOROCTOCOG ALFA FACTOR DE COAGULACION VIII PROTEINA DE FUSION FC RFVIIIFC,efmoroctocog-alfa,,Otra forma de escribir el nombre
+name,EMULSION DE SIMETICONA,simeticona,,Otra forma de escribir el nombre
+name,ENALAPRILATO,enalaprilat,,Otra forma de escribir el nombre
+name,ENAPRIL,enalapril,typo,
+name,ENCCORAFENIB,encorafenib,typo,
+name,ENTACAPONE,entacapona,,
+name,ENZIMA LACTASA,lactasa,,Otra forma de escribir el nombre
+name,EOMICINA,neomicina,typo,
+name,EPINASTRINA,epinastina,typo,
+name,EPIRRUBICINA,epirubicina,typo,
+name,EPO RECOMBINANTE HUMANA,eritropoyetina-humana-recombinante,,Otra forma de escribir el nombre
+name,EPOYETINA BETA,epoetina-beta,typo,
+name,ERGOLID,ergoloide,typo,
+name,ERITROMICINA BASEF EU,eritromicina,,Otra forma de escribir el nombre
+name,ERITROSINA,,unclear,Escritura dudosa: el texto y su registro no dejan claro qué principio es
+name,ESENCIA DE EUCALIPTUS,esencia-de-eucalipto,,Otra forma de escribir el nombre
+name,ESPORAS DE BACILLUS CLAUSII RESISTENTE A POLI ANTIBIOTICOS,esporas-de-bacillus-clausii,,Otra forma de escribir el nombre
+name,ESPORAS DE BACILLUS CLAUSII2000 MILLONES,esporas-de-bacillus-clausii,,Otra forma de escribir el nombre
+name,ESTANO MAXIMO X2H2O,cloruro-de-estano,,Otra forma de escribir el nombre
+name,ESTEARIL,estearilfumarato-de-sodio,,Otra forma de escribir el nombre
+name,ESTER BORONICO DE MANITOL,bortezomib,,Otra forma de escribir el nombre
+name,ESTER-C CALCIO ASCORBATO,acido-ascorbico,,Otra forma de escribir el nombre
+name,ESTRADIOL Y DIDROGESTERONA ESTRADIOL,estradiol,,Otra forma de escribir el nombre
+name,ESTREPTOKINASA,estreptoquinasa,typo,
+name,ESTREPTOQUINASA ESTA PENDIENTE,estreptoquinasa,,Otra forma de escribir el nombre
+name,ESTREPTOQUINASAXXXXX,estreptoquinasa,,Otra forma de escribir el nombre
+name,ESTRETOQUINASA,estreptoquinasa,typo,
+name,ESTROGENOS CONJUGADOS DESECADOS,estrogenos-conjugados,,Otra forma de escribir el nombre
+name,ESTROGENOS CONJUGADOS DESHIDRATADOS,estrogenos-conjugados,,Otra forma de escribir el nombre
+name,ESTROGENOS CONJUGADOS PUROS,estrogenos-conjugados,,Otra forma de escribir el nombre
+name,ESTROGENOS CONJUGADOS Y AJUSTAR,estrogenos-conjugados,,Otra forma de escribir el nombre
+name,ESTROGENOS NATURALES CONJUGADOS,estrogenos-conjugados,,Otra forma de escribir el nombre
+name,ESZOPLICONA,eszopiclona,typo,
+name,ETHAMBUTOL,etambutol,typo,
+name,ETINIL ESTRADIO,etinilestradiol,typo,
+name,EXAMETAZIMA,exametazime,,
+name,EXTRACTO DE HIERBA DE SEN JOHN,extracto-de-hierba-de-san-juan,typo,
+name,EXTRACTO DE RUCCUS ACULEATUS ESTANDARIZADO,extracto-estandarizado-de-ruscus-aculeatus,typo,
+name,EXTRACTO FLUIDO BOLDO,extracto-fluido-de-boldo,typo,
+name,EXTRACTO FLUIDO CASCARA SAGRADA,extracto-fluido-de-cascara-sagrada,typo,
+name,EXTRACTO FLUIDO RUIBARBO,extracto-fluido-de-ruibarbo,typo,
+name,EXTRACTO GYNKGO BILOBA,extracto-de-ginkgo-biloba,typo,
+name,EXTRACTO NORMALIZADO DE LA CORTEZA DE PINUS PINASTER,extracto-normalizado-de-la-corteza-del-pinus-pinaster,typo,
+name,EXTRACTO SECO DE CRATAE GYS,extracto-seco-de-crataegus,typo,
+name,EXTRACTO SECO DE ISOFLAVONA,extracto-seco-de-isoflavonas,typo,
+name,EZETIMIBE,ezetimiba,,
+name,FACTOR ANTIHEMOFILICO RECOMBINADO,factor-antihemofilico-recombinante,typo,
+name,FACTOR DE VON WILLEBRAND,factor-von-willebrand,typo,
+name,FACTOR DE VON WILLEBRANDFVW RCO,factor-von-willebrand,,Otra forma de escribir el nombre
+name,FACTOR HUMANO VON WILLEBRAN,factor-humano-von-willebrand,typo,
+name,FACTOR IX DE COAGULACION HUMANA,factor-ix-de-coagulacion-humano,,
+name,FACTOR IX DE COAGULACION RECOMBINANTE RFIX,factor-ix-de-coagulacion-recombinante,,Otra forma de escribir el nombre
+name,FACTOR IX DE COAGULACION RFIX,factor-ix-de-coagulacion-recombinante,,Otra forma de escribir el nombre
+name,FACTOR VII RECOMBINANTE DE COAGULACION EPTACOG ALFA ACTIVADO,factor-viia-recombinante-de-coagulacion-eptacog-alfa-activado,typo,
+name,FACTOR VIII COAGULACION HUMANO,factor-viii-de-coagulacion-humano,typo,
+name,FACTOR VIII DE COAGULACION HUMANA,factor-viii-de-coagulacion-humano,,
+name,FACTOR VON WILLEBRAN,factor-von-willebrand,typo,
+name,FACTOR VON WILLEBRAND FVW RCO,factor-von-willebrand,,Otra forma de escribir el nombre
+name,FACTOR VON WILLEBRAND HUMANO,factor-de-von-willebrand-humano,typo,
+name,FASE ESTRADIOL,estradiol,,Otra forma de escribir el nombre
+name,FASE II ESTRADIOL,estradiol,,Otra forma de escribir el nombre
+name,FENILBUTASONA,fenilbutazona,typo,
+name,FENILPROPALAMINA,fenilpropanolamina,typo,
+name,FENITOLOXAMINA,feniltoloxamina,typo,
+name,FENOBARBITAL ACIDO,fenobarbital,,Otra forma de escribir el nombre
+name,FENOFRIBRATE,fenofibrato,typo,
+name,FENOXIMETIL PENICILINA DE POTASIO,fenoximetilpenicilina,,Otra forma de escribir el nombre
+name,FENOZOPIRIDINA,fenazopiridina,typo,
+name,FENTANIL,fentanilo,,
+name,FENTANILO ALCALOIDE,fentanilo,,Otra forma de escribir el nombre
+name,FERRICO SOLUBLE,fosfato-ferrico,,Otra forma de escribir el nombre
+name,FERRONIL HIERRO,hierro,,Otra forma de escribir el nombre
+name,FERRONIL HIERRO HIERRO,hierro,,Otra forma de escribir el nombre
+name,FERROSO HEPAHIDRATADO,sulfato-ferroso,typo,
+name,FERROSO HIERRO,fumarato-ferroso,,Otra forma de escribir el nombre
+name,FIBROGENO HUMANO,fibrinogeno-humano,typo,
+name,FILAMENTOS DE HEMAGLUTININA,hemaglutinina-filamentosa,,Otra forma de escribir el nombre
+name,FILGASTRIM RECOMBINANTE,filgrastim,typo,Otra forma de escribir el nombre
+name,FILGRASTIM RECOMBINANTE,filgrastim,,Otra forma de escribir el nombre
+name,FINASTERIDE,finasterida,,
+name,FLORURO DE SODIO,fluoruro-de-sodio,typo,
+name,FLUCOCINOLONA,fluocinolona,typo,
+name,FLUCORTOLONA,,unclear,Escritura dudosa: el texto y su registro no dejan claro qué principio es
+name,FLUNISOLIDE,flunisolida,,Otra forma de escribir el nombre
+name,FLUOROMATOLONA,fluorometolona,typo,
+name,FLUOROMETALONA,fluorometolona,typo,
+name,FLUPENTIXOL DIHIDRO,flupentixol,,Otra forma de escribir el nombre
+name,FLURBIPROFEN,flurbiprofeno,,
+name,FLUTICASONA CANTIDAD QUE,fluticasona,,Otra forma de escribir el nombre
+name,FOLINATO DE CALCIO 5H2O127,acido-folinico,,Otra forma de escribir el nombre
+name,FOLITROPINA BETA FSH,folitropina-beta,,Otra forma de escribir el nombre
+name,FOLITROPINA BETA HORMONA FOLICULO ESTIMULANTE RECOMBINANTE,folitropina-beta,,Otra forma de escribir el nombre
+name,FORMULACION CON BUFFER,,unclear,Describe la formulación de la vacuna
+name,FOSCARNET TRIISODICO,foscarnet,typo,
+name,FOSFATIDALCOLINA,fosfatidilcolina,typo,
+name,FOSFATIDALETANOLAMINA,fosfatidiletanolamina,typo,
+name,FOSFATIDALSERINA,fosfatidilserina,typo,
+name,FOSFATIDIL,fosfatidilcolina,,Otra forma de escribir el nombre
+name,FOSFATO ACIDO DE CALCIO,fosfato-dibasico-de-calcio,,Otra forma de escribir el nombre
+name,FOSFATO BIBASICO DE CALCIO,fosfato-dibasico-de-calcio,typo,
+name,FOSFATO BICALCICO,fosfato-dibasico-de-calcio,,El mismo compuesto con otro nombre químico
+name,FOSFATO DE DICALCICO,fosfato-dibasico-de-calcio,typo,El mismo compuesto con otro nombre químico
+name,FOSFATO DIBASICO DICALCICO,fosfato-dibasico-de-calcio,,El mismo compuesto con otro nombre químico
+name,FOSFATO DICALCICO,fosfato-dibasico-de-calcio,,El mismo compuesto con otro nombre químico
+name,FOSFATO DICALCICO DIBASICO,fosfato-dibasico-de-calcio,,El mismo compuesto con otro nombre químico
+name,FOSFATO DISODICO DE HIDROGENO,fosfato-dibasico-de-sodio,,Otra forma de escribir el nombre
+name,FOSFATO POTASICO DIBASICO,fosfato-dibasico-de-potasio,,Otra forma de escribir el nombre
+name,FOSFATO TRICALCICO,fosfato-tribasico-de-calcio,,El mismo compuesto con otro nombre químico
+name,FOSFATO TRICALCICO DE CALCIO,fosfato-tribasico-de-calcio,,Otra forma de escribir el nombre
+name,FOSFESTROL TETRASODIOCO,fosfestrol,typo,
+name,FOSFOLIPIDOS DEL HUEVO,fosfolipidos-de-huevo,typo,
+name,FRACCION FLAVONOIDE PURIFICADA Y MICRONIZADA1000,fraccion-flavonoide,,Otra forma de escribir el nombre
+name,FRACCIONES RIBOSOMALES DE KLEIBSIELLA PNEUMONIAE,fracciones-ribosomales-de-klebsiella-pneumoniae,typo,
+name,FRACCIONESMEMBRANOSAS PROTEOGLICANOSDEKLEBSIELLAPNEUMONIAE,fracciones-membranosas-de-klebsiella-pneumoniae,,Otra forma de escribir el nombre
+name,FRACCIONESRIBOSOMALES RIBOSOMASDEKLEBSIELLAPNEUMONIAE,fracciones-ribosomales-de-klebsiella-pneumoniae,,Otra forma de escribir el nombre
+name,FRUTOS DE SEN DE TINNEVELLY Y O DE ALEJANDRIA,frutos-de-sen,,Otra forma de escribir el nombre
+name,FULVESTRAN,fulvestrant,typo,
+name,FUMARATO DE HIERRO,fumarato-ferroso,,El mismo compuesto con otro nombre químico
+name,FURAZOLIDINA,furazolidona,typo,
+name,GABAPENTIN,gabapentina,,
+name,GAPENTIN,gabapentina,typo,
+name,GELATINA FARMACEUTICA,gelatina,,Otra forma de escribir el nombre
+name,GELATINA POLISUCCINATO,gelatina-succinilada,,Otra forma de escribir el nombre
+name,GELATINA SUCCILINADA,gelatina-succinilada,typo,
+name,GEMFIBROZIL,gemfibrozilo,,
+name,GEMTUZUMAB OZOGAMICINA CONJUGADO,gemtuzumab-ozogamicina,,Otra forma de escribir el nombre
+name,GENFIBROZILO,gemfibrozilo,typo,
+name,GINSENG EXTRACTO ESTANDARIZADO,extracto-estandarizado-de-ginseng,,Otra forma de escribir el nombre
+name,GLATIRAMERO,glatiramer,,
+name,GLICAZIDA,gliclazida,typo,
+name,GLICERIL TRINITRATO,trinitrato-de-glicerilo,,Otra forma de escribir el nombre
+name,GLICERILO GUAYACOLATO,gliceril-guayacolato,typo,
+name,GLICERINAPROCESADA,glicerina,,Otra forma de escribir el nombre
+name,GLICEROFOSFATO,glicerofosfato-de-sodio,,Otra forma de escribir el nombre
+name,GLICERYL GUAYACOLATO,gliceril-guayacolato,typo,
+name,GLICLAZIDE,gliclazida,,
+name,GLICOL POLIETILENICO,polietilenglicol,,Otra forma de escribir el nombre
+name,GLICOLSALICILATO,salicilato-de-glicol,,Otra forma de escribir el nombre
+name,GLIMEPIRIDA IHT,glimepirida,,Otra forma de escribir el nombre
+name,GLIPZIDE,glipizida,typo,
+name,GLUCOBIONATO DE CALCIO ORAL,glucobionato-de-calcio,,Otra forma de escribir el nombre
+name,GLUCONO LACTATO DE CALCIO ORAL,gluconolactato-de-calcio,,Otra forma de escribir el nombre
+name,GLUCOSA MONOHIDRATA,glucosa,,Otra forma de escribir el nombre
+name,GLUCOSAMINA SULFATO 2KCL,glucosamina,,Otra forma de escribir el nombre
+name,GLYCINA,glicina,typo,
+name,GLYCYRRHICIZA GLABRA,glycyrrhiza-glabra,typo,
+name,GRAGEA COLOR AMARILLO ETINILESTRADIOL,etinilestradiol,,Otra forma de escribir el nombre
+name,GRAGEAS DE 17B ESTRADIOL DE RELLENO 17B-ESTRADIOL,17-beta-estradiol,,Otra forma de escribir el nombre
+name,GRASAS,grasa,typo,
+name,GUAYACOLATO GLICERILO,guayacolato-de-glicerilo,typo,
+name,GUAYACOLATO GLICERYL ETER,guayacolato-de-glicerilo,,Otra forma de escribir el nombre
+name,GUYACOLATODEGLICERILO,guayacolato-de-glicerilo,typo,
+name,HAEMOPHILUS INFLUENZAE I,haemophilus-influenzae,typo,
+name,HALOTANO FARMACOPEA EUROPEA,halotano,,Otra forma de escribir el nombre
+name,HEMAGLUTINA FILAMENTOSA,hemaglutinina-filamentosa,typo,
+name,HEMAGLUTININA FILAMENTOSA HAF,hemaglutinina-filamentosa,,Otra forma de escribir el nombre
+name,HEPARINA SODICO DE BAJO PESO MOLECULAR,heparina-de-bajo-peso-molecular,,Otra forma de escribir el nombre
+name,HEPERINA,heparina,typo,
+name,HEXAACETATO DE TETRACOSACTIDO,tetracosactida,,Otra forma de escribir el nombre
+name,HEXAHIDRICO CROMO III,cloruro-de-cromo,,Otra forma de escribir el nombre
+name,HIALURONATO SODICO INTRAARTICULAR,hialuronato-de-sodio,,Otra forma de escribir el nombre
+name,HIDROCORTIZONA,hidrocortisona,typo,
+name,HIDROGENADO DE CALCIO,fosfato-dibasico-de-calcio,,Otra forma de escribir el nombre
+name,HIDROGENADO TRIHIDRICO DE MAGNESIO,fosfato-dibasico-de-magnesio,,Otra forma de escribir el nombre
+name,HIDROGENO MALEATO DE LISURIDA,lisurida,,Otra forma de escribir el nombre
+name,HIDROGENO MALEATO DE METILERGOMETRINA,metilergometrina,,Otra forma de escribir el nombre
+name,HIDROXICLORURO DE PIRIDOXINA,piridoxina,typo,
+name,HIDROXICOBALAMINA,hidroxocobalamina,typo,
+name,HIDROXIDO DE ALUMINIO HUMEDOAL,hidroxido-de-aluminio,,Otra forma de escribir el nombre
+name,HIDROXIDO DE ALUMINIO Y MAGNESIO,,groups,Nombra más de un principio
+name,HIDROXIDO DE MAGNESIO HUMEDOAL,hidroxido-de-magnesio,,Otra forma de escribir el nombre
+name,HIDROXIPROPILMETILCELULOSA HV,hidroxipropilmetilcelulosa,typo,
+name,HIERRO AMINONIQUELADO,hierro-aminoquelado,typo,
+name,HIERRO AMINOQUELADO BIGLICINADO,hierro-aminoquelado-bisglicinado,typo,
+name,HIERRO BISGLICINATO QUELATO,bisglicinato-ferroso,,Otra forma de escribir el nombre
+name,HIERRO HIERRO AMINOQUELADO FE,hierro-aminoquelado,,Otra forma de escribir el nombre
+name,HIOSINA METIL,hioscina,typo,
+name,HOJAS DE SEN DE TINNEVELLY Y O DE ALEJANDRIA,hojas-de-sen,,Otra forma de escribir el nombre
+name,HOJAS DE SENN,hojas-de-sen,typo,
+name,HOMATROPINA METILBROMURO,metilbromuro-de-homatropina,,Otra forma de escribir el nombre
+name,HORMONA DE CRECIMIENTO HORMONA BIOSINTETICA,hormona-de-crecimiento,,Otra forma de escribir el nombre
+name,HORMONA DE CRECIMIENTO HUMANA BIOSISTETICA,hormona-de-crecimiento-humana,typo,
+name,HORMONA FOLICULO ESTUIMULANTE HUMANA,hormona-foliculo-estimulante-humana,typo,
+name,HORMONA HUMANA BIOSINTETICA DE CRECIMIENTO,hormona-de-crecimiento-humana,,Otra forma de escribir el nombre
+name,HORMONA LUTEINIZANTE HUMANARECOMBINATE LUTROPINAALFA ADICIONANUNEXCESO,lutropina-alfa,,Otra forma de escribir el nombre
+name,IBERSARTAN,irbesartan,typo,
+name,IBUPROFE,ibuprofeno,typo,
+name,IBUPROFEN,ibuprofeno,,
+name,IBUPROFENO C D,ibuprofeno,typo,
+name,IBUPROFENO CD90,ibuprofeno,,Otra forma de escribir el nombre
+name,IBUPROFENO GELATINA CAP MICROCAPSULAS,ibuprofeno,,Otra forma de escribir el nombre
+name,ICABAN,icatibant,typo,
+name,ICODEXTRIN,icodextrina,,Otra forma de escribir el nombre
+name,IDOXURINA,idoxuridina,typo,
+name,IDURSULFASE BETA,idursulfasa-beta,,Otra forma de escribir el nombre
+name,IMIPENEN Y CILASTATINA,,groups,Nombra más de un principio
+name,IMIPINEM,imipenem,typo,
+name,INDIO EN UNA CLORHIDRICA PH 2,cloruro-de-indio,,Otra forma de escribir el nombre
+name,INGREDIENTES GLIBENCLAMIDA,glibenclamida,,Otra forma de escribir el nombre
+name,INMONUGLOBULINA G,inmunoglobulina-g,typo,
+name,INMONUGLOBULINA G FUNCIONALMENTE INTACTA,inmunoglobulina-g,typo,
+name,INMUNOGLOBULINA G DISTRIBUCION DE LAS SUBCLASES DE IGG,inmunoglobulina-g,,Otra forma de escribir el nombre
+name,INMUNOGLOBULINA G HUMANA,inmunoglobulina-g,,Otra forma de escribir el nombre
+name,INMUNOGLOBULINA G INTACTA,inmunoglobulina-g,,Otra forma de escribir el nombre
+name,INMUNOGLOBULINA HUMANA IGG,inmunoglobulina-humana-g,typo,
+name,INMUNOGLOBULINA HUMANA NORMAL CON UNCONTENIDO,inmunoglobulina-humana,,Otra forma de escribir el nombre
+name,INMUNOGLOBULINA HUMANA NORMAL DE PLASMA VENOSO,inmunoglobulina-humana,,Otra forma de escribir el nombre
+name,INMUNOGLOBULINA HUMANA VIRUS INACTIVADA,inmunoglobulina-humana,,Otra forma de escribir el nombre
+name,INMUNOGLOBULINAS G,inmunoglobulina-g,typo,
+name,INSULINA ASPARTA,insulina-aspart,,
+name,INSULINA GLARGINE,insulina-glargina,,
+name,INSULINA HOE,insulina-glargina,,Otra forma de escribir el nombre
+name,INSULINA HR,insulina-humana,,Otra forma de escribir el nombre
+name,INSULINA HUMANA GT,insulina-humana,typo,
+name,INSULINA HUMANA GT HR,insulina-humana,,Otra forma de escribir el nombre
+name,INSULINA HUMANA RECOMBI NANATE,insulina-humana-recombinante,typo,
+name,INSULINAASPART600NMOL APROXIMAD,insulina-aspart,,Otra forma de escribir el nombre
+name,INTERFERON ALFA 2B HUMANO RECOMBINANTE,interferon-alfa-2b,,Otra forma de escribir el nombre
+name,INTERFERON ALFA 2B RECOMBINANTE HUMANO,interferon-alfa-2b,,Otra forma de escribir el nombre
+name,INTERFERON ALFA-2A HUMANO RECOMBINANTE,interferon-alfa-2a,,Otra forma de escribir el nombre
+name,INTERFERON ALFA-2A POR EXP,interferon-alfa-2a,,Otra forma de escribir el nombre
+name,INTERFERON BETA-1A RECOMBINANTE,interferon-beta-1a,,Otra forma de escribir el nombre
+name,INTERFERON RECOMBINANTE HUMANO ALFA 2B,interferon-alfa-2b,,Otra forma de escribir el nombre
+name,INTERFERON-B-1A,interferon-beta-1a,,Otra forma de escribir el nombre
+name,INTRALIPID ACEITE DE SOYA,aceite-de-soya,,Otra forma de escribir el nombre
+name,IODO,yodo,,Otra forma de escribir el nombre
+name,IOEXOL,iohexol,typo,
+name,IOHEXANOL,iohexol,typo,
+name,IONES ALUMINIO,aluminio,,Otra forma de escribir el nombre
+name,IOPRAMIDA,iopromida,typo,
+name,IOPROMIDACORRESPONDIENTE A DE YODO,iopromida,,Otra forma de escribir el nombre
+name,IPRATOPRIO,ipratropio,typo,
+name,IPRIOFLAVONA,ipriflavona,typo,
+name,IRBERSARTAN,irbesartan,typo,
+name,IRINOTECAN CL0RHIDRATO,irinotecan,typo,
+name,ISOCONAZOL M20,isoconazol,,Otra forma de escribir el nombre
+name,ISOFLAVONA,isoflavonas,typo,
+name,ISOFLAVONAS DE SOYA,isoflavona-de-soya,typo,
+name,ISOLEUCEMIA,isoleucina,typo,
+name,ISOMETEPTENO CLORHIDRATO ISOMETEPTENO,isometepteno,,Otra forma de escribir el nombre
+name,ISOMETHEPTENO,isometepteno,typo,
+name,ISONIACIDA,isoniazida,typo,
+name,ISONIACIDA BASTA,isoniazida,,Otra forma de escribir el nombre
+name,ISONIACIDA BPC,isoniazida,,Otra forma de escribir el nombre
+name,ISOPROPIL UNOPROSTONE,unoprostona-isopropilica,,Otra forma de escribir el nombre
+name,ISOSORBIDA DINITRATO,dinitrato-de-isosorbida,,Otra forma de escribir el nombre
+name,ISOSORBIDE DINITRATO,dinitrato-de-isosorbida,,Otra forma de escribir el nombre
+name,ITRACONAZOL SE EVAPORAN DURANTE EL PROCESO DE PRODUCCION,itraconazol,,Otra forma de escribir el nombre
+name,ITRIO COLOIDAL SUSPENSION COLOIDAL,itrio-coloidal,,Otra forma de escribir el nombre
+name,KAOLIN,caolin,typo,
+name,KETITOFENO,ketotifeno,typo,
+name,L ALANINAUSPI,alanina,,Otra forma de escribir el nombre
+name,L L SERINA,serina,,Otra forma de escribir el nombre
+name,L-ARGINA,arginina,typo,
+name,L-CARNITINA,levocarnitina,,
+name,L-CLOPERASTINA,levocloperastina,,Otra forma de escribir el nombre
+name,L-FENIL ALANINA,fenilalanina,typo,
+name,L-GLICINA,glicina,typo,
+name,L-GLUTATHIONINE REDUCED,glutation,typo,
+name,L-MENTOL,mentol,,
+name,L-SELENIUM METHIONINE,selenometionina,,Otra forma de escribir el nombre
+name,L-SELENOMETIONINA SELINATO,selenometionina,,Otra forma de escribir el nombre
+name,L-TIROCINA,tirosina,typo,
+name,L-TRYODOTIRONINA,l-triyodotironina,typo,
+name,LACTASE ENZYME,lactasa,,Otra forma de escribir el nombre
+name,LACTOBACILLUS ACIDOPHILLUS LB,lactobacillus-acidophilus,typo,
+name,LACTOBACILLUS DELBRUECKII SUBSP BULGARICUS,lactobacillus-delbrueckii-subesp-bulgaricus,typo,
+name,LACTOBACILOS ACIDOFILOS VIABLES,lactobacillus-acidophilus,,Otra forma de escribir el nombre
+name,LACTOBIONATO DE CALCIO2H2O ORAL,lactobionato-de-calcio,,Otra forma de escribir el nombre
+name,LAMIDUVINA,lamivudina,typo,
+name,LAMUVIDINA,lamivudina,typo,
+name,LANREOTIDE,lanreotida,,
+name,LANREOTIDO,lanreotida,,
+name,LANSOPRESOL,lansoprazol,typo,
+name,LANZOPRAZOL,lansoprazol,typo,
+name,LAPIRIUM,lapirio,,Otra forma de escribir el nombre
+name,LAPYRIUM,lapirio,typo,
+name,LEFLUNOMIDE,leflunomida,,
+name,LENALIDOMIDAS,lenalidomida,typo,
+name,LENOGASTRINA,lenograstim,typo,
+name,LEUCOVORIN,leucovorina,,
+name,LEUPROLIDE,leuprolida,,
+name,LEUPROLIDE ACETATO-GELATINA,leuprolida,,Otra forma de escribir el nombre
+name,LEVADURA DE CERVEZA SACCHAROMYCES CEREVISIAE,levadura-de-cerveza,,Otra forma de escribir el nombre
+name,LEVOFLOXACINO,levofloxacina,,
+name,LEVOMEPROMAZINA MALEATO HIDROGENO,levomepromazina,,Otra forma de escribir el nombre
+name,LEVONOGESTREL,levonorgestrel,typo,
+name,LEVOSULPIRIDA,levosulpiride,,
+name,LIDOCAINA CLORHIDRATO 8COMO LIDOCAINA,lidocaina,,Otra forma de escribir el nombre
+name,LIDOCAINA CLORHIDRATO GUA,lidocaina,,Otra forma de escribir el nombre
+name,LIDOCAINA HC,lidocaina,typo,
+name,LIDOCINA,lidocaina,typo,
+name,LISADO BACTERIAL,lisado-bacteriano,,Otra forma de escribir el nombre
+name,LISINA MONOCLORHIDRATO,lisina,,Otra forma de escribir el nombre
+name,LISINA USE,lisina,,Otra forma de escribir el nombre
+name,LOMEFLOXACINACLORHIDRATOCORRESPONDIENTEALOMEFLOXACINA,lomefloxacina,,Otra forma de escribir el nombre
+name,LOMEFLOXACINO,lomefloxacina,,Otra forma de escribir el nombre
+name,LORATADINA LRD-X,loratadina,,Otra forma de escribir el nombre
+name,LOSARTAN MONO-POTASICA,losartan,,Otra forma de escribir el nombre
+name,LOSARTAN MOONO-POTASICA,losartan,typo,
+name,LOVASTINA,lovastatina,typo,
+name,LUBIPROSTONA,lubiprostone,,
+name,LUMENFANTRINA,lumefantrina,typo,
+name,M-INOSITOL,inositol,typo,
+name,MACROGOL TIPO 8000,macrogol-8000,,Otra forma de escribir el nombre
+name,MAGALDRATE,magaldrato,,
+name,MAGNESIO CLORUROHEXADIHIDRATADO,cloruro-de-magnesio,,Otra forma de escribir el nombre
+name,MAGNESIOTRICILICATO,trisilicato-de-magnesio,typo,
+name,MANGANESIO,manganeso,typo,
+name,MANGANESO AAC,manganeso,,Otra forma de escribir el nombre
+name,MANGANESO II,manganeso,typo,
+name,MANGASO,manganeso,typo,
+name,MATERIAL INTRAGRANULAR MICOFENOLATO DE MOFETILO,micofenolato-de-mofetilo,,Otra forma de escribir el nombre
+name,MEBENDAZOL POLIMORFO C,mebendazol,,Otra forma de escribir el nombre
+name,MEBROFENIN,mebrofenina,,
+name,MEDROXIPROGESTERONA FEUMICRONIZADA,medroxiprogesterona,,Otra forma de escribir el nombre
+name,MEGLUMINA ANTIMONIATO,antimoniato-de-meglumina,,Otra forma de escribir el nombre
+name,MELOXICAN,meloxicam,typo,
+name,MENADIONA SODIO BISULFITO,menadiona,,Otra forma de escribir el nombre
+name,MENOTROPINA HP,menotropina,typo,
+name,MENTOL CRISTAL,mentol,,Otra forma de escribir el nombre
+name,MENTOL LEVOROTATORIO,mentol,,Otra forma de escribir el nombre
+name,MENTOL RACEMIO,mentol,typo,
+name,MEPIVACAINE,mepivacaina,,
+name,MERBROMIN,merbromina,,Otra forma de escribir el nombre
+name,MESALAMINE,mesalazina,typo,
+name,METAMIZOL SODICO TIPO T,metamizol,,Otra forma de escribir el nombre
+name,METAVANABDATO DE SODIO,metavanadato-de-sodio,typo,
+name,METAVANADATODE,metavanadato-de-sodio,typo,
+name,METHOTREXATE,metotrexato,typo,
+name,METIL 5-AMINO LEVULINATO,aminolevulinato-de-metilo,,Otra forma de escribir el nombre
+name,METIL PREDNISOLONA HIDROGENO,metilprednisolona,,Otra forma de escribir el nombre
+name,METILERGOMETRINIO HIDROGENO,metilergometrina,,Otra forma de escribir el nombre
+name,METILO SALICILATO,salicilato-de-metilo,,Otra forma de escribir el nombre
+name,METIONINA SELENIO,selenometionina,,Otra forma de escribir el nombre
+name,METOTREXATO DE SODIO,metotrexato,,Otra forma de escribir el nombre
+name,METOXALEM,metoxaleno,typo,
+name,METROTEXATO,metotrexato,typo,
+name,MEXLOCILLIN,mezlocilina,typo,Otra forma de escribir el nombre
+name,MEYTRODINAOL,metronidazol,typo,
+name,MEZLOCILLIN,mezlocilina,,Otra forma de escribir el nombre
+name,MGDE VITAMINA D,vitamina-d,,Otra forma de escribir el nombre
+name,MICOSTATIN NISTATINA,nistatina,,Otra forma de escribir el nombre
+name,MIDAZOLAM MALEATO EQUI VALENTE A MIDAZOLAM,midazolam,typo,
+name,MILK THISTLE EXTRACTO,extracto-de-milk-thistle,,Otra forma de escribir el nombre
+name,MINERAL SULFATO DE MANGANESO MANGANESO,sulfato-de-manganeso,,Otra forma de escribir el nombre
+name,MINIMO DICT DE VIRUS DE RUBEOLA VIVOS ATENUADOS CEPA WISTAR R,virus-de-la-rubeola-vivo-atenuado,,Otra forma de escribir el nombre
+name,MINITABLETAS DE TELMISARTAN,telmisartan,,Otra forma de escribir el nombre
+name,MINOXIDIL LOCION,minoxidil,,Otra forma de escribir el nombre
+name,MINOXIDIL TOPICA,minoxidil,,Otra forma de escribir el nombre
+name,MIOCAMICINA NO,miocamicina,,Otra forma de escribir el nombre
+name,MIRTAZAPINE,mirtazapina,,
+name,MNB RLP SUBFAMILIAA,proteina-rlp2086-subfamilia-a,,Otra forma de escribir el nombre
+name,MODAFINILO,modafinil,,
+name,MOLIBDANO,molibdeno,typo,
+name,MOLIBDATO,molibdato-de-sodio,,Otra forma de escribir el nombre
+name,MOLIBDATO DE SODIO GR MOLIBDENO,molibdato-de-sodio,,Otra forma de escribir el nombre
+name,MOLIBDATO DIBASICO DE SODIO,molibdato-de-sodio,,Otra forma de escribir el nombre
+name,MOLIBDENO DIHIDRICO DE SODIO,molibdato-de-sodio,,Otra forma de escribir el nombre
+name,MOLIBDENO MO,molibdeno,typo,
+name,MONOCLORHIDRATO DE LISINA,lisina,,Otra forma de escribir el nombre
+name,MONOCLORHIDRATODE METOCLOPRAMIDA,metoclopramida,,Otra forma de escribir el nombre
+name,MONOFLUORFOSFATO DE SODIO,monofluorofosfato-de-sodio,typo,
+name,MONOFLUORUROFOSFATO DE SODIO,monofluorofosfato-de-sodio,typo,
+name,MOXIFLOXACINO,moxifloxacina,,
+name,MULTIVITAMINICO,,groups,Mezcla de vitaminas
+name,MUPIROCIN,mupirocina,,Otra forma de escribir el nombre
+name,MYCOBACTERIUM BORISVIVAATENUADA 300000UNIDADESVIABLES,mycobacterium-bovis,typo,
+name,MYCOBACTERIUM BOVIS BCG,mycobacterium-bovis,,Otra forma de escribir el nombre
+name,MYCOBACTERIUMBOVIS VIVO ATENUADO,mycobacterium-bovis,,Otra forma de escribir el nombre
+name,N 2 AZUL GRIS,,unclear,El texto no nombra un principio que se pueda leer
+name,N-ACETILCISTEINA,acetilcisteina,,
+name,NADIFLOXACINO,nadifloxacina,,
+name,NADROPARINA CALCICO ANTI AXA,nadroparina,,Otra forma de escribir el nombre
+name,NADROPARINA CALCICO ANTI-XA,nadroparina,,Otra forma de escribir el nombre
+name,NALTROXENO,naltrexona,typo,
+name,NAPROXEN,naproxeno,,
+name,NAPROXEN 0,naproxeno,,Otra forma de escribir el nombre
+name,NEFAZOLINA,nafazolina,typo,
+name,NEURAMINIDASA DE TODAS,neuraminidasa,,Otra forma de escribir el nombre
+name,NEVIPARINA,nevirapina,typo,
+name,NIACINAMIDA EF,niacinamida,typo,
+name,NIACINAMIDA TIPO S,niacinamida,,Otra forma de escribir el nombre
+name,NICOTIDAMINA,nicotinamida,typo,
+name,NIFEDIPINA,nifedipino,,
+name,NIFUROXACIDA,nifuroxazida,typo,
+name,NIMEDIPINO,nimodipino,typo,
+name,NIMESULIDE,nimesulida,,
+name,NIMODIPINA,nimodipino,,
+name,NISOLDIPINOMICROFINO,nisoldipino,,Otra forma de escribir el nombre
+name,NISTATINA FARM EUROP,nistatina,,Otra forma de escribir el nombre
+name,NISTATINA UND,nistatina,,Otra forma de escribir el nombre
+name,NITAXOZANIDA,nitazoxanida,typo,
+name,NITRENDIPINA,nitrendipino,,
+name,NITROFUROXAZIDA,nifuroxazida,typo,
+name,NITROGENO C S,nitrogeno,,Otra forma de escribir el nombre
+name,NITROGLICERINA EN DEXTROSA,nitroglicerina,,Otra forma de escribir el nombre
+name,NITROGLICERINA QUE LIBERA EN 24HORAS,nitroglicerina,,Otra forma de escribir el nombre
+name,NITROGLICERINA QUE LIBERA MGEN 24 HORAS,nitroglicerina,,Otra forma de escribir el nombre
+name,NITROPUSIATO DE SODIO,nitroprusiato-de-sodio,typo,
+name,NOREPINEPHRINE,norepinefrina,,Otra forma de escribir el nombre
+name,NORFLOXACINO,norfloxacina,,
+name,NOROGESTIMATO,norgestimato,typo,
+name,OCTALOSANOL,octacosanol,typo,
+name,OCTREOTIDE,octreotida,,
+name,OFLOXACINO,ofloxacina,,
+name,ONDASENTRON,ondansetron,typo,
+name,ONDASETRON,ondansetron,typo,
+name,ORLISTAT NO,orlistat,typo,
+name,ORTININA,ornitina,typo,
+name,OXALAMINE,oxolamina,typo,
+name,OXCITOCINA,oxitocina,typo,
+name,OXIBENZONE,oxibenzona,,Otra forma de escribir el nombre
+name,OXIBUTINA,oxibutinina,typo,
+name,OXIBUTININO,oxibutinina,,
+name,OXIDO CUPRICO COBRE,oxido-cuprico,,Otra forma de escribir el nombre
+name,OXIDO DE CINC,oxido-de-zinc,typo,
+name,OXIDO DE HIERRO E-172,oxido-de-hierro,,Otra forma de escribir el nombre
+name,OXIDO FERRICO ROJON 30 CI 77491,oxido-ferrico-rojo,typo,
+name,OXIDO NITRICO 800PPM,oxido-nitrico,,Otra forma de escribir el nombre
+name,OXIDO NITRICO PPM MOL MOL,oxido-nitrico,,Otra forma de escribir el nombre
+name,OXIDODE ZINC ZN,oxido-de-zinc,,Otra forma de escribir el nombre
+name,OXITOCINA OXITOCINA SINTETICA,oxitocina,,Otra forma de escribir el nombre
+name,OXYCARBAMAZEPINA,oxcarbazepina,typo,
+name,PANCREATINA 4F,pancreatina,,Otra forma de escribir el nombre
+name,PANCREATINA X,pancreatina,typo,
+name,PANCREATINAIII,pancreatina,,Otra forma de escribir el nombre
+name,PANCREOLIPASA,pancrelipasa,typo,
+name,PANTETONATO DE CALCIO,acido-pantotenico,typo,
+name,PANTOTENATO DE CALCIO ACIDO PANTOTENICO,acido-pantotenico,,Otra forma de escribir el nombre
+name,PAPVERINA,papaverina,typo,
+name,PAROMICINA,paromomicina,typo,
+name,PEFLOXACINO,pefloxacina,,Otra forma de escribir el nombre
+name,PEGFILGRASTIN,pegfilgrastim,typo,
+name,PEMETREDEX,pemetrexed,typo,
+name,PENICILINA FENOXIMETILICA,fenoximetilpenicilina,,Otra forma de escribir el nombre
+name,PENICILINA G CLEMISOL 1MILLON,penicilina-g,typo,
+name,PENICILINA G CLEMIZOLE,penicilina-g-clemizol,,
+name,PENICILINA G DIBENZILICA,penicilina-g,,Otra forma de escribir el nombre
+name,PENICILINA G SODICO A I,penicilina-g,,Otra forma de escribir el nombre
+name,PENICILINA G1,penicilina-g,,Otra forma de escribir el nombre
+name,PENICILINA-CLEMIZOL CON LECITINA DE SOJA Y POLISORBATO 80,penicilina-g,,Otra forma de escribir el nombre
+name,PENTAMIDINA DIISETIONATO,pentamidina,typo,
+name,PENTETREOTIDE,pentetreotida,,Otra forma de escribir el nombre
+name,PENTOXIFLINA,pentoxifilina,typo,
+name,PEPTINA CITRICA,pectina-citrica,typo,
+name,PERFLOXACINE,pefloxacina,typo,
+name,PEROXIDO DEHIDROGRENOAL,peroxido-de-hidrogeno,typo,
+name,PEROXIDO PEROXIDO DE BENZOILO,peroxido-de-benzoilo,,Otra forma de escribir el nombre
+name,PEROXIDODEHDROGENO,peroxido-de-hidrogeno,typo,
+name,PERTECNECTATO DE TECNECIO,pertecnetato-de-tecnecio,typo,
+name,PETACTINA,pertactina,typo,
+name,PIPERACILINA + TAZOBACTAM,,groups,Nombra más de un principio
+name,PIRACETAM ORAL,piracetam,,Otra forma de escribir el nombre
+name,PIRAZANONE,,unclear,Escritura dudosa: el texto y su registro no dejan claro qué principio es
+name,PIRIDOXINA PIRODOXINA,piridoxina,,Otra forma de escribir el nombre
+name,PIRIDOXINAVITB,piridoxina,,Otra forma de escribir el nombre
+name,PIRITIOXINA,piritinol,typo,
+name,PIRODOXINA,piridoxina,typo,
+name,PIROXIDINA,piridoxina,typo,
+name,PLASMA DE PROTEINA UMANA,proteina-plasmatica-humana,typo,
+name,PLASMA PROTEICO HUMANO,proteina-plasmatica-humana,,Otra forma de escribir el nombre
+name,PODOFILINA HEXANDRUM,podofilina,,Otra forma de escribir el nombre
+name,PODOFILINA RESINA,podofilina,,Otra forma de escribir el nombre
+name,POLI ALMIDON,almidon-hidroxietilado,,Otra forma de escribir el nombre
+name,POLIMIXINA B SLFATO,polimixina-b,typo,
+name,POLIMIXINA BSULFATO,polimixina-b,typo,
+name,POLISACARIDO MENINGOCOCO SEROGRUPO C,polisacarido-meningococo-serogrupo,typo,
+name,POLYN ACETILOGLUCOSAMINA 80 DE ACETILADA,polin-acetilglucosamina,,Otra forma de escribir el nombre
+name,POPOLIDIMETILSILOXANO,polidimetilsiloxano,typo,
+name,POTASIO APARTANDO DE IODO,yoduro-de-potasio,,Otra forma de escribir el nombre
+name,POTASIO DIHIDROGENO,fosfato-monobasico-de-potasio,,El mismo compuesto con otro nombre químico
+name,POTASSIIUM,citrato-de-potasio,typo,
+name,POVIDONA 30K,povidona,,Otra forma de escribir el nombre
+name,POVIDONA K-30,povidona,,Otra forma de escribir el nombre
+name,POVIDONA K-90,povidona,,Otra forma de escribir el nombre
+name,POVIDONA YODADA,yodopovidona,,Otra forma de escribir el nombre
+name,PRAMIPEXOL DICLORHIDRATO MONOHIDRATAO,pramipexol,typo,
+name,PRASUGREAL,prasugrel,typo,
+name,PREDNICARBATE,prednicarbato,,
+name,PROPANOLOL,propranolol,typo,
+name,PROTASA,proteasa,typo,
+name,PROTEASA SE REPORTAN VALORES EN FIP,proteasa,,Otra forma de escribir el nombre
+name,PROTEINA DE PLASMA HUMANA,proteina-de-plasma-humano,,
+name,PROTEINA DE PLASMA HUMANO DE PLASMA HUMANO,proteina-de-plasma-humano,,Otra forma de escribir el nombre
+name,PROTEINA DE SUERO DE LECHE BAJA,proteina-de-suero-de-leche,,Otra forma de escribir el nombre
+name,PROTEINA PLASMA HUMANO,proteina-de-plasma-humano,typo,
+name,PROTEINAS,proteina,typo,
+name,PROTEINAS DEL PLASMA HUMANO,proteina-de-plasma-humano,typo,
+name,PROTIRELIN,protirelina,,Otra forma de escribir el nombre
+name,PSEUDOEFRINA,pseudoefedrina,typo,
+name,PSYLIUM,psyllium,typo,
+name,PSYLLIUM SEMILLA,semillas-de-psyllium,,Otra forma de escribir el nombre
+name,PSYLLIUM SEMILLAS,semillas-de-psyllium,,Otra forma de escribir el nombre
+name,PSYLLUM,psyllium,typo,
+name,PYCNOGENOL EXTRACTO NORMALIZADO,pycnogenol,,Otra forma de escribir el nombre
+name,PYCNOGENOL EXTRACTO NORMALIZADO DE CORTEZA DE PINO MARITIMO,pycnogenol,,Otra forma de escribir el nombre
+name,PYRAZINAMIDA,pirazinamida,typo,
+name,QUE CONTIENEN DULOXETINA,duloxetina,,Otra forma de escribir el nombre
+name,QUERCETIN,quercetina,,Otra forma de escribir el nombre
+name,RACECADOTRILO,racecadotril,,Otra forma de escribir el nombre
+name,RADINITINA CLORHIDI,ranitidina,typo,
+name,RANOZALINA,ranolazina,typo,
+name,REMIFENTANIL,remifentanilo,,
+name,RESAGILINA,rasagilina,typo,
+name,RESORSINOL,resorcinol,typo,
+name,RETEPLASE,reteplasa,,Otra forma de escribir el nombre
+name,RETIGABINE,retigabina,,
+name,RETINIL,retinol,typo,
+name,RFIX FACTOR IX DE COAGULACION RECOMBINANTE,factor-ix-de-coagulacion-recombinante,,Otra forma de escribir el nombre
+name,RFLX FACTOR IX DE COAGULACION RECOMBINANTE,factor-ix-de-coagulacion-recombinante,typo,
+name,RIBOFALBINA,riboflavina,typo,
+name,RIBOFLAVINA 5 FOSFATO,riboflavina,,El mismo compuesto con otro nombre químico
+name,RIBOFLAVINA 5PO4 NA,riboflavina,,Otra forma de escribir el nombre
+name,RIBOFLAVINA FCC,riboflavina,,Otra forma de escribir el nombre
+name,RIBOFLAVINA NA,riboflavina,typo,
+name,RIBOFLAVINA RIVOFLAVINA,riboflavina,,Otra forma de escribir el nombre
+name,RIBOFLAVINA-5,riboflavina,,Otra forma de escribir el nombre
+name,RIBOFLAVINA-5-NA,riboflavina,,Otra forma de escribir el nombre
+name,RIFAMICINA SV,rifamicina,typo,
+name,RIFAXIMINA POLIMORFO ALFA,rifaximina,,Otra forma de escribir el nombre
+name,RIITUXIMAB,rituximab,typo,
+name,RILPIRIVINA,rilpivirina,typo,
+name,RILPIVIRIN,rilpivirina,,
+name,RISANKIZUMAB INNYECTABLE,risankizumab,,Otra forma de escribir el nombre
+name,RISTRIONA,risperidona,typo,
+name,RIVOFALVINA,riboflavina,typo,
+name,RIVOFLAVINA,riboflavina,typo,
+name,ROPIRINOL,ropinirol,typo,
+name,ROSEMARY EXTRACTO,extracto-de-romero,,Otra forma de escribir el nombre
+name,ROXETINA,paroxetina,typo,
+name,ROZIGLITAZONA,rosiglitazona,typo,
+name,RUIBARBO DE RAIZ,raiz-de-ruibarbo,,Otra forma de escribir el nombre
+name,SACCHARATO DE CALCIO,sacarato-de-calcio,,Otra forma de escribir el nombre
+name,SACCHAROMYCESBOULARDII MEZCLADO,saccharomyces-boulardii,,Otra forma de escribir el nombre
+name,SACHAROMYCES BOULARDII,saccharomyces-boulardii,typo,
+name,SACUBITRIL,sacubitrilo,,
+name,SACUBITRILO VALSARTAN,,groups,Nombra más de un principio
+name,SALBUTAMOL SULFATO 8EUIVALENTE A SALBUTAMOL,salbutamol,typo,
+name,SAW PALMETO BERRY OIL EXTRACTO SERENOA REPENS,extracto-de-serenoa-repens,,Otra forma de escribir el nombre
+name,SAW PALMETTO EXTRACTO ESTANDARIZADO,extracto-estandarizado-de-saw-palmetto,,Otra forma de escribir el nombre
+name,SECNIDAZOL NO,secnidazol,typo,
+name,SECO DE SILICONA,dimetilpolisiloxano,,Otra forma de escribir el nombre
+name,SECOS DE ISPAGHULA,ispaghula,,Otra forma de escribir el nombre
+name,SELENIUM AAC,selenio,,Otra forma de escribir el nombre
+name,SEMILLAS DE PSILLIUM,semillas-de-psyllium,typo,
+name,SEN DE HOJAS,hojas-de-sen,,Otra forma de escribir el nombre
+name,SEN HOJAS,hojas-de-sen,,Otra forma de escribir el nombre
+name,SEN SECO DE HOJAS,hojas-de-sen,,Otra forma de escribir el nombre
+name,SENNA SPRAY-DRIED,senna,,Otra forma de escribir el nombre
+name,SENNAX SPRAY DRYED,senna,,Otra forma de escribir el nombre
+name,SENOSIDOS A + B,senosidos,,Otra forma de escribir el nombre
+name,SENOSIDOS A Y B,senosidos,,Otra forma de escribir el nombre
+name,SERENOA REPENS EXTRACTO ESTANDARIZADO DE SAW PALMETTO BERRY OIL,extracto-estandarizado-de-serenoa-repens,,Otra forma de escribir el nombre
+name,SERMORELINA P,sermorelina,,Otra forma de escribir el nombre
+name,SESTAMIBI TETRAFLUOROBORATO DE TETRAKIS CU,sestamibi,,Otra forma de escribir el nombre
+name,SEVELAMER,sevelamero,,
+name,SEVELAMERO CARBONATO,sevelamero,,Otra forma de escribir el nombre
+name,SIBUTRAMINA CLORHIDRATO MOHIDRATO,sibutramina,typo,
+name,SILDEFANIL,sildenafilo,typo,
+name,SILDENAFIL,sildenafilo,,
+name,SILDENAFIL CITRATO A SILDENAFIL,sildenafilo,,Otra forma de escribir el nombre
+name,SILDENAFIL CITRATO BH,sildenafilo,,Otra forma de escribir el nombre
+name,SIMETICONA ACTIVADA,simeticona,,Otra forma de escribir el nombre
+name,SIMETICONA EMULSION,simeticona,,Otra forma de escribir el nombre
+name,SIMETICONA EMULSIONADA,simeticona,,Otra forma de escribir el nombre
+name,SIMETICONA SAG,simeticona,,Otra forma de escribir el nombre
+name,SIMETICONA VA,simeticona,typo,
+name,SIROLIMUS MS,sirolimus,typo,
+name,SODIO CROSCARMELOSA,croscarmelosa,,Otra forma de escribir el nombre
+name,SODIO DIHIDROGENO,fosfato-monobasico-de-sodio,,Otra forma de escribir el nombre
+name,SODIO I-131,yoduro-de-sodio-i-131,,Otra forma de escribir el nombre
+name,SODIO POTASIO CALCIO MAGNESIO CLORURO CITRATO H,,groups,Nombra más de un principio
+name,SODIO PRIMARIO,citrato-de-sodio,,Otra forma de escribir el nombre
+name,SODIO SELENATE,selenato-de-sodio,,Otra forma de escribir el nombre
+name,SODIOION DE SODIO,cloruro-de-sodio,,Otra forma de escribir el nombre
+name,SOFOSVUBIR,sofosbuvir,typo,
+name,SOLVENTE AGUA,agua,,Otra forma de escribir el nombre
+name,SOMASTATINA,somatostatina,typo,
+name,SOMATROPINA RECOMBINANTE,somatropina,,Otra forma de escribir el nombre
+name,SS-CAROTENO,betacaroteno,typo,
+name,SS-METIL DIGOXINA,metildigoxina,typo,
+name,ST JOHN S WORT EXTRACTO,extracto-de-hierba-de-san-juan,,Otra forma de escribir el nombre
+name,ST JOHNS WORT EXTRACTO ESTANDARIZADO,extracto-estandarizado-de-hierba-de-san-juan,,Otra forma de escribir el nombre
+name,STAHPYLOCOCCUS DIV,staphylococcus,typo,
+name,STHAPHYLOCOCCI,staphylococcus,typo,
+name,STREPTOCOCCUS SALIVARIUS SUBSP THERMOPHILUS,streptococcus-salivarius-subesp-thermophilus,typo,
+name,SUCRAFALTO,sucralfato,typo,
+name,SULFAMETAZOL,sulfametoxazol,typo,
+name,SULFAMETOTAZOL,sulfametoxazol,typo,
+name,SULFAMETOXASOL,sulfametoxazol,typo,
+name,SULFAT MANGANESO,sulfato-de-manganeso,typo,
+name,SULFATAMIDA,sulfacetamida,typo,
+name,SULFENACINA,solifenacina,typo,
+name,SULPIRIDE,sulpirida,,
+name,SULTAMICINA,sultamicilina,typo,
+name,SUSPENSION ORALCONTINE RIFAXIMINA,rifaximina,typo,
+name,TADALAFIL,tadalafilo,,
+name,TALADAFILO,tadalafilo,typo,
+name,TAMOXIFEN,tamoxifeno,,
+name,TAVOPROST,travoprost,typo,
+name,TAZAROTENE,tazaroteno,,
+name,TELMISARTAN ETAPA I GRANULACION,telmisartan,,Otra forma de escribir el nombre
+name,TELVIBUDINA,telbivudina,typo,
+name,TEMOZOLAMIDA,temozolomida,typo,
+name,TENOFOVIR FUMARATO DE DISOPROXILO,tenofovir-disoproxilo,,Otra forma de escribir el nombre
+name,TERASOZINA,terazosina,typo,
+name,TERAZOSIN,terazosina,,
+name,TERAZOSINA CLORHIDRATO2H2O,terazosina,,Otra forma de escribir el nombre
+name,TERBULINA,terbutalina,typo,
+name,TESTERONA,testosterona,typo,
+name,TESTOSTERONA ENATATO,testosterona,,Otra forma de escribir el nombre
+name,TETRACOSACTIDA HEXAACETATO,tetracosactida,,Otra forma de escribir el nombre
+name,THIMEROSAL,timerosal,typo,
+name,TIACETAZONA BPC,tiacetazona,,Otra forma de escribir el nombre
+name,TIAMINA TIMAINA,tiamina,typo,
+name,TIAMNINA,tiamina,typo,
+name,TIAPRIDE,tiaprida,,Otra forma de escribir el nombre
+name,TIMOLOL MALEATOEQUIVLENTE A TIMOLOL,timolol,typo,
+name,TINDALIZADO DE LACTOBACILLUS ACIDOPHILUS,lactobacillus-acidophilus,,Otra forma de escribir el nombre
+name,TINTURA DE YODO OFICINAL,tintura-de-yodo,,Otra forma de escribir el nombre
+name,TIRATRICOL O ACIDO TRIYODOTIROACETICO,tiratricol,,Otra forma de escribir el nombre
+name,TNIDAZOL,tinidazol,typo,
+name,TOLOBUTEROL,tulobuterol,typo,
+name,TOLTERODINA L,tolterodina,typo,
+name,TOXINA BOTULINICA TIPO A DE CLOSTRIDIUM BOTULINUM,toxina-botulinica-tipo-a,,Otra forma de escribir el nombre
+name,TOXINA BOTULINICA TIPO A PURIFICADA DE CLOSTRIDIUM BOTULINUM,toxina-botulinica-tipo-a,,Otra forma de escribir el nombre
+name,TOXINA BOTULINICA TIPO A PURIFICADA DEL CLOSTRIDIUM BOTULINUM,toxina-botulinica-tipo-a,,Otra forma de escribir el nombre
+name,TOXINA CLORTRIDIUM BOTULINUM TIPO A,toxina-botulinica-tipo-a,typo,
+name,TOXINA CLOSTRIDIUM BOTULINUM TIPO A,toxina-botulinica-tipo-a,,Otra forma de escribir el nombre
+name,TOXINA DE CLOSTRIDIUM BOTULINUM TIPO A,toxina-botulinica-tipo-a,,Otra forma de escribir el nombre
+name,TOXINA TIPO ADE CLOSTRIDIUM BOTULINUM,toxina-botulinica-tipo-a,typo,
+name,TOXOIDE DE DIFTERIA,toxoide-difterico,,Otra forma de escribir el nombre
+name,TOXOIDE DE PERTUSIS,toxoide-pertussis,typo,
+name,TOXOIDE DE PERTUSSIS,toxoide-pertussis,typo,
+name,TOXOIDE DE TETANO,toxoide-tetanico,,Otra forma de escribir el nombre
+name,TOXOIDE DE TETANOS,toxoide-tetanico,,Otra forma de escribir el nombre
+name,TOXOIDE DE TETANUS,toxoide-tetanico,typo,
+name,TOXOIDE DIFTERIA,toxoide-difterico,typo,
+name,TOXOIDE DIFTERIA MODIFICADO,toxoide-difterico,,Otra forma de escribir el nombre
+name,TOXOIDE DIFTERICO D,toxoide-difterico,typo,
+name,TOXOIDE DIFTERICO LF MEDIDA DE NIVER DE FLOCULACION,toxoide-difterico,,Otra forma de escribir el nombre
+name,TOXOIDE DIFTERICO PURIFICADO A GRANEL,toxoide-difterico,,Otra forma de escribir el nombre
+name,TOXOIDE DIPTHERICO,toxoide-difterico,typo,
+name,TOXOIDE PERTUSICO,toxoide-pertussis,typo,
+name,TOXOIDE PERTUSICO PURIFICADO ABSORBIDO,toxoide-pertussis,,Otra forma de escribir el nombre
+name,TOXOIDE PERTUSICO TP,toxoide-pertussis,typo,
+name,TOXOIDE PURIFICADO ADSORBIDO DE PERTUSSIS,toxoide-pertussis,,Otra forma de escribir el nombre
+name,TOXOIDE PURIFICADO DE DIFTERIA,toxoide-difterico,,Otra forma de escribir el nombre
+name,TOXOIDE PURIFICADO DE TETANO,toxoide-tetanico,,Otra forma de escribir el nombre
+name,TOXOIDE TETANICA T,toxoide-tetanico,typo,
+name,TOXOIDE TETANICO O PRUEBA EN CONEJILLO DE INDIAS,toxoide-tetanico,,Otra forma de escribir el nombre
+name,TRACOLIMUS,tacrolimus,typo,
+name,TRAMADOL CLORO,tramadol,,Otra forma de escribir el nombre
+name,TRAMADOL HCI,tramadol,typo,
+name,TRAMETINIB DIMETILSULFOXIDO,trametinib,,Otra forma de escribir el nombre
+name,TRAZADONA,trazodona,typo,
+name,TRAZODONE,trazodona,,
+name,TREPROSTIMIL,treprostinil,typo,
+name,TRIANCINOLONA,triamcinolona,typo,
+name,TRIGLICERIDOS DE CADENA MEDIANA,trigliceridos-de-cadena-media,typo,
+name,TRIHEXIFENDINILO,trihexifenidilo,typo,
+name,TRIMEPRIMINA,trimipramina,typo,
+name,TRIMETOPRIMA,trimetoprim,,
+name,TRIMETOPRIN,trimetoprim,typo,
+name,TRIMETROPIM,trimetoprim,typo,
+name,TRIMETROPIMA,trimetoprim,typo,
+name,TRIMETROPIN,trimetoprim,typo,
+name,TRIMETROPRIM,trimetoprim,typo,
+name,TRIMETROPRIMA,trimetoprim,typo,
+name,TRINITRATO DE GLICEROL,trinitrato-de-glicerilo,,Otra forma de escribir el nombre
+name,TRITREXATO,,unclear,Escritura dudosa: el texto y su registro no dejan claro qué principio es
+name,TROBAMICINA,tobramicina,typo,
+name,TROMBINA HUMANA TROMBINA,trombina-humana,,Otra forma de escribir el nombre
+name,TROMBINA TOPICA,trombina,,Otra forma de escribir el nombre
+name,TROMETAMINADELR ACIDO ALFA LIPOICO,acido-alfa-lipoico,,Otra forma de escribir el nombre
+name,TROMETAMOL DEL ACIDO TIOCTICO,acido-tioctico,,Otra forma de escribir el nombre
+name,TROPISETRON,tropisetrona,,
+name,UMECLIDINIO ESTO,umeclidinio,,Otra forma de escribir el nombre
+name,UMECLIDINIUM,umeclidinio,typo,
+name,UNDECDILINATO DE ZINC,undecilinato-de-zinc,typo,
+name,UNDECILANATO DE ZINC,undecilinato-de-zinc,typo,
+name,VALERIANA EXTRACTO,extracto-de-valeriana,,Otra forma de escribir el nombre
+name,VALSARTANMAS,valsartan,,Otra forma de escribir el nombre
+name,VARDENAFILO,vardenafil,,
+name,VASARTAN,valsartan,typo,
+name,VENDETANIB,vandetanib,typo,
+name,VENLAFAXINA SR,venlafaxina,typo,
+name,VERAPAMIL,verapamilo,,
+name,VIAL1 FIBRINOGENO,fibrinogeno,,Otra forma de escribir el nombre
+name,VIAMINA,vitamina-a,typo,
+name,VIAMINA K FITONAIONE,vitamina-k,typo,
+name,VIGABATRIN,vigabatrina,,
+name,VINORELBINE,vinorelbina,,
+name,VIRUS DE RABIA INACTIVADO,virus-de-la-rabia-inactivado,,Otra forma de escribir el nombre
+name,VIRUS TIPO I,virus-de-la-poliomielitis-tipo-1,,Otra forma de escribir el nombre
+name,VIRUS TIPO II,virus-de-la-poliomielitis-tipo-2,,Otra forma de escribir el nombre
+name,VIRUS TIPO III,virus-de-la-poliomielitis-tipo-3,,Otra forma de escribir el nombre
+name,VIRUSDE PAPERA,virus-de-paperas,,Otra forma de escribir el nombre
+name,VIRUSDE RUBEOLANOMENOS DE1000CCID50 DOSIS,virus-de-rubeola,,Otra forma de escribir el nombre
+name,VIRUSDE SARAMPIONNOMENOS DE1000 CCID50 DOSIS,virus-del-sarampion,,Otra forma de escribir el nombre
+name,VITAMINA A D2,,groups,Nombra más de un principio
+name,VITAMINA A PALMITATO VITAMINA D3,,groups,Nombra más de un principio
+name,VITAMINA D32,vitamina-d3,,Otra forma de escribir el nombre
+name,VIUS DEL SARAMPION VIVO,virus-del-sarampion-vivo,typo,
+name,VTIAMINA D3,vitamina-d3,typo,
+name,XIDO DE MAGNESIO,oxido-de-magnesio,typo,
+name,XTROMETORFANO,dextrometorfano,typo,
+name,Y BETACAROTENO,betacaroteno,typo,
+name,YODO METALICO RESUBLIMADO,yodo-metalico,,Otra forma de escribir el nombre
+name,YODOVINILPIRROLIDONA,yodopovidona,typo,
+name,YODUO,yoduro-de-potasio,typo,
+name,ZINC AAC,zinc,,Otra forma de escribir el nombre
+name,ZINC QUELATO TF,zinc,,Otra forma de escribir el nombre
+name,ZINC TRIHIDRICO,citrato-de-zinc,,Otra forma de escribir el nombre
+name,ZOLMITRIPTANO,zolmitriptan,,Otra forma de escribir el nombre
+name,ZOLPIDEN,zolpidem,typo,
+name,ZOPLICONA,zopiclona,typo,
+name,ZUCLOPENTIXOL DIHIDRO,zuclopentixol,,Otra forma de escribir el nombre
+text,(AMPICILINA SODICA + SULBACTAM SODICO)EQUIVALENTE A AMPICILINA BASE 1 G + SULBACTAM BASE 0.5 G,,groups,Nombra más de un principio
+text,(DL)-3-METIL-2 OXI -VALÉRATO CALCICO (ALFA-CETOANÁLOGO A DL-ISOLEUCINA),3-metil-2-oxovalerato-de-calcio,,Otra forma de escribir el nombre
+text,** FORMULACION DE LOS PELLETS(%P/P)OMEPRAZOL8.51%. TALCO 5.68%. SUCROSA 8.50%.MANITOL 8.51 %.LAURIL SULFATOSODICO 0.85%.FOSFATO DISODICO 0.72%. ESFERAS DE AZUCAR 44.20%.HIDROXIPROPIL METIL CELULOSA 5.42%.HIDROXIDO DE SODIO 0.16%.COPOLIMERO DE ACIDO METACRILICO TIPO C EN DISPERSION(AUDRGIT L 30D 14.20%. TRIETIL CITRATO 1.77%.DIOXIDO DE TITANIO (ANATASE)1.28%.AGUA PURIFICADA CSP,omeprazol,,Leído a mano: el nombre está en otra parte del texto
+text,1 VIAL CONTIENE: 20 MG DE SAL SODICA DE MEBROFENINA (ÁCIDO N-[3-BROMO-2.4.6-TRIMETIL-3-BROMOACETANILIDA]IMINODIACÉTICO),mebrofenina,,Leído a mano: el nombre está en otra parte del texto
+text,1. 2 DIHIDROXIPROPANO (PROPILENGLICOL),propilenglicol,,Leído a mano: el nombre está en otra parte del texto
+text,1.666667G DE GRANULADO CAL-160 QUE CONTIENE CARBONATO DE MAGNESIO EQUIVALENTE A MAGNESIO,carbonato-de-magnesio,,Leído a mano: el nombre está en otra parte del texto
+text,1.666667G DE GRANULADO CAL-160QUE CONTIENE CARBONATO DE CALCIO EQUIVALENTE A CALCIO,carbonato-de-calcio,,Leído a mano: el nombre está en otra parte del texto
+text,100 Ó 180MG DE PROTEÍNA HUMANA DE LAS CUALES CONTIENE AL MENOS EL 90% DE INMUNOGLOBULINAS CON ANTICUERPOS CONTRA ANTIGENOS HBS (ANTI - HBS) NO MENOS DE 180UI.,,unclear,El texto no nombra un principio que se pueda leer
+text,1012 G DE POLVO ESTERIL PARA RECONSTITUIR ASUSPENSIONINYECTABLE EQUIVALENTES A PENICILINA G BENZATINICA,penicilina-g,,Leído a mano: el nombre está en otra parte del texto
+text,16.5% DE PROTEINAS DE INMUNOGLOBULINA HUMANA CON POTENCIA ANTIRRÁBICA,inmunoglobulina-antirrabica-humana,,Otra forma de escribir el nombre
+text,3-METIL-2-OXI BUTÍRATO CÁLCICO (ALFA-CETO ANÁLOGO DE VALINA),3-metil-2-oxobutirato-de-calcio,,Otra forma de escribir el nombre
+text,99MO COMO MOLIBDATO (99MO) DE SODIO (OBTENIDO POR FISIÓN) 2.15 - 43.00 GBQ EN LA FECHA Y HORA DE REFERENCIA DE ACTIVIDAD,molibdato-de-sodio-mo-99,,El isótopo es parte del nombre
+text,ACEITE DE SILICONA AK-100 0.01 MG. TALCO POLVO MUY FINO 0.06 MG. ISOPROPANOL* 11.10 MG. AGUA DESMINERALIZADA 22.85* * SE PIERDE EN EL PROCESO.,,not_active,No es un principio activo
+text,ACEITE DE SOYA + ACEITE DE OLIVA REFINADOS,,groups,Nombra más de un principio
+text,ACETAMINOFEN DEL 90% PRECOMPACTADO / MALEATO DE CLORFENIRAMINA AL 0.55% EQUIVALENTE A MALEATO DE CLORFENIRAMINA,,groups,Nombra más de un principio
+text,ACETATO POTÁSICO 2.454 ACETATO MAGNESICO .4H2O 0.558G FOSFATO MONOSÓDICO 2 H2O 1.404G HIDRÓXIDO SÓDICO 0.20G.,,groups,Nombra más de un principio
+text,ACETIL CISTEINA 0.68G -CISTEINA 0.50G-. ÁCIDO ASPARTICO 1.30G ASPARAGINA .H2O 3.72G -ASPARAGINA 3.27G ÁCIDO GLUTÁMICO 4.60G ORNITINA HCL 3.20G -ORNITINA 2.50G TIROSINA 0.30G N- ACETIL TIROSINA 1.23G -TIROSINA 1G-ACETATO SÓDICO .3H2O 3.95G,,groups,Nombra más de un principio
+text,ACETYL CLOLINE CHLORINE ( O-CETYL).CRYSTALINE BOVINE SERUM ALBUMIN (PROTEIN),,groups,Nombra más de un principio
+text,ACETYL CLOLINE CHLORINE ( O-CETYL).SODIUM GLUCURONATE (URONIC ACID).CRYSTALINE BOVINE SERUM ALBUMIN (PROTEIN),,groups,Nombra más de un principio
+text,ACIDO ASCORBICO (33 MG) ASCORBATO DE NIACINAMIDA (84 MG) EQUIVALENTE A VITAMINA C,,groups,Nombra más de un principio
+text,ACIDO FILO SECO CONGELADO,,unclear,El texto no nombra un principio que se pueda leer
+text,ACIDO PARA AMINO BENZOICO,acido-paraaminobenzoico,,Leído a mano: el nombre está en otra parte del texto
+text,ACIDO PARAAMINO BENZOICO,acido-paraaminobenzoico,,Leído a mano: el nombre está en otra parte del texto
+text,ACYCLOVIR + 5% DE EXESO,aciclovir,,Leído a mano: el nombre está en otra parte del texto
+text,AGUAINYECTABLEC.B.P.,agua,,Leído a mano: el nombre está en otra parte del texto
+text,ALUMINIO HIDROXIDO / MAGNESIO CARBONATO GEL COPRECIPITADO,,groups,Nombra más de un principio
+text,ALUMINIO HIDRÓXIDO-MAGNESIO CARBONATO GEL COPRECIPITADO,,groups,Nombra más de un principio
+text,ARN MENSAJERO DE NUCLEÓSIDOS MODIFICADOS (ARNMOD) QUE CODIFICA LA GLICOPROTEÍNA DE ESPIGA (S) DEL VIRUS SARS-COV-2. DE LOS CUALES 5 MCG CORRESPONDEN AL PRINCIPIO ACTIVO TOZINAMERAN Y 5 MCG AL PRINCIPIO ACTIVO FAMTOZINAMERAN,,groups,Nombra más de un principio
+text,ASCORBATO DE NIACINAMIDA (APORTE DE NIACINAMIDA 100 MG),ascorbato-de-niacinamida,,Leído a mano: el nombre está en otra parte del texto
+text,ATOVACUONA,atovacuona,,Leído a mano: el nombre está en otra parte del texto
+text,BACTERIABCG (MYCOBACTERIUMBOVISVIVA ATENUADA)300000-600000 V.U. (UNIDADESVIABLES),bcg,,Leído a mano: el nombre está en otra parte del texto
+text,BETAMETASONA BASE COMO 17 VALEATO,betametasona,,Leído a mano: el nombre está en otra parte del texto
+text,BOLSA DE GRANUDIAL AF 00: CLORURO DE SODIO,cloruro-de-sodio,,Leído a mano: el nombre está en otra parte del texto
+text,BORON AAC,boro,,Leído a mano: el nombre está en otra parte del texto
+text,BROMIHIDRATO DEELETRIPTÁN EQUIVALENTE A ELETRIPTÁN,eletriptan,,Leído a mano: el nombre está en otra parte del texto
+text,BUTIL BROMURO DE HIOSTINA,hioscina,typo,
+text,CADA CAPSULA DE METOPIRONE CONTIENE METIRAPONA,metirapona,,Leído a mano: el nombre está en otra parte del texto
+text,CADA ML (20 GOTAS) DE LA SOLUCION ES EQUIVALENTE A ALCOHOL POLIVINILICO,alcohol-polivinilico,,Leído a mano: el nombre está en otra parte del texto
+text,CADA ML CONTIENE CITRATO DE GALIO GA 67 EN LA FECHA DE CALIBRACIÓN (74 MEGABECQUERELES = 2 MILICURES COMO COMPLEJOFORMADO: CLORURO DE GALIO GA 67,citrato-de-galio-ga-67,,El isótopo es parte del nombre
+text,CADA SET CONTIENE: VIAL 1: LIOFILIZADO ESTERIL PARA DILUIR A 0.5ML.,,unclear,El texto no nombra un principio que se pueda leer
+text,CADA SOBRE DE 240 MG CONTIENE: 20 MG DE LIOFILIZADO ESTANDARDIZADO CORRESPONDIENTES A 3.5 MG DE LISADOS BACTERIANOS LIOFILIZADOS (HAEMOPHILUS INFLUENZAE. STREPTOCOCCUS (DIPLOCOCCUS) PNEUMONIAE. KLEBSIELLA PNEUMONIAE SSP. PNEUMONIAE Y SSP. OZAENAE. STAPHYLOCOCCUS AUREUS. STREPTOCOCCUSPYOGENES Y SANGUINIS (VIRIDANS). MORAXELLA (BRANHAMELLA/NEISSERIA) CATARRHALIS).,lisado-bacteriano,,Leído a mano: el nombre está en otra parte del texto
+text,CADA VIAL DE 2 ML CONTIENE LUTECIO (177LU) COMO CLORURO DE LUTECIO CON UNA ACTIVIDAD QUE OSCILA ENTRE 3-80 GBQ. LO QUE SE CORRESPONDE CON 0.73-19 MICROGRAMOS DE LUTECIO (177LU). EN LA FECHA Y HORA DE CALIBRACIÓN. EL VOLUMEN OSCILA ENTRE 0.075-2 ML,cloruro-de-lutecio-lu-177,,El isótopo es parte del nombre
+text,CADAFRASCOVIALX100 ML. CONTIENE ACETAMINOFEM,acetaminofen,,Leído a mano: el nombre está en otra parte del texto
+text,CADAUN(1)LITRO CONTIENE PROTEÍNA PLASMÁTICA CON AL MENOS UN 96%DE ALBUMINA HUMANA .,proteina-plasmatica-humana,,Leído a mano: el nombre está en otra parte del texto
+text,CALAMINA (MEZCLA DE ÓXIDO DE ZINC: 8.00 G. ÓXIDO FÉRRICO ROJO 0.0965 G. ÓXIDO FÉRRICO AMARILLO 0.0420G),,groups,Nombra más de un principio
+text,CALCIO (CARBONATO Y FOSFATO),,groups,Nombra más de un principio
+text,CALCIO (COMO CARBONATO Y D-PANTOTENATO)(VITAMINA B5),,groups,Nombra más de un principio
+text,CALCIO (HIDROGENO FOSFATO DE CALCIO ANHIDRO + D-PANTOTENATO DE CALCIO + ASCORBATO DE CALCIO DIHIDRATO),,groups,Nombra más de un principio
+text,CALÉNDULA OFFICINALIS L. THYMUS VULGARIS L. SALVIA OFFICINALIS L. ECHINACEA AGUSTIFOLIA D.C.(PHITOEX - O),,groups,Nombra más de un principio
+text,CANTIDAD TOTAL DE VITAMINA,,unclear,El texto no nombra un principio que se pueda leer
+text,CANTIDAD TOTAL DE VITAMINA D,vitamina-d,,Leído a mano: el nombre está en otra parte del texto
+text,CAPROATO DE GESTONORONA,gestonorona,,Leído a mano: el nombre está en otra parte del texto
+text,CAPSAICINA (COMO CONCENTRADO EN CREMA 0.484 G.),capsaicina,,Leído a mano: el nombre está en otra parte del texto
+text,CAPSULA N. 1. COLOR VERDE PALIDO,,unclear,El texto no nombra un principio que se pueda leer
+text,CARBONATO DE MAGNESIO BASICO LIGERO,carbonato-basico-de-magnesio,,Leído a mano: el nombre está en otra parte del texto
+text,CDA TABLETA CONTIENE CLORHIDRATO DE BIPERIDENO,biperideno,,Leído a mano: el nombre está en otra parte del texto
+text,CELULOSA LACTOSA,,groups,Nombra más de un principio
+text,CELULOSA MICROCRIST85 CROSCARMEL SÓD40 POLIVINILPIRROLID10 ALC ISOPROPÍLICOCS DIOXSILICCOLOID2.5 ESTDE MG2.5 HIDROXOPROPILMETILCELULOSAE-15 5.42 DIÓX DE TITANIO2.17 ÓXIDO FÉRRICOAMARILLO.25 TALC1.08 PROPILENGL1.08 ALC ISOPRC.S.AGUAPURIFC.S.OXCARBAZEPINA,,not_active,No es un principio activo
+text,CITRATO (67GA) DE GALIO,citrato-de-galio-ga-67,,El isótopo es parte del nombre
+text,CLONXINATO DE LISINA 125 MG PARGEVERINA CLORHIDRATO,,groups,Nombra más de un principio
+text,CLORURO (CLORURO DE POTASIO),cloruro-de-potasio,,Leído a mano: el nombre está en otra parte del texto
+text,CLORURO CETYL PYRIDINIUM,cetilpiridinio,,Leído a mano: el nombre está en otra parte del texto
+text,CLORURO DE DECUALINIO,decualinio,,Leído a mano: el nombre está en otra parte del texto
+text,CLORURO DE DEQUALINIO,decualinio,,Leído a mano: el nombre está en otra parte del texto
+text,CLORURO DE ESTAÑO DIHIDRATADO ( ESTANOSO Y ESTANICO ) COMO SNCL2.2H2O,cloruro-de-estano,,Leído a mano: el nombre está en otra parte del texto
+text,CLORURO DE INDIO IN-111,cloruro-de-indio-in-111,,El isótopo es parte del nombre
+text,CLORURO DE RADIO RA 223 (6600 KBQ EQUIVALENTE A 3.5 NANOGRAMOS CALCULADOS COMO RADIO 223 EN LA FECHA DE REFERENCIA,cloruro-de-radio-ra-223,,El isótopo es parte del nombre
+text,CLORURO DE TALIO TL201(LA SOLUCIÓN ACUOSA EN EL MOMENTO DE CALIBRACIÓN CONTIENE TALIO TL 201 2.04MCI/ML (74MBQ/ML).,cloruro-de-talio-tl-201,,El isótopo es parte del nombre
+text,CLORURODETALIO[201 TI ] LA CONCENTRACIÓN RADIACTIVA ES DE 37 MBQ/ML (1 MCI/ML) EN LA FECHA DE REFERENCIA QUE FIGURA EN LA ETIQUETA (FECHA DE CALIBRACIÓN). LA PUREZA RADIOQUÍMICA ES AL MENOS IGUAL AL 95%.,cloruro-de-talio-tl-201,,El isótopo es parte del nombre
+text,CO-GEL DE HISROXIDO DE ALUMINIO/ CARBONATO DE MAGNESIO,,groups,Nombra más de un principio
+text,COBRE (I) (MIBI)4BF4,sestamibi,,Leído a mano: el nombre está en otra parte del texto
+text,COMPARTIMENTO DE LA SOLUCIÓN DE AMINOÁCIDOS,,groups,Nombra más de un principio
+text,COMPARTIMIENTO DE AMINOÁCIDOS,,groups,Nombra más de un principio
+text,COMPARTIMIENTO DE LA EMULSIÓN DE LÍPIDOS,,unclear,El texto no nombra un principio que se pueda leer
+text,COMPARTIMIENTO DE LA EMULSIÓN LIPÍDICA,,unclear,El texto no nombra un principio que se pueda leer
+text,COMPARTIMIENTO DE LA SOLUCIÓN DE GLUCOSA,glucosa,,Leído a mano: el nombre está en otra parte del texto
+text,COMPARTIMIENTO DE LA SOLUCIÓN DE GLUCOSA :,glucosa,,Leído a mano: el nombre está en otra parte del texto
+text,COMPARTIMIENTO N 2 SOLUCIÓN GLUCOSA 30% CON CALCIO. COMPOSICIÓN PARA,,unclear,El texto no nombra un principio que se pueda leer
+text,COMPARTIMIENTO N 3 EMULSIÓN LIPIDA COMPOSICIÓN PARA,,unclear,El texto no nombra un principio que se pueda leer
+text,COMPLEJO YODO POLIETILENOXI POLIPROPOXI POLIETOXI ETANOL FORMADO POR : POLIETOXI POLIPROPOXI POLIETOXI ETANOL PM 4600 (PLURONIC P84/ WX ) : 3.89 G.. POLIETOXI POLIPROPOXI POLIETOXI ETANOL PM 5760 ( PLURONIC P-123 WX: 0.98 G.. YODO 1.04 G.),complejo-yodo-poloxamero,,Leído a mano: el nombre está en otra parte del texto
+text,COMPOCICIÓN POR CADA GRAMO DE PELLETS (MICROGRANULO DE TEOFILINA 75%): TEOFILINA 750 MG. AZÚCAR EN ESFERAS (AZÚCAR. ALMIDÓN Y AGUA PURIFICADA9 68 MG. ETILCELULOSA 86 MG. POLIVINILPIRROLIDONA 56 MG. ÁCIDO METACRILICO - METACRILATO COPOLIMERO (1:1) 22 MG. TALCO 18 MG Y ALCOHOL ISOPROPILICO C.S.P (SE EVAPORA DURANTE EL PROCESO) 1G,teofilina,,Leído a mano: el nombre está en otra parte del texto
+text,COMPOSICIÓN COMPRESS GENFAR NO OFICIAL,,unclear,El texto no nombra un principio que se pueda leer
+text,COMPRESS GENFAR NO OFICIAL,,unclear,El texto no nombra un principio que se pueda leer
+text,COMPRESSO PPY AL 68% EQUIVALENTE AFENAZOPIRIDINA.HCL,fenazopiridina,,Leído a mano: el nombre está en otra parte del texto
+text,CONCENTRADO DE PROTEINA DE SUERO DE LECHE (75%) Y LECITINA DE SOYA (1.5%),,groups,Nombra más de un principio
+text,CONCENTRADO DE PROTEINAS DEL SUERO,proteinas-del-suero,,Leído a mano: el nombre está en otra parte del texto
+text,CONTIENE ISOLEUCINA 0.90G. LEUCINA 1.10G. LISINA 0.61 (COMO ACETATO DE LISINA). METIONINA 0.10G. FENILALANINA 0.10G. TREONINA 0.45G. TRIPTOFANO 0.066G. VALINA 0.84G. ALANINA 0.77G. ARGININA0.60G. HISTIDINA 0.24G. PROLINA 0.80G. SERINA 0.50G. GLICINA 0.90G,,groups,Nombra más de un principio
+text,COPRECIPITADO DE HIDROXIDO DE ALUMINIO,,unclear,El texto no nombra un principio que se pueda leer
+text,CROMIO CLORURO,cloruro-de-cromo,,Otra forma de escribir el nombre
+text,CUPRIC (CUPRIC SULFATE),sulfato-de-cobre,,Otra forma de escribir el nombre
+text,D-ALCOHOL PANTOTENILICO (D-PANTENOL),d-alcohol-pantotenilico,,Es el dexpantenol; los sinónimos se unen después
+text,DECANOATO DEFLUFENAZINA,flufenazina,,Leído a mano: el nombre está en otra parte del texto
+text,DICUALINIUM CLORURO,decualinio,,Leído a mano: el nombre está en otra parte del texto
+text,DISTRIBUIDO EN MARMITA FARM EUR 2ª ED.,,unclear,El texto no nombra un principio que se pueda leer
+text,DOXICICLINA (COMO HYCLATE 221.8),doxiciclina,,Leído a mano: el nombre está en otra parte del texto
+text,EMULSIÓN LIPÍDICA: ACEITE DE SOYA REFINADA 60.00 G. TRIGLICÉRIDOS DE CADENA MEDIA 60.00 G. ACEITE DE OLIVA REFINADO 50.00 G. ACEITE DE PESCADO RICO EN ÁCIDOS OMEGA-3 30.00 G.,,groups,Nombra más de un principio
+text,ESTEARATO DE PROPILENGLICOL,estearato-de-propilenglicol,,Es un compuesto distinto del propilenglicol
+text,ESTERES ETILICOS DE ACIDOS OMEGA 3 90 COMPRENDIENDO: ESTERES ETILICOS DE ACIDO EICOSAPENTANOICO (EPA) 46% Y ACIDO DOCOSOHEXANOICO (DHA) 38%,omega-3,,Leído a mano: el nombre está en otra parte del texto
+text,ETINILESTRADIOLCOMO CLATRATO,etinilestradiol,,Leído a mano: el nombre está en otra parte del texto
+text,EXTRACTO ALERGÉNICO DERMAPHAGIDES PETERONYSSINUS/DERMATOPHAGOIDES FARINAE,,groups,Nombra más de un principio
+text,EXTRACTO ALERGÉNICO DERMAPHAGIDES PTERONYSSINUS / DERMATOPHAGOIDES FARINAE,,groups,Nombra más de un principio
+text,EXTRACTO CEPAE,extracto-cepae,,Leído a mano: el nombre está en otra parte del texto
+text,EXTRACTO VEGETAL:HIERBAMORA.QUINA.ROMERO Y EUCALIPTO,,groups,Nombra más de un principio
+text,EXTRATOS ECODETILO,,unclear,El texto no nombra un principio que se pueda leer
+text,FENILBUTIRATO DE GLICEROL,fenilbutirato-de-glicerol,,Leído a mano: el nombre está en otra parte del texto
+text,FLUCITOSINA,flucitosina,,Leído a mano: el nombre está en otra parte del texto
+text,FORMULACIÓN CON BUFFER DE FOSFATOS:BNT162B2 (ARN MENSAJERO DE NUCLEÓSIDOS MODIFICADOS QUE CODIFICA LA GLICOPROTEÍNA DE ESPIGA (S) DEL VIRUS SARS-COV-2)(DESPUES DE LA DILUCIÓN. CADA DOSIS DE 0.3ML CONTIENE 30MCG),tozinameran,,Leído a mano: el nombre está en otra parte del texto
+text,FORMULACIÓN CON BUFFER TROMETAMINA PARA 12AÑOS Y MAYORES:BNT162B2 (ARN MENSAJERO DE NUCLEÓSIDOS MODIFICADOS QUE CODIFICA LA GLICOPROTEÍNA DE ESPIGA (S) DEL VIRUS SARS-COV-2)(CADA DOSIS DE 0.3ML CONTIENE 30MCG),tozinameran,,Leído a mano: el nombre está en otra parte del texto
+text,FORMULACIÓN CON BUFFER TROMETAMINA PARA 5-11 AÑOS:BNT162B2 (ARN MENSAJERO DE NUCLEÓSIDOS MODIFICADOS QUE CODIFICA LA GLICOPROTEÍNA DE ESPIGA (S) DEL VIRUS SARS-COV-2)(CADA DOSIS DE 0.2ML CONTIENE 10MCG),tozinameran,,Leído a mano: el nombre está en otra parte del texto
+text,FOSFATO BICALCIO EQUIVALENTE A CALCIO ELEMENTAL,fosfato-dibasico-de-calcio,,Leído a mano: el nombre está en otra parte del texto
+text,FVW:RCO (ENTRE 360Y 840 ),factor-von-willebrand,,Leído a mano: el nombre está en otra parte del texto
+text,FÓSFORO (HIDROGENO FOSFATO DE CALCIO ANHIDRO + HIDROGENO FOSFATO DE MAGNESIO TRIHIDRATO),,groups,Nombra más de un principio
+text,GALIO GA 67: 74 MBQ,galio-ga-67,,El isótopo es parte del nombre
+text,GENTAMICINA (COMO SULFATO),gentamicina,,Leído a mano: el nombre está en otra parte del texto
+text,GENTAMICINA (COMO SULFATO)* (* LA CANTIDAD DE GENTAMICINA SULFATO QUE SE EMPLEA DEPENDE DE LA POTENCIA OBTENIDA DURANTE LA VALORACION MICROBIOLOGICA DE LA MATERIA PRIMA),gentamicina,,Leído a mano: el nombre está en otra parte del texto
+text,GENTAMICINA COMO SULFATO,gentamicina,,Leído a mano: el nombre está en otra parte del texto
+text,GERMENES REVIVIBLES (BACILOS VIVOS ATENUADOS. CULTIVO MERIEUX DERIVADO DE LA CEPA B.C.G. 1077) ENTRE 800.000 Y 3.200.000,bcg,,Leído a mano: el nombre está en otra parte del texto
+text,GLICOPIRRONIO12.5 MG / FORMOTEROL FUMARATO12 MG,,groups,Nombra más de un principio
+text,GLUCOSAMINE HYDROCHLORIDE (HEXOSAMINE).CRYSTALLINE BOVINE SERUM ALBUMIN ( PROTEIN).,,groups,Nombra más de un principio
+text,GLYCINE,glicina,,Leído a mano: el nombre está en otra parte del texto
+text,GRAGEAS DE 17BESTRADIOL/TRIMEGESTONA: CUBIERTA DE RELLENO ACTIVO : 17 B-ESTRADIOL,17-beta-estradiol,,Leído a mano: el nombre está en otra parte del texto
+text,GRANULADO DE CARBONATO DE CALCIO/ HIDROXIDO DE MAGNESIO,,groups,Nombra más de un principio
+text,HIDRATO DE HIDROCLORURO DEACOTIAMIDA,acotiamida,,Leído a mano: el nombre está en otra parte del texto
+text,HIDROGENOTARTRATO DE SDZ ENA 713 (HIDROGENOTARTRATO DE RIVASTIGMINA 9.6MG) EQUIVALENTE A RIVASTIGMINA BASE,rivastigmina,,Leído a mano: el nombre está en otra parte del texto
+text,HIDRÓGENO CARBONATO SÓDICO,bicarbonato-de-sodio,,Leído a mano: el nombre está en otra parte del texto
+text,HIERRO (SULFATO DE HIERRO II),sulfato-ferroso,,Leído a mano: el nombre está en otra parte del texto
+text,IBUPROFENO CD 66.0% 606.06 MG. COMPOSICIÓN: ALMIDÓN PREGELATINIZADO. CELULOSA MICROCRISTALINA. ALMIDÓN DE MAIZ. DIÓXIDO DE SILICIO COLOIDAL. POVIDONA K-30. ÁCIDO ESTEÁRICO. CROSCARMELOSA SÓDICA. AGUA PURIFICADA. EQUIVALENTES A IBUPROFENO:,ibuprofeno,,Leído a mano: el nombre está en otra parte del texto
+text,INMUNOGLOBULINA G FUNCIONALMENTE INTACTA COMO CONTENIDO DE PROTEINAS DEL PLASMA,inmunoglobulina-g,,Leído a mano: el nombre está en otra parte del texto
+text,INMUNOGLOBULINA HUMANA CON POTENCIAL ANTI-D,inmunoglobulina-anti-d,,Otra forma de escribir el nombre
+text,IODO DE POTASIO (COMO IODO),yoduro-de-potasio,typo,El CUM escribe IODO DE POTASIO
+text,ION SODIO,sodio,,Leído a mano: el nombre está en otra parte del texto
+text,ISOLEUCINA 5.1G. LEUCINA 8.9G. LISINA 5.62G (COMO CLORHIDRATO DE LISINA 7.0G). METIONINA 3.80G. FENILALANINA 5.10G. TREONINA 4.10G. TRIPTOFANO 1.80G. VALINA 4.8G. ALANINA 13.70G. ARGININA 9.20G. HISTIDINA 5.20G. PROLINA 8.90G. SERINA 2.40G. GLICINA 7.90G.,,groups,Nombra más de un principio
+text,KOLLIDONK-30 (POVIDONA),povidona,,Leído a mano: el nombre está en otra parte del texto
+text,L- LYSINA (C0M0 ACETATO)USP,lisina,,Leído a mano: el nombre está en otra parte del texto
+text,L- MALEATO,,unclear,El texto no nombra un principio que se pueda leer
+text,L- PHENIL ALANINE,fenilalanina,,Leído a mano: el nombre está en otra parte del texto
+text,L-CARNITINA SAL INTERNA,levocarnitina,,Leído a mano: el nombre está en otra parte del texto
+text,L-CYSTEINE,cisteina,,Leído a mano: el nombre está en otra parte del texto
+text,L-METHIONINE,metionina,,Leído a mano: el nombre está en otra parte del texto
+text,L-SERINAL-TREONINA,,groups,Nombra más de un principio
+text,LACTATO FERROSO DIHIDRATADO EQUIVALENTE A HIERRO,lactato-ferroso,,Leído a mano: el nombre está en otra parte del texto
+text,LANSOPRAZOL (COMO MICROGRANULOS CON CUBIERTA ENTERIA 8%),lansoprazol,,Leído a mano: el nombre está en otra parte del texto
+text,LEUPRORELINA,leuprorelina,,Leído a mano: el nombre está en otra parte del texto
+text,LEVODROPROPIZINA,levodropropizina,,Leído a mano: el nombre está en otra parte del texto
+text,LIMON 4650 CL 568 LIQUIDO,,not_active,No es un principio activo
+text,LIOFILIZADOTINDALIZADODELACTOBACILLUSACIDOPHILUS EQUIVALENTEA5000 MILLONESDEBACILOSLÁCTICOS ACIDOFILOS LIOFILIZADOS.,lactobacillus-acidophilus,,Leído a mano: el nombre está en otra parte del texto
+text,LISADOS BACTERIANOS LIOFILIZADOS DE HAEMOPHILUS INFLUENZAE. STREPTOCOCCUS (DIPLOCOCCUS) PNEUMONIAE. KLEBSIELLA PNEUMONIAE SSP PNEUMONIAE Y SSP OZAENAE. STAPHYLOCOCCUS AUREUS. STREPTOCOCCUS PYOGENES Y SANGUINIS (VIRIDANS). MORAXELLA (BRANHAMELLA/NEISSERIA) CATARRHALIS.,lisado-bacteriano,,Leído a mano: el nombre está en otra parte del texto
+text,LISINA (COMO MONOCLORHIDRATO),lisina,,Leído a mano: el nombre está en otra parte del texto
+text,LISINA USP ( COMO ACETATO) FOSFATO DE POTASIODIBASICO USP,,groups,Nombra más de un principio
+text,LUTECIO (177LU) CLORURO 0.925-,cloruro-de-lutecio-lu-177,,El isótopo es parte del nombre
+text,LUTECIO (177LU) VIPIVOTIDA TETRAXETÁN. 177-LU (PSMA-617). EN LA FECHA Y HORA DE CALIBRACIÓN.,lutecio-lu-177-vipivotida-tetraxetan,,El isótopo es parte del nombre
+text,LYC-O-MATO 6% LYCOPCIN,licopeno,,Leído a mano: el nombre está en otra parte del texto
+text,MAGNESIO (COMO CARBONATO Y OXIDO),,groups,Nombra más de un principio
+text,MAGNESIO (HIDROGENO FOSFATO DE MAGNESIO TRIHIDRATO + ÓXIDO DE MAGNESIO)),,groups,Nombra más de un principio
+text,MANGANESO II SULFATO MONOHIDRATO,sulfato-de-manganeso,,Otra forma de escribir el nombre
+text,MOLIBDANO DE SODIO ANHIDRO ( EQUIVALENTE A 25 MCG DE MOLIBDENO ),molibdato-de-sodio,typo,El CUM escribe MOLIBDANO
+text,MOLIBDATO DE SODIO (MO 99) (5.0 - 50.0 GBQ) EL DÍA DE LA CALIBRACIONY PERNECTATO DE SODIO (99MTC) VARIABLE BASADA EN LA ACTIVIDAD DEL MOLIBDENO MO-99,,groups,Nombra más de un principio
+text,MOLIBDENO 99 COMO MOLIBDATO DE SODIO 2.15 - 43.00 GBQ EN LA FECHA DE REFERENCIA (ART),molibdato-de-sodio-mo-99,,El isótopo es parte del nombre
+text,MOLIBDENO 99 COMO MOLIBDATO DE SODIO 37 - 740 GBQ EN LA FECHA DE CALIBRACIÓN (FECHA DE MANUFACTURA),molibdato-de-sodio-mo-99,,El isótopo es parte del nombre
+text,MOLIBDENO 99 DE FISION PARA LA ELUCION DE TECNECIO 99 M EN FORMA D PERTECNETATO DE SODIO ESTERIL Y LIBRE DE PIROGENO,molibdeno-mo-99,,El isótopo es parte del nombre
+text,MOLIBDENO MO 99 (PRODUCIDO POR FISION) (NO MAS DEL LIMITE USP),molibdeno-mo-99,,El isótopo es parte del nombre
+text,MOLIBDENO SODICO DIHIDRATADO EQUIVALENTE A MOLIBDENO,molibdato-de-sodio,typo,El CUM escribe MOLIBDENO SODICO
+text,N-GLICIL-L-TIROSINA DIHIDRATO (EQUIVALENTE A 0.994 MG/ML DE GLICINA Y 2.40 MG/ML L-TIROSINA),,groups,Nombra más de un principio
+text,OLIGOSACARIDO DE NEISSERIA MENINGITIS DEL GRUPO C (CEPA C11) CONJUGADO A PROTEINA CRM-197 DE CORYNEBACTERIUM DIPHTHERIAE 12.5 A 25 MCG ADSORBIDA A HIDROXIDO DE ALUMINIO 0.3 A 0.4 MG. AL+3.,oligosacarido-meningococico-grupo-c-conjugado-con-proteina-crm197,,Leído a mano: el nombre está en otra parte del texto
+text,OMV,vesiculas-de-la-membrana-externa-de-neisseria-meningitidis-grupo-b,,Leído a mano: el nombre está en otra parte del texto
+text,OXYPOLIGELATINA,oxipoligelatina,,Leído a mano: el nombre está en otra parte del texto
+text,PAPEL SILICONADO (PAPEL KRAFT. SILICONA) 0.02036M²/PARCHE,,not_active,No es un principio activo
+text,PEGAPTANIB SODICO (PARA ENTREGAR UNA DOSIS DE 0.3MG DE PEGAPTANIB SÓDICO EN FORMA DE ÁCIDO LIBRE DEL OLIGONUCLEÓTIDO EN UN VOLUMEN NOMINAL DE 90µL.),pegaptanib,,Leído a mano: el nombre está en otra parte del texto
+text,PIPERACILINA SODICA Y TAZOBACTAM SODICOUSPEQUIVALENTES A PIPERACILINA4000 MG Y TAZOBACTAM BASE .,,groups,Nombra más de un principio
+text,PNEUMOCOCCI I. II. II(EXPRESADO EN10 A LA 6 CFU/G),,groups,Nombra más de un principio
+text,PNEUMOCOCOS I. II. III.,,groups,Nombra más de un principio
+text,POLISACARIDO CAPSULAR PURIFICADO (PRP) DE H. INFLUENZAE TIPO B UNIDO COVALENTEMENTE A 20 - 36.7 MCG DE TOXOIDE TETANICO,polisacarido-capsular-de-haemophilus-influenzae-tipo-b-conjugado-con-toxoide-tetanico,,Leído a mano: el nombre está en otra parte del texto
+text,POLISACÁRIDO MENINGOCÓCICO CONJUGADO CON TOXOIDE DIFTERICO SEROGRUPO A,polisacarido-meningococico-serogrupo-a-conjugado-con-toxoide-difterico,,Otra forma de escribir el nombre
+text,POLISÁCARIDOS NEUMOCÓCICOS DE LOS SEROTIPOS1. 3. 4. 5. 6A. 7F. 8. 9V. 10A.11A. 12F. 14. 15B. 18C.19A. 19F. 22F. 23F Y 33F,,groups,Nombra más de un principio
+text,POLIVINIL PIRROLIDONA K-30,povidona,,Leído a mano: el nombre está en otra parte del texto
+text,POLVO DE SENNA ALEXANDRINA MILLER (SEN) Y EXTRACTO CONCENTRADO (43%) DE SENNA ALEXANDRINA MILLER (SEN) EQUIVALENTES A POLVO DE HOJAS DE SEN,senna-alexandrina-miller,,Leído a mano: el nombre está en otra parte del texto
+text,POTASIO (CLORURO Y YODURO DE POTASIO),,groups,Nombra más de un principio
+text,POVIDONE IODINE (EQUIVALENTE A 1.2 GR DE IODO),yodopovidona,,Leído a mano: el nombre está en otra parte del texto
+text,PRIMERA CAMARA : VACUNA TIFOIDEA VI POLISACARIDO (POLISACARIDO PURIFICADO CAPSULAR PURIFICADO VI DE SALMONELLA TYPHI (ESPECIE T Y 2) 25 MCG. SEGUNDACAMARA: VACUNA HEPATITIS A INACTIVADA ( VIRUS * INACTIVADO HEPATITIS A 160 UNIDADES ANTÍGENAS**),,groups,Nombra más de un principio
+text,PROBIÓTICS 1 X 109 UFC/SACHET (LACTOBACILLUS CASEI. LACTOBACILLUS RHAMNOSUS. STREPTOCOCCUS THERMOPHILUS. BIFIDOBACTERIUM BREVE. LACTOBACILLUS ACIDOPHILUS. BIFIDOBACTERIUM INFANTIS. LACTOBACILLUS BULGARICUS),,groups,Nombra más de un principio
+text,PROCAINA BENCILPENICILINA EQUIVALENTE A,penicilina-g,,Leído a mano: el nombre está en otra parte del texto
+text,RFIX,factor-ix-de-coagulacion-recombinante,,Leído a mano: el nombre está en otra parte del texto
+text,RHAMNOSE( METHYL PENTOSE).CRYSTALLINE BOVINE SERUM ALBUMIN ( PROTEIN).,,groups,Nombra más de un principio
+text,RHAMNOSE( METHYL PENTOSE)GLUCOSAMINE HYDROCHLORIDE (HEXOSAMINE).CRYSTALLINE BOVINE SERUM ALBUMIN ( PROTEIN).,,groups,Nombra más de un principio
+text,RIMACTAN S.A. (RIFAMPICINA),rifampicina,,Leído a mano: el nombre está en otra parte del texto
+text,SACUBITRIL VALSARTAN SÓDICO EN DIOXIDO DE SILICIO COLOIDAL (97 MG DE SACUBRITIL / 103 MG DE VALSARTÁN SÓDICO,,groups,Nombra más de un principio
+text,SDSDSDASASSSDSDSDSD,,unclear,El texto no nombra un principio que se pueda leer
+text,SELENIO ANHIDRO DE SODIO,,groups,Nombra más de un principio
+text,SEMILLAS DE IODO,,unclear,El texto no nombra un principio que se pueda leer
+text,SEROTIPO RECOMBINANTEP1 = 2.3,,unclear,El texto no nombra un principio que se pueda leer
+text,SODIUM GLUCURONATE(URONIC ACID).CRYSTALLINE BOVINE SERUM ALBUMIN ( PROTEIN).,,groups,Glucuronato de sodio con albúmina bovina: nombra más de un principio
+text,SODIUM GLUCURONATE(URONIC ACID).CRYSTALLINE BOVINE SERUM ALBUMIN (PROTEIN),,groups,Glucuronato de sodio con albúmina bovina: nombra más de un principio
+text,SODIUM GLUCURONATE(URONIC ACID).GLUCOSAMINE HYDROCHLORIDE (HEXOSAMINE).CRYSTALLINE BOVINE SERUM ALBUMIN ( PROTEIN).,,groups,Glucuronato de sodio con albúmina bovina: nombra más de un principio
+text,SODIUM GLUCURONATE(URONIC ACID).RHAMNOSE (METHYL PEMTOSE).CRYSTALLINE BOVINE SERUM ALBUMIN ( PROTEIN).,,groups,Glucuronato de sodio con albúmina bovina: nombra más de un principio
+text,SOLUCION CLORURO CALCICO:CLORURO DE CALCIO,cloruro-de-calcio,,Otra forma de escribir el nombre
+text,SOLUCION DE PARTIDA DE CITRATO DE GALIO ( GA 67),citrato-de-galio-ga-67,,El isótopo es parte del nombre
+text,SOLUCIÓN DELACTATODESODIOAL50% EQUIVALENTEALACTATODESODIO,lactato-de-sodio,,Leído a mano: el nombre está en otra parte del texto
+text,STREPTOMYCIN SULPHATEBP.( EQUIVALENTEA ESTREPTOMICINA 1 G.),estreptomicina,,Leído a mano: el nombre está en otra parte del texto
+text,SULFATO DE MANGASO MONOHIDRATO COMO MANGANESO,sulfato-de-manganeso,typo,El CUM escribe MANGASO
+text,SULFATO DE ZINC COMIO ZINC,sulfato-de-zinc,typo,El CUM escribe COMIO por COMO
+text,SULFATO FERROSO DESECADO COMO SULFATO FERROSO HEPTAHIDRATADO * CORRESPONDEN A 64 MG DE HIERRO ELEMENTAL),sulfato-ferroso,,Leído a mano: el nombre está en otra parte del texto
+text,SULFATODE NICKELHEXAHIDRATADOEQUIVALENTEA NIQUEL,niquel,,Leído a mano: el nombre está en otra parte del texto
+text,SULFISOXAZOL (COMO ACETIL SULFISAXOL),sulfisoxazol,,Leído a mano: el nombre está en otra parte del texto
+text,SUSPENSION AL 30% DE BETA CAROTENO EN ACEITE DE MANI (EQUIVALENTE A 15 MG DE VITAMINA A O A 25000 U.I.),betacaroteno,,Leído a mano: el nombre está en otra parte del texto
+text,TAMSULOSINA05 MG+ DUTASTERIDE 0.4 MG,,groups,Nombra más de un principio
+text,TELA VISCOSA (VISCOSA 100%) -0.02036M²/PARCHE,,not_active,No es un principio activo
+text,TEOFILINA ANHIDRA 205.69 MG + ETILENDIAMINA 34.29 MG,,groups,Nombra más de un principio
+text,TEOFILINAANHIDRA (COMOMICROGRANULOS DE LIBERACIÓNPROGRAMADA ),teofilina,,Leído a mano: el nombre está en otra parte del texto
+text,TIAMINA MONOHIDRATO (VITA 1),tiamina,,Leído a mano: el nombre está en otra parte del texto
+text,TITULADAS CON 70% DE RNA,,unclear,El texto no nombra un principio que se pueda leer
+text,TITULADOS CON70%DERNA,,unclear,El texto no nombra un principio que se pueda leer
+text,TONO CHOCOLATE,,not_active,No es un principio activo
+text,TRIPTÓFANO VALINA,,groups,Nombra más de un principio
+text,VENCURONIO BROMURO,vecuronio,typo,
+text,VESÍCULAS DE LA MEMBRANA EXTERNA (OMV) DE NEISSERIA MENINGITIDIS GRUPO B CEPA NZ98/254 MEDIDAS COMO LA CANTIDAD TOTAL DE PROTEÍNA QUE CONTIENEEL POR A P1.42,vesiculas-de-la-membrana-externa-de-neisseria-meningitidis-grupo-b,,Leído a mano: el nombre está en otra parte del texto
+text,VIAL 2- ACETATO SODICO TRIHIDRATADO,acetato-de-sodio,,Leído a mano: el nombre está en otra parte del texto
+text,VIRUS CONTRA LA RABIA (CEPA WISTAR RABIES PM/WI38 1503-3M)PRODUCIDO EN LINEAS DE CELULAS VERO EINACTIVADO CON BETA-PROPIOLACTONA .> 2.5 UI * POTENCIA MEDIDA UTILIZANDO LA PRUEBA NIH ANTES Y DESPUES DECALENTAMIENTO A 37ºC DURANTE UN MES,virus-de-la-rabia-inactivado,,El resto del texto describe cómo se produce
+text,VIRUS CYD DEL DENGUE SEROTIPO 1. VIRUS CYD DEL DENGUE SEROTIPO 2. VIRUS CYD DEL DENGUE SEROTIPO 3 Y VIRUS CYD DEL DENGUE SEROTIPO 4,,groups,Nombra más de un principio
+text,VIRUS CYD DEL DENGUE. SEROTIPO 1. VIRUS CYD DEL DENGUE. SEROTIPO 2. VIRUS CYD DEL DENGUE.SEROTIPO 3. VIRUS CYD DEL DENGUE. SEROTIPO 4,,groups,Nombra más de un principio
+text,VITAMINA A (ACETATO Y BETACAROTENO),,groups,Nombra más de un principio
+text,VITAMINA A (VITAMINA A ACETATO) MEZCLA DE CAROTENOIDES (CAROMIX): VITAMINA A COMO B-CAROTENO (208 U.I.) Y VITAMINA A COMO A-CAROTENO 42 U.I.).,,groups,Nombra más de un principio
+text,VITAMINA A 2664 UI (COMO PALMITATO DE RETINOLPALMITATO DE RETINOL 1.7 M.IU/G),vitamina-a,,Leído a mano: el nombre está en otra parte del texto
+text,VITAMINA A AACIDA (TRETINOINA)(ACIDO RETINOICO),tretinoina,,Leído a mano: el nombre está en otra parte del texto
+text,VITAMINA A ACETATO + BETACAROTENO,,groups,Nombra más de un principio
+text,VITAMINA A ACETATO Y BETACAROTENO,,groups,Nombra más de un principio
+text,VITAMINA A COMO ACETATO Y BETACAROTENO,,groups,Nombra más de un principio
+text,VITAMINA A COMO PALMITATO (250CWS UI/G),vitamina-a,,Leído a mano: el nombre está en otra parte del texto
+text,VITAMINA A+D 100/20 EQUIVALENTE A VITAMINA A 13808 UI Y VITAMINA D 2624 UI,,groups,Nombra más de un principio
+text,VITAMINA A+D TIPO 100/20,,groups,Nombra más de un principio
+text,VITAMINA D (DL-ALFA TOCOFERIL ACETATO,,contradiction,"El tocoferol es la vitamina E, no la D"
+text,VITAMINA E COMO D-ALPHA TOCOPHEROL,d-alfa-tocoferol,,Leído a mano: el nombre está en otra parte del texto
+text,YODO (YODURO DE POTASIO Y ALGASMARINAS),,groups,Nombra más de un principio
+text,YODOCLOROHIDROXIQUINOLEINA,iodoclorohidroxiquinolina,,Leído a mano: el nombre está en otra parte del texto
+text,YODURO SÓDICO 131 IEQUIVALENTE A UNA RADIOACTIVIDAD DE 370 MBQ,yoduro-de-sodio-i-131,,El isótopo es parte del nombre
+text,ÁCIDO METILÉN DIFOSFÓNICO (MDP),acido-metilen-difosfonico,,Leído a mano: el nombre está en otra parte del texto

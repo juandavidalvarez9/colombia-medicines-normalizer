@@ -24,6 +24,18 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - A list of units: each of the 194 units of the CUM leads to one of 78 UCUM
   codes, or is flagged as not a unit or unclear, with the source of each
   code: the FDA's list or UCUM alone. No row is reviewed yet.
+- `colnorm sources` also writes the 21,047 texts of the CUM that name an active
+  ingredient, with the registrations held out to measure the rules.
+- A list of 3,733 active ingredients. `colnorm ingredients` makes it with rules
+  that split each text into ingredient, salt, reference and stated amounts, and
+  with a file of exceptions written by hand. A text that is not one ingredient is
+  flagged instead. The names of the 500 most used ingredients and what 398 texts
+  lead to are reviewed; the rest is not.
+
+### Changed
+
+- The lists of the CUM come from the release of 2026-12-16. The forms and the
+  units are the same as in November; their counts are not.
 
 ### Removed
 

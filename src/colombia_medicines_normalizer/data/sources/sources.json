@@ -23,14 +23,15 @@
     ]
   },
   "cum": {
-    "release": "data-2026-11-16",
+    "release": "data-2026-12-16",
     "sha256": {
-      "registros.parquet": "0881fcfa2b50a058ce2bdacc03484ca21dc8d5ea37d4dd6b6c0fd855139137b5",
-      "presentaciones.parquet": "c0d147207097fc09e488e45a7cbf7cf34f6de753581f43cecb35b2f022477c4d",
-      "composicion.parquet": "6f2f67c61a0a5a94bcb0a39a99a4fd4825d55e017f6d26957c88e1f5e1a0cbae"
+      "registros.parquet": "b6033cfe732a64634dc77ff68772936270653bec8aa877aa4bf0cdf94d8f1f8b",
+      "presentaciones.parquet": "9b974b36f2ffcc69fe18051c36e61dd49ad67999ce6c6f25de42a58290d9481c",
+      "composicion.parquet": "9d26e984c4cda7aa5021ca796dc1b6091b0de14d3ddbaf95f71c9f268e7f7b95"
     },
     "registrations_without_form": 156,
-    "components_without_unit": 7
+    "components_without_unit": 7,
+    "components_without_ingredient": 0
   },
   "files": {
     "invima_circular_420_vocabulary.csv": 30,
@@ -38,6 +39,7 @@
     "fda_dosage_forms.csv": 168,
     "cum_dosage_forms.csv": 111,
     "fda_units.csv": 61,
-    "cum_units.csv": 194
+    "cum_units.csv": 194,
+    "cum_ingredients.csv": 21047
   }
 }

@@ -1,0 +1,416 @@
+"""The list of active ingredients.
+
+Most tests build a small list with the rules and the overrides, break one rule
+of the list and look for the problem `ingredients.check` reports. The last
+tests check the list the package carries.
+"""
+
+import dataclasses
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from colombia_medicines_normalizer import ingredients, sources
+from colombia_medicines_normalizer.cli import main
+from colombia_medicines_normalizer.ingredient_rules import squash
+from colombia_medicines_normalizer.ingredients import (
+    Ingredient,
+    IngredientsError,
+    Override,
+    Variant,
+)
+from colombia_medicines_normalizer.sources import CumIngredient
+
+CUM = [
+    CumIngredient("IBUPROFENO", 50, 40, 8),
+    CumIngredient("ÁCIDO FÓLICO", 40, 30, 6),
+    CumIngredient("ÁCIDO FÓLICO USP", 4, 3, 1),
+    CumIngredient("ACIDO FOLICO", 40, 30, 6),
+    CumIngredient("LOSARTAN POTASICO 50 MG", 20, 20, 4),
+    CumIngredient("IBUPROFEN", 3, 3, 0),
+    CumIngredient("EXCESO 6.0%", 2, 2, 0),
+    CumIngredient("LOZARTAN", 1, 1, 1),
+    CumIngredient("RP287-953", 1, 1, 0),
+]
+OVERRIDES = [
+    Override("name", "IBUPROFEN", "ibuprofeno", "", "Nombre en inglés"),
+    Override("name", "LOZARTAN", "losartan", "typo", ""),
+    Override("text", "RP287-953", "", "unclear", "Código interno"),
+]
+
+
+def write(path: Path, kind: type, items: list[Any]) -> None:
+    path.write_text(ingredients.to_csv(items, kind), encoding="utf-8", newline="")
+
+
+@pytest.fixture
+def folders(tmp_path: Path) -> tuple[Path, Path]:
+    """A folder with a small list that follows every rule, and its source."""
+    folder, source_dir = tmp_path / "ingredients", tmp_path / "sources"
+    folder.mkdir()
+    source_dir.mkdir()
+    write(source_dir / "cum_ingredients.csv", CumIngredient, CUM)
+    write(folder / ingredients.OVERRIDES, Override, OVERRIDES)
+    ingredients.write(folder, source_dir)
+    return folder, source_dir
+
+
+Change = Callable[..., list[str]]
+
+
+@pytest.fixture
+def check_with(folders: tuple[Path, Path]) -> Change:
+    """Change one field of one row of a file and check the list."""
+    folder, source_dir = folders
+
+    def run(file: str, key: str, **changes: str) -> list[str]:
+        kind = ingredients.FILES[file]
+        made, variants, overrides = ingredients.read(folder)
+        lists: dict[str, list[Any]] = {
+            ingredients.INGREDIENTS: made,
+            ingredients.VARIANTS: variants,
+            ingredients.OVERRIDES: overrides,
+        }
+        rows = lists[file]
+        changed = [
+            dataclasses.replace(row, **changes)
+            if key in dataclasses.astuple(row)[:2]
+            else row
+            for row in rows
+        ]
+        assert changed != rows
+        write(folder / file, kind, changed)
+        return ingredients.check(folder, source_dir)
+
+    return run
+
+
+# Making the list ----------------------------------------------------------------
+
+
+def test_the_rules_and_the_overrides_make_the_list() -> None:
+    made, variants = ingredients.generate(CUM, OVERRIDES)
+
+    assert made == [
+        Ingredient("acido-folico", "Ácido fólico", "cum", "", "no"),
+        Ingredient("ibuprofeno", "Ibuprofeno", "cum", "", "no"),
+        Ingredient("losartan", "Losartán", "cum", "", "no"),
+    ]
+    by_text = {row.text: row for row in variants}
+    assert [row.text for row in variants] == sorted(row.text for row in CUM)
+    assert by_text["LOSARTAN POTASICO 50 MG"] == Variant(
+        text="LOSARTAN POTASICO 50 MG",
+        ingredient="losartan",
+        declared="LOSARTAN POTASICO",
+        salt="POTASICO",
+        reference="",
+        stated_amount="50",
+        stated_unit="mg",
+        amount_of="declared",
+        method="rule",
+        flag="",
+        split="train",
+        note="",
+        reviewed="no",
+    )
+    assert by_text["IBUPROFEN"].ingredient == "ibuprofeno"
+    assert by_text["IBUPROFEN"].method == "manual"
+    assert by_text["LOZARTAN"].flag == "typo"
+    assert by_text["LOZARTAN"].note == "El CUM escribe LOZARTAN"
+    assert by_text["RP287-953"].flag == "unclear"
+    assert by_text["RP287-953"].ingredient == ""
+
+
+def test_a_text_only_in_held_out_registrations_is_held_out() -> None:
+    _made, variants = ingredients.generate(CUM, OVERRIDES)
+
+    assert [row.text for row in variants if row.split == "held_out"] == ["LOZARTAN"]
+
+
+def test_held_out_registrations_do_not_change_what_the_rules_know() -> None:
+    texts = [
+        CumIngredient("CLINDAMICINA", 90, 90, 90),
+        CumIngredient("CLINDAMIICINA", 1, 1, 0),
+    ]
+
+    _made, variants = ingredients.generate(texts)
+
+    # Every registration with the right spelling is held out, so nothing says
+    # that the other one is a typo.
+    assert [row.flag for row in variants] == ["", ""]
+
+
+def test_the_order_of_the_texts_does_not_matter() -> None:
+    assert ingredients.generate(CUM[::-1], OVERRIDES[::-1]) == ingredients.generate(
+        CUM, OVERRIDES
+    )
+
+
+def test_texts_that_read_the_same_agree() -> None:
+    texts = [
+        CumIngredient("OXITOCINA (SINTETICA)", 9, 9, 0),
+        CumIngredient("OXITOCINA SINTETICA", 1, 1, 0),
+        CumIngredient("OXITOCINA", 50, 50, 0),
+    ]
+
+    made, variants = ingredients.generate(texts)
+
+    assert [row.id for row in made] == ["oxitocina"]
+    assert {row.ingredient for row in variants} == {"oxitocina"}
+
+
+def test_a_name_no_text_spells_right_comes_from_the_override() -> None:
+    made, _variants = ingredients.generate(
+        [CumIngredient("SOMASTATINA", 1, 1, 0)],
+        [Override("name", "SOMASTATINA", "somatostatina", "typo", "")],
+    )
+
+    assert made == [Ingredient("somatostatina", "Somatostatina", "cum", "", "no")]
+
+
+def test_a_compound_from_an_override_keeps_its_salt_only_in_its_name() -> None:
+    row = Override("text", "CROMIO CLORURO", "cloruro-de-cromo", "", "Otro nombre")
+    _made, variants = ingredients.generate(
+        [CumIngredient("CROMIO CLORURO", 1, 1, 0)], [row]
+    )
+
+    assert variants[0].ingredient == "cloruro-de-cromo"
+    assert variants[0].salt == ""
+
+
+def test_an_id_stays_when_another_spelling_becomes_the_usual() -> None:
+    before = [Ingredient("n-acetilcisteina", "N-acetilcisteina", "cum", "", "no")]
+
+    made, _variants = ingredients.generate(
+        [CumIngredient("N ACETILCISTEINA", 5, 5, 0)], (), (before, [])
+    )
+
+    assert [(row.id, row.name) for row in made] == [
+        ("n-acetilcisteina", "N acetilcisteína")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("VITAMINA E", "Vitamina E"),
+        ("VITAMINA B12", "Vitamina B12"),
+        ("FACTOR VIII", "Factor VIII"),
+        ("CARBÓN Y ZINC", "Carbón y zinc"),
+        ("TELMISARTAN", "Telmisartán"),
+        ("BUPIVACAINA", "Bupivacaína"),
+        ("ACIDO TRANEXAMICO", "Acido tranexámico"),
+        ("RETINOICO", "Retinoico"),
+        ("MOLIBDATO DE SODIO 99MO", "Molibdato de sodio Mo-99"),
+    ],
+)
+def test_names_are_written_as_people_read_them(text: str, name: str) -> None:
+    texts = [CumIngredient(text, 1, 1, 0), CumIngredient(f"{text} 5%", 1, 1, 0)]
+
+    made, _variants = ingredients.generate(texts)
+
+    assert [row.name for row in made] == [name]
+
+
+# What a person reviewed ---------------------------------------------------------
+
+
+def test_a_reviewed_row_stays_and_a_rule_that_changes_it_is_reported(
+    folders: tuple[Path, Path], check_with: Change
+) -> None:
+    folder, source_dir = folders
+
+    problems = check_with(
+        ingredients.VARIANTS, "IBUPROFEN", ingredient="losartan", reviewed="yes"
+    )
+
+    assert problems == [
+        "'IBUPROFEN': reviewed as 'losartan', but the rules now give 'ibuprofeno'"
+    ]
+    ingredients.write(folder, source_dir)
+    _made, variants, _overrides = ingredients.read(folder)
+    (kept,) = [row for row in variants if row.text == "IBUPROFEN"]
+    assert (kept.ingredient, kept.reviewed) == ("losartan", "yes")
+
+
+def test_a_reviewed_row_that_the_rules_agree_with_is_no_problem(
+    check_with: Change,
+) -> None:
+    assert check_with(ingredients.VARIANTS, "IBUPROFENO", reviewed="yes") == []
+
+
+def test_a_reviewed_row_without_an_ingredient_adds_none(
+    folders: tuple[Path, Path], check_with: Change
+) -> None:
+    folder, source_dir = folders
+
+    assert check_with(ingredients.VARIANTS, "RP287-953", reviewed="yes") == []
+    ingredients.write(folder, source_dir)
+    made, _variants, _overrides = ingredients.read(folder)
+    assert "" not in {row.id for row in made}
+
+
+def test_a_reviewed_row_alone_with_its_ingredient_keeps_the_name() -> None:
+    texts = [CumIngredient("VIRUS CONTRA LA RABIA PRODUCIDO EN CELULAS", 1, 1, 0)]
+    by_hand = [Override("text", texts[0].text, "virus-de-la-rabia", "", "")]
+    names, variants = ingredients.generate(texts, by_hand)
+    variants = [dataclasses.replace(row, reviewed="yes") for row in variants]
+
+    again, _ = ingredients.generate(texts, by_hand, (names, variants))
+
+    assert [row.name for row in again] == ["Virus de la rabia"]
+
+
+def test_a_salt_among_words_about_the_product_is_kept() -> None:
+    texts = [
+        CumIngredient("IBUPROFENO SODICO DIHIDRATO COMPACTADO TIPO B", 1, 1, 0),
+        CumIngredient("IBUPROFENO", 50, 40, 8),
+    ]
+    by_hand = [Override("text", texts[0].text, "ibuprofeno", "", "")]
+
+    _, variants = ingredients.generate(texts, by_hand)
+
+    assert [(row.ingredient, row.salt) for row in variants] == [
+        ("ibuprofeno", ""),
+        ("ibuprofeno", "SODICO"),
+    ]
+
+
+def test_a_reviewed_name_stays(folders: tuple[Path, Path], check_with: Change) -> None:
+    folder, source_dir = folders
+
+    assert (
+        check_with(ingredients.INGREDIENTS, "losartan", name="Losartan", reviewed="yes")
+        == []
+    )
+    ingredients.write(folder, source_dir)
+    assert "losartan,Losartan,cum,,yes" in (folder / ingredients.INGREDIENTS).read_text(
+        encoding="utf-8"
+    )
+
+
+# The rules of the list ----------------------------------------------------------
+
+
+def test_a_list_that_follows_every_rule_has_no_problems(
+    folders: tuple[Path, Path],
+) -> None:
+    assert ingredients.check(*folders) == []
+
+
+@pytest.mark.parametrize(
+    ("file", "key", "changes", "problem"),
+    [
+        ("ingredients.csv", "losartan", {"id": "Losartan"}, "lowercase words"),
+        ("ingredients.csv", "losartan", {"id": "ibuprofeno"}, "the id is repeated"),
+        ("ingredients.csv", "losartan", {"name": "Ibuprofeno"}, "empty or repeated"),
+        ("ingredients.csv", "losartan", {"name_source": "who"}, "unknown name_source"),
+        ("ingredients.csv", "losartan", {"reviewed": "si"}, "yes or no"),
+        ("ingredients.csv", "losartan", {"id": "x"}, "x: no text leads to"),
+        ("ingredients.csv", "losartan", {"id": "x"}, "unknown ingredient 'losartan'"),
+        ("ingredient_variants.csv", "IBUPROFENO", {"flag": "odd"}, "unknown flag"),
+        ("ingredient_variants.csv", "IBUPROFENO", {"split": ""}, "unknown split"),
+        ("ingredient_variants.csv", "IBUPROFENO", {"ingredient": ""}, "says why not"),
+        ("ingredient_variants.csv", "IBUPROFENO", {"flag": "groups"}, "says why not"),
+        ("ingredient_variants.csv", "IBUPROFENO", {"amount_of": "both"}, "do not fit"),
+        ("ingredient_variants.csv", "IBUPROFENO", {"text": "X"}, "0 variants, not one"),
+        ("ingredient_variants.csv", "IBUPROFENO", {"text": "X"}, "no longer has"),
+        (
+            "ingredient_variants.csv",
+            "ACIDO FOLICO",
+            {"ingredient": "losartan"},
+            "lead to different places: acido-folico, losartan",
+        ),
+        (
+            "ingredient_variants.csv",
+            "IBUPROFENO",
+            {"salt": "SODICO"},
+            "not what the rules and overrides give",
+        ),
+        ("overrides.csv", "LOZARTAN", {"scope": "word"}, "unknown scope"),
+        ("overrides.csv", "RP287-953", {"text": "RP1"}, "the CUM has no such text"),
+        ("overrides.csv", "LOZARTAN", {"text": "IBUPROFEN"}, "more than one override"),
+        ("overrides.csv", "LOZARTAN", {"flag": "odd"}, "unknown flag"),
+        ("overrides.csv", "LOZARTAN", {"ingredient": ""}, "an ingredient or a flag"),
+        ("overrides.csv", "LOZARTAN", {"ingredient": "x"}, "unknown ingredient 'x'"),
+    ],
+)
+def test_a_broken_rule_is_reported(
+    check_with: Change, file: str, key: str, changes: dict[str, str], problem: str
+) -> None:
+    problems = check_with(file, key, **changes)
+
+    assert any(problem in line for line in problems), problems
+
+
+def test_read_refuses_a_file_with_other_columns(folders: tuple[Path, Path]) -> None:
+    folder, _source_dir = folders
+    (folder / ingredients.INGREDIENTS).write_text("id,nombre\n", encoding="utf-8")
+
+    with pytest.raises(IngredientsError) as error:
+        ingredients.read(folder)
+
+    assert error.value.problems == (
+        "ingredients.csv: the columns should be id, name, name_source, note, reviewed",
+    )
+
+
+# The list the package carries ---------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def package() -> tuple[list[Ingredient], list[Variant], list[Override]]:
+    return ingredients.read()
+
+
+def test_the_package_list_follows_every_rule_and_is_what_the_rules_give() -> None:
+    assert ingredients.check() == []
+
+
+def test_every_text_of_the_cum_has_one_row(
+    package: tuple[list[Ingredient], list[Variant], list[Override]],
+) -> None:
+    _made, variants, _overrides = package
+    cum: list[CumIngredient] = sources.read_list(
+        sources.DEFAULT_DEST, "cum_ingredients.csv"
+    )
+
+    assert sorted(row.text for row in variants) == sorted(row.text for row in cum)
+
+
+def test_texts_that_differ_only_in_accents_spaces_or_signs_agree(
+    package: tuple[list[Ingredient], list[Variant], list[Override]],
+) -> None:
+    _made, variants, _overrides = package
+    leads: dict[str, str] = {}
+
+    for row in variants:
+        target = row.ingredient or row.flag
+        assert leads.setdefault(squash(row.text), target) == target, row.text
+
+
+# The command --------------------------------------------------------------------
+
+
+def test_cli_ingredients_writes_the_lists(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    write(tmp_path / ingredients.OVERRIDES, Override, [])
+
+    code = main(["ingredients", "--dest", str(tmp_path)])
+
+    assert code == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == f"Wrote the ingredients to {tmp_path}:"
+    assert lines[2].split() == ["ingredient_variants.csv", "21047", "rows"]
+
+
+def test_cli_ingredients_needs_the_overrides(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    code = main(["ingredients", "--dest", str(tmp_path)])
+
+    assert code == 1
+    assert "could not be written" in capsys.readouterr().out
