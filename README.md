@@ -17,11 +17,12 @@ This project is being built. It does not normalize descriptions yet.
 
 ## Data
 
-The package carries seven source lists. Four are of dosage forms: the
+The package carries eight source lists. Four are of dosage forms: the
 vocabulary and the codes of INVIMA's Circular 420 of 2006, the FDA's dosage
 form terms, and the forms written in the CUM. Two are of units: the UCUM
-codes the FDA accepts and the units written in the CUM. The last one has the
-texts of the CUM that name an active ingredient. Each list says where
+codes the FDA accepts and the units written in the CUM. The last two have the
+texts of the CUM that name an active ingredient, and the names of its products
+with the ingredients of each one. Each list says where
 it came from, and `sources.json` records the address, time and SHA-256 of
 each download. The
 [data card](docs/data-card.md) describes each list and its terms of use.
@@ -46,7 +47,7 @@ Rules read each of the 21,047 texts of an active ingredient and take apart
 its name, its salt, what it is equivalent to and the amounts written in it.
 "BESILATO DE AMLODIPINO 6.94 MG EQUIVALENTE A AMLODIPINO" leads to
 "Amlodipino", with its salt, and says that the 6.94 mg are of the salt.
-20,709 texts lead to one of 3,733 ingredients. The other 338 name several
+20,714 texts lead to one of 3,730 ingredients. The other 333 name several
 ingredients, an excipient or nothing that can be read, and say why. Names
 that mean the same, such as "Dipirona" and "Metamizol", are still two
 ingredients: the WHO's names come later.
@@ -60,6 +61,30 @@ reviewed. Two samples say how good it is:
 - 173 of 200 texts that neither the rules nor the exceptions had seen (86.5%)
   did. This sample was read while building the list, not by the reviewer. It is
   what to expect from a text of a new release.
+
+The CUM has no field for the brand: it writes "NORVAS® 10 MG TABLETAS" in one
+text. Rules read the brand in the names of the products, and leave out the
+strength, the form and the company. Seven in ten names have a brand; the others
+only say the ingredient. The result is a list of 15,068 brands, each with the
+active ingredients it is registered with.
+
+A brand is not enough to know what a medicine has:
+
+- 901 brands have products with different ingredients, and are flagged
+  `ambiguous`. ACTRON is ibuprofen in some registrations and acetaminophen in
+  others.
+- Some names sound like another medicine. GABAPENTAX is thiopental, not
+  gabapentin, and CLOTRICAP is itraconazole, not clotrimazole.
+
+A person reviewed 200 of the 16,178 rows of the list: the most used brands, and some that
+sound like another medicine or have several sets of ingredients. The rest is not
+reviewed.
+
+The rules were measured with 200 names they had not seen, of which 187 (93.5%)
+were read right. The reviewer marked 198 as right; a second look, not by the
+reviewer, found 12 errors among them, and the reviewer agreed. The number is from
+before the errors were corrected. The [data card](docs/data-card.md) has the
+other samples.
 
 ## Quick start
 
@@ -99,6 +124,9 @@ Windows with Python 3.12, 3.13 and 3.14.
   quality that the rules did not know.
 - An ingredient is named as the CUM names it. Synonyms are not joined, and
   there is no INN, UNII or ATC code yet.
+- 2,469 of the 16,178 rows of the list of brands come only from registrations
+  held out to measure the rules, and have `split` = `held_out`. They come from the
+  rules alone: except for the samples, nobody looked for errors in them.
 - 17 units of the CUM have two readings or none, such as KIU, and lead to
   no UCUM code.
 - The definitions of the circular are not copied: the page carries a

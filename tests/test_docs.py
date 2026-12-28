@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from colombia_medicines_normalizer import forms, ingredients, sources, units
+from colombia_medicines_normalizer import brands, forms, ingredients, sources, units
 
 from .conftest import ROOT, copy_project, is_generated, run_uv
 
@@ -172,6 +172,7 @@ FILES: dict[str, type] = {
     **forms.FILES,
     **units.FILES,
     **ingredients.FILES,
+    **brands.FILES,
 }
 
 

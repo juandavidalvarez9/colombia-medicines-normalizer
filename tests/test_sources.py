@@ -1,4 +1,4 @@
-"""The sources of forms, units and ingredients: as published, with their origin.
+"""The sources of forms, units, ingredients and brands: as published, with their origin.
 
 The INVIMA, FDA and NCI copies in tests/data/sources were downloaded on
 GitHub's servers on 2026-12-09 and cut to the parts the reader uses.
@@ -23,6 +23,7 @@ from colombia_medicines_normalizer.cli import main
 from colombia_medicines_normalizer.sources import (
     CumForm,
     CumIngredient,
+    CumProduct,
     CumUnit,
     FdaForm,
     FdaUnit,
@@ -245,9 +246,10 @@ def make_release(folder: Path) -> Path:
         )
         connection.execute(
             "COPY (SELECT * FROM (VALUES "
-            "('ds1', '1', '1'), ('ds1', '1', '2'), ('ds1', '2', '1'), "
-            "('ds2', '1', '1'), ('ds2', '3', '1')) "
-            "AS t(source_dataset, expediente, consecutivocum)) "
+            "('ds1', '1', '1', 'IBUFEN'), ('ds1', '1', '2', 'IBUFEN'), "
+            "('ds1', '2', '1', 'IBUFEN'), ('ds2', '1', '1', 'IBUFEN'), "
+            "('ds2', '3', '1', NULL)) "
+            "AS t(source_dataset, expediente, consecutivocum, producto)) "
             f"TO {quote_text((folder / 'presentaciones.parquet').as_posix())}"
         )
         connection.execute(
@@ -319,6 +321,49 @@ def test_cum_ingredients_need_the_composition_table(tmp_path: Path) -> None:
 
     with pytest.raises(SourceError, match=r"composicion\.parquet"):
         sources.cum_ingredients(release)
+
+
+def test_cum_products_come_with_the_texts_of_their_ingredients(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(sources, "held_out", lambda _number: False)
+    products, apart = sources.cum_products(make_release(tmp_path / "release"))
+
+    # Two presentations of one registration count once.
+    assert products == [
+        CumProduct("IBUFEN", "IBUPROFENO", 2, 0),
+        CumProduct("IBUFEN", "Ibuprofeno", 1, 0),
+    ]
+    assert apart == 0
+
+
+def test_cum_products_count_the_registrations_held_out(tmp_path: Path) -> None:
+    release = make_release(tmp_path / "release")
+
+    products, apart = sources.cum_products(release)
+
+    assert sources.held_out("1")
+    assert products == [
+        CumProduct("IBUFEN", "IBUPROFENO", 2, 2),
+        CumProduct("IBUFEN", "Ibuprofeno", 1, 0),
+    ]
+    assert apart == 2
+
+
+def test_cum_products_need_the_composition_table(tmp_path: Path) -> None:
+    release = make_release(tmp_path / "release")
+    (release / "composicion.parquet").unlink()
+
+    with pytest.raises(SourceError, match=r"composicion\.parquet"):
+        sources.cum_products(release)
+
+
+@pytest.mark.parametrize(
+    "texts",
+    [[], ["IBUPROFENO"], ["ZINC", "IODO; YODO", "A;B"], ["CALCIO;", "ZINC"]],
+)
+def test_joined_texts_split_back(texts: list[str]) -> None:
+    assert sources.split_texts(sources.join_texts(texts)) == texts
 
 
 def test_a_registration_is_always_on_the_same_side() -> None:
@@ -494,6 +539,7 @@ def test_build_writes_each_list_and_where_it_came_from(
         "fda_units.csv": 61,
         "cum_units.csv": 3,
         "cum_ingredients.csv": 3,
+        "cum_products.csv": 2,
     }
     assert read_csv(out / "invima_circular_420_codes.csv")[0] == {
         "name": "GASES",
@@ -523,6 +569,7 @@ def test_build_writes_each_list_and_where_it_came_from(
         "registrations_without_form": 1,
         "components_without_unit": 1,
         "components_without_ingredient": 1,
+        "registrations_held_out": 2,
     }
     assert read_csv(out / "cum_units.csv")[0] == {
         "unit": "mg",
@@ -575,6 +622,7 @@ def test_build_reports_every_source_it_cannot_read(
         "INVIMA",
         "FDA",
         "NCI",
+        "CUM",
         "CUM",
         "CUM",
         "CUM",
@@ -711,6 +759,7 @@ def test_cli_sources_writes_the_lists(
         "  fda_units.csv                       61 rows",
         "  cum_units.csv                       3 rows",
         "  cum_ingredients.csv                 3 rows",
+        "  cum_products.csv                    2 rows",
     ]
 
 

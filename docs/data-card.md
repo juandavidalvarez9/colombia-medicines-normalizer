@@ -1,16 +1,17 @@
 # Data card
 
-The package carries seven source lists, each read from a public source by
-`colnorm sources`: four of dosage forms, two of units and one of active
-ingredients. Next to them, `sources.json` records the address, time, size and
-SHA-256 of each download, and the CUM release the forms, units and
-ingredients were counted in. The
+The package carries eight source lists, each read from a public source by
+`colnorm sources`: four of dosage forms, two of units, one of active
+ingredients and one of products. Next to them, `sources.json` records the
+address, time, size and SHA-256 of each download, and the CUM release the forms,
+units, ingredients and products were counted in. The
 source lists are in `src/colombia_medicines_normalizer/data/sources/`. The
 list of forms joined from them is in
 `src/colombia_medicines_normalizer/data/forms/`, and the list of units, with
 each unit of the CUM written as a UCUM code, is in
 `src/colombia_medicines_normalizer/data/units/`. The list of active
-ingredients is in `src/colombia_medicines_normalizer/data/ingredients/`.
+ingredients is in `src/colombia_medicines_normalizer/data/ingredients/`, and the
+list of brands in `src/colombia_medicines_normalizer/data/brands/`.
 
 ## Sources
 
@@ -20,7 +21,7 @@ ingredients is in `src/colombia_medicines_normalizer/data/ingredients/`.
 | `fda_dosage_forms.csv` | The [NCI file of FDA terms](https://evs.nci.nih.gov/ftp1/FDA/SPL/FDA-SPL_NCIt_Subsets.txt), subset C54456, and the FDA's [Dosage Forms page](https://www.fda.gov/industry/structured-product-labeling-resources/dosage-forms) | Works of the US government; the NCI asks to be credited as the source | The NCI file monthly; the FDA page says it is current as of 2022-02-03 |
 | `cum_dosage_forms.csv` | The newest release of [colombia-medicines-catalog](https://github.com/juandavidalvarez9/colombia-medicines-catalog), made from the CUM of INVIMA | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
 | `fda_units.csv` | The same NCI file of FDA terms, subset C168632 | Works of the US government; the NCI asks to be credited as the source | Monthly |
-| `cum_units.csv`, `cum_ingredients.csv` | The same release of colombia-medicines-catalog | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
+| `cum_units.csv`, `cum_ingredients.csv`, `cum_products.csv` | The same release of colombia-medicines-catalog | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
 
 ## Lists
 
@@ -98,6 +99,18 @@ a single registration.
 | `text` | The text, as the CUM writes it |
 | `components` | Rows of the composition with that text |
 | `registrations` | Registrations with that text |
+| `held_out_registrations` | How many of those registrations are set apart to measure the rules |
+
+### `cum_products.csv`
+
+The names of the products of the CUM, each with its ingredients: 35,120 rows,
+most used first.
+
+| Field | Meaning |
+| --- | --- |
+| `product` | The name, as the CUM writes it, with its brand, strength and form |
+| `ingredients` | The texts of its active ingredients, in alphabetical order, separated by `; `; a semicolon inside a text is written `\;` |
+| `registrations` | Registrations with that name and those ingredients |
 | `held_out_registrations` | How many of those registrations are set apart to measure the rules |
 
 ## The list of forms
@@ -273,8 +286,8 @@ Two files lead each text of the CUM to an active ingredient, named without
 its salt. Rules make them, and `overrides.csv` holds the exceptions, written
 by hand. The list is CC BY-SA 4.0, like the CUM it comes from.
 
-20,709 of the 21,047 texts lead to one of 3,733 ingredients. The 500 most
-used ingredients cover 84% of the composition rows. 2,064 ingredients come
+20,714 of the 21,047 texts lead to one of 3,730 ingredients. The 500 most
+used ingredients cover 84% of the composition rows. 2,061 ingredients come
 from a single text.
 
 A person who knows the regulation reviewed, on 2026-12-27, the names of the 500
@@ -317,10 +330,11 @@ One row per text of the CUM: 21,047 rows.
 
 ### `overrides.csv`
 
-1,322 names or texts that the rules cannot lead to the right ingredient:
+1,331 names or texts that the rules cannot lead to the right ingredient:
 misspellings, other ways to write a name and texts that name several
 substances. They come from reading, one by one, the names that at most three
-texts share, except the texts that are only in held-out registrations. When a
+texts share, except the texts that are only in held-out registrations, and from
+the errors that the reviews found. When a
 misspelling could be more than one medicine, the ATC code of the same
 registration settled it, and the text is left `unclear` when it did not.
 
@@ -406,6 +420,103 @@ The four samples of held-out texts were read while building the list, not by the
 reviewer. The texts read are not new to the rules any more: another
 measure needs other texts.
 
+## The list of brands
+
+One file says which active ingredients each brand of the CUM has. Rules make it
+from `cum_products.csv` and the list of active ingredients, and
+`brand_overrides.csv` holds the exceptions, written by hand. The list is
+CC BY-SA 4.0, like the CUM it comes from.
+
+24,800 of the 35,120 rows of `cum_products.csv` (71%) have a brand, and they lead
+to 15,068 brands. The rest name only the ingredient, alone or with a company. 9,458
+brands are in a single registration.
+
+The list covers every registration, also the fifth of them held out to measure the
+rules. The rules still take the companies and the words of the ingredients only from
+the rest. 2,469 rows, with 2,134 brands that no other registration has, come only
+from registrations held out and have `split` = `held_out`. Nobody read them to look
+for errors, except the names of the three samples below, so they come from the rules
+alone.
+
+A person who knows the regulation reviewed 200 rows on 2026-12-27, 190 brands: 40
+that sound like another medicine or have several sets of ingredients, and the 160
+most used of the rest. They are the ones with `reviewed` = `yes`. The review came
+before the registrations held out were in the list. They gave other ingredients to
+four of its brands, which are now flagged `ambiguous`: DOLEX NIÑOS, EXELON, NAFAZOL
+and SERVAMOX.
+
+### `brands.csv`
+
+One row per brand and set of ingredients: 16,178 rows.
+
+| Field | Meaning |
+| --- | --- |
+| `brand` | The brand in capitals, with its Ñ but without accents; of several spellings, the one most registrations use |
+| `ingredients` | The `id` of each of its active ingredients, in alphabetical order, joined by `+` |
+| `registrations` | Registrations with that brand and those ingredients |
+| `flag` | `ambiguous`, `incomplete` or empty |
+| `split` | `held_out` when every registration of the row is held out, `train` for the rest |
+| `note` | The reason for an exception, in Spanish; empty when there is nothing to explain |
+| `reviewed` | `yes` when a person has reviewed that the brand has those ingredients, `no` until then; it does not cover the flag |
+
+### `brand_overrides.csv`
+
+266 names that the rules read wrong. They come from reading the brands that the
+rules gave without the registrations held out, except POMADA MONTAÑA, which the
+review of the third sample corrected.
+
+| Field | Meaning |
+| --- | --- |
+| `scope` | `brand` when `text` is a brand the rules give, `product` when it is a whole name of the CUM |
+| `text` | The brand or the name |
+| `brand` | The right brand; empty when the name has none |
+| `note` | The reason, in Spanish |
+
+### How the rules read a name
+
+- The brand ends where the strength, the form, the pack or the ingredient
+  begins: "UNICLOX CAPSULAS 500 MG" is UNICLOX.
+- The words that tell products of a brand apart stay in it: FORTE, PLUS, HCT, XR
+  or NIÑOS. The ingredients often change with them.
+- A name with only the ingredient has no brand, also when a company follows it:
+  "IBUPROFENO MK". A word is taken as a company when it is next to four or more
+  different sets of ingredients, or when it is on a list in the rules.
+- The ingredients of the registration say which words are not a brand, even when
+  the name spells them wrong or in English.
+- The sign ® shows where a brand ends, but it is not proof of one: the CUM also
+  writes it after an ingredient or a company.
+- Spellings that differ only in spaces or signs are one brand. When two are used
+  as much, the one with a hyphen stays: PIRE-FEN.
+- The flags:
+  - `ambiguous`: other rows have the same brand with other ingredients, so the
+    brand alone does not say what a product has. 901 brands are.
+  - `incomplete`: an ingredient of the product could not be named, so the row
+    does not have them all. 147 rows are.
+
+### How the reading was measured
+
+The registrations held out are the same as for the ingredients. Three samples of
+200 names that are only in them were read one by one, each used once:
+
+| Sample | Right brand, or right to give none | Who read it |
+| --- | --- | --- |
+| First | 188 of 200 (94%) | Whoever built the list; its errors led to new rules |
+| Second | 195 of 200 (97.5%) | Whoever built the list; the same |
+| Third | 187 of 200 (93.5%) | The reviewer, with a second look |
+
+In the third sample the reviewer marked 198 names as right, one as wrong and one
+as doubtful, which was right. A second look, not by the reviewer, found 12 errors
+among the 198, and the reviewer agreed. Eight of them kept words that are not the
+brand, such as the route in MIGRAGESIN SUBCUTANEO. The 187 is from before the 13
+errors were corrected. They are now, and so are the ones like them found in the
+rest of the list. The three samples are not new to the rules any more: another
+measure needs other names.
+
+Reading the brand is one thing and finding it in the list is another. Without the
+registrations held out, 78 of the 139 names of the second sample with a brand had
+one that was in the list, and 68 also had the same ingredients there. It is what to
+expect from the names that a new release brings.
+
 ## Known problems
 
 - The circular is from 2006 and coarser than current use: 34 codes against
@@ -430,6 +541,14 @@ measure needs other texts.
   one substance can have several names.
 - An isotope is part of the name: "molibdato de sodio Mo-99" is a
   radiopharmaceutical and "molibdato de sodio" a trace element.
+- Different names of one ingredient make a brand look ambiguous: DOLEX has a row
+  with "acetaminofen" and another with "paracetamol". They join when the synonyms
+  do.
+- Some brands sound like an ingredient they do not have. GABAPENTAX is
+  thiopental, CLOTRICAP itraconazole and OSIMERTYK trabectedin. The ATC code of
+  their registrations says the same, so they are not errors of the CUM.
+- A brand that is also a common word, or a company that names a product as a
+  brand, can be read wrong.
 - 17 units of the CUM are unclear and lead to no code, such as KIU and UT.
   The normalizer cannot use their amounts.
 - The FDA's list of UCUM codes has no %, megabecquerel or gigabecquerel, so
@@ -451,6 +570,10 @@ for every pull request that changes how the sources are read.
 `cum_ingredients.csv` and `overrides.csv`. The tests fail when the list is not
 what the rules and the overrides give. Rows that a person has reviewed stay as
 they are, and the tests fail if a new rule would lead them somewhere else.
+
+`uv run colnorm brands` makes the list of brands again from `cum_products.csv`,
+the list of active ingredients and `brand_overrides.csv`. It stops, and the
+tests fail, when a row that a person has reviewed would disappear.
 
 The lists of forms and units are written by hand. When a source list gains
 or loses a text, the tests fail until `dosage_form_variants.csv` or

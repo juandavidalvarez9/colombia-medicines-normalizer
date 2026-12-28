@@ -1,4 +1,4 @@
-"""The sources of forms, units and ingredients, as published, with their origin.
+"""The sources of forms, units, ingredients and brands, as published.
 
 Three public lists name the dosage forms, and the CUM shows the ones in use:
 
@@ -16,7 +16,8 @@ For units, the same NCI file has the UCUM codes the FDA accepts in its
 labels, and the CUM shows each unit as it is written, with how much uses it.
 
 For active ingredients, the CUM is the only source: each text as written, with
-how much uses it. The names and codes of the WHO and the FDA come later.
+how much uses it. The names and codes of the WHO and the FDA come later. The
+brands are read in the names of the products, each with its ingredients.
 
 `build` downloads them and writes one CSV file per list, plus sources.json
 with the address, time, size and SHA-256 of each download. `check` builds
@@ -73,6 +74,7 @@ ATTEMPTS = 3
 TIMEOUT_SECONDS = 60.0
 FORM_TABLES = ("registros.parquet", "presentaciones.parquet")
 UNIT_TABLES = ("composicion.parquet",)
+PRODUCT_TABLES = ("presentaciones.parquet", "composicion.parquet")
 CUM_TABLES = (*FORM_TABLES, *UNIT_TABLES)
 DEFAULT_DEST = Path(__file__).parent / "data" / "sources"
 MANIFEST = "sources.json"
@@ -152,6 +154,20 @@ class CumIngredient:
 
     text: str
     components: int
+    registrations: int
+    held_out_registrations: int
+
+
+@dataclass(frozen=True)
+class CumProduct:
+    """A name of a product in the CUM, with the texts of its ingredients.
+
+    `ingredients` joins the texts with "; ", in alphabetical order. A
+    registration is held out as in `CumIngredient`.
+    """
+
+    product: str
+    ingredients: str
     registrations: int
     held_out_registrations: int
 
@@ -443,6 +459,47 @@ def cum_ingredients(release: Path) -> tuple[list[CumIngredient], int]:
     return texts, int(empty[0]) if empty else 0
 
 
+def cum_products(release: Path) -> tuple[list[CumProduct], int]:
+    """Each product with its ingredients, most used first.
+
+    Also returns how many registrations are held out.
+    """
+    _need(release, PRODUCT_TABLES)
+    presentaciones = quote_text((release / "presentaciones.parquet").as_posix())
+    composicion = quote_text((release / "composicion.parquet").as_posix())
+    with duckdb.connect() as connection:
+        rows = connection.execute(
+            "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
+            "list_sort(list(DISTINCT principioactivo)) AS texts "
+            f"FROM read_parquet({composicion}) "
+            "WHERE principioactivo IS NOT NULL GROUP BY ALL) "
+            "SELECT producto, texts, list(DISTINCT (source_dataset, expediente)) "
+            f"FROM read_parquet({presentaciones}) "
+            "LEFT JOIN c USING (source_dataset, expediente, consecutivocum) "
+            "WHERE producto IS NOT NULL GROUP BY producto, texts"
+        ).fetchall()
+    products = []
+    set_apart: set[tuple[str, str]] = set()
+    for product, texts, found in rows:
+        apart = {row for row in found if held_out(str(row[1]))}
+        set_apart |= apart
+        joined = join_texts(sorted(map(str, texts or ())))
+        products.append(CumProduct(str(product), joined, len(found), len(apart)))
+    products.sort(key=lambda row: (-row.registrations, row.product, row.ingredients))
+    return products, len(set_apart)
+
+
+def join_texts(texts: Sequence[str]) -> str:
+    """Several texts in one field; a semicolon of a text is written "\\;"."""
+    return "; ".join(text.replace(";", "\\;") for text in texts)
+
+
+def split_texts(joined: str) -> list[str]:
+    """The texts that `join_texts` joined."""
+    parts = re.split(r"(?<!\\); ", joined) if joined else []
+    return [part.replace("\\;", ";") for part in parts]
+
+
 def held_out(expediente: str) -> bool:
     """Whether a registration is in the fifth never used to write the rules.
 
@@ -524,6 +581,7 @@ LISTS: dict[str, type] = {
     "fda_units.csv": FdaUnit,
     "cum_units.csv": CumUnit,
     "cum_ingredients.csv": CumIngredient,
+    "cum_products.csv": CumProduct,
 }
 
 
@@ -583,6 +641,12 @@ def build(dest: Path, release: Path) -> Report:
         ingredients, without_ingredient = cum_ingredients(release)
     except SourceError as error:
         problems.extend(f"CUM: {problem}" for problem in error.problems)
+    products: list[CumProduct] = []
+    products_held_out = 0
+    try:
+        products, products_held_out = cum_products(release)
+    except SourceError as error:
+        problems.extend(f"CUM: {problem}" for problem in error.problems)
     if problems:
         raise SourceError(problems)
 
@@ -594,6 +658,7 @@ def build(dest: Path, release: Path) -> Report:
         "fda_units.csv": fda_units,
         "cum_units.csv": units,
         "cum_ingredients.csv": ingredients,
+        "cum_products.csv": products,
     }
     manifest: dict[str, Any] = {
         key: {
@@ -614,6 +679,7 @@ def build(dest: Path, release: Path) -> Report:
         "registrations_without_form": without_form,
         "components_without_unit": without_unit,
         "components_without_ingredient": without_ingredient,
+        "registrations_held_out": products_held_out,
     }
     rows = {name: len(items) for name, items in lists.items()}
     manifest["files"] = rows
