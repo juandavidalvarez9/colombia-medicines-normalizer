@@ -1,4 +1,4 @@
-"""The sources of dosage forms and units: read as published, with their origin.
+"""The sources of forms, units and ingredients: as published, with their origin.
 
 The INVIMA, FDA and NCI copies in tests/data/sources were downloaded on
 GitHub's servers on 2026-12-09 and cut to the parts the reader uses.
@@ -22,6 +22,7 @@ from colombia_medicines_normalizer import sources
 from colombia_medicines_normalizer.cli import main
 from colombia_medicines_normalizer.sources import (
     CumForm,
+    CumIngredient,
     CumUnit,
     FdaForm,
     FdaUnit,
@@ -251,10 +252,14 @@ def make_release(folder: Path) -> Path:
         )
         connection.execute(
             "COPY (SELECT * FROM (VALUES "
-            "('ds1', '1', '1', 'mg'), ('ds1', '1', '2', 'mg'), "
-            "('ds1', '2', '1', 'mg'), ('ds2', '1', '1', 'MG'), "
-            "('ds2', '3', '1', NULL), ('ds2', '4', '1', 'IU')) "
-            "AS t(source_dataset, expediente, consecutivocum, unidadmedida)) "
+            "('ds1', '1', '1', 'mg', 'IBUPROFENO'), "
+            "('ds1', '1', '2', 'mg', 'IBUPROFENO'), "
+            "('ds1', '2', '1', 'mg', 'Ibuprofeno'), "
+            "('ds2', '1', '1', 'MG', 'IBUPROFENO'), "
+            "('ds2', '3', '1', NULL, 'EXCESO 6.0%'), "
+            "('ds2', '4', '1', 'IU', NULL)) "
+            "AS t(source_dataset, expediente, consecutivocum, unidadmedida, "
+            "principioactivo)) "
             f"TO {quote_text((folder / 'composicion.parquet').as_posix())}"
         )
     (folder / "manifest.json").write_text(
@@ -293,6 +298,37 @@ def test_cum_units_are_counted_by_component_and_registration(
         CumUnit("MG", components=1, registrations=1),
     ]
     assert without_unit == 1
+
+
+def test_cum_ingredients_are_counted_as_written(tmp_path: Path) -> None:
+    texts, without_text = sources.cum_ingredients(make_release(tmp_path / "release"))
+
+    held_out = {number: int(sources.held_out(number)) for number in "123"}
+    assert texts == [
+        # The same number in two datasets is two registrations.
+        CumIngredient("IBUPROFENO", 3, 2, 2 * held_out["1"]),
+        CumIngredient("EXCESO 6.0%", 1, 1, held_out["3"]),
+        CumIngredient("Ibuprofeno", 1, 1, held_out["2"]),
+    ]
+    assert without_text == 1
+
+
+def test_cum_ingredients_need_the_composition_table(tmp_path: Path) -> None:
+    release = make_release(tmp_path / "release")
+    (release / "composicion.parquet").unlink()
+
+    with pytest.raises(SourceError, match=r"composicion\.parquet"):
+        sources.cum_ingredients(release)
+
+
+def test_a_registration_is_always_on_the_same_side() -> None:
+    # The split is published, so it can never change.
+    assert sources.held_out("19900008")
+    assert sources.held_out("19900010")
+    assert not sources.held_out("19900000")
+    assert not sources.held_out("19900001")
+    held_out = sum(sources.held_out(str(number)) for number in range(10_000))
+    assert 0.19 < held_out / 10_000 < 0.21
 
 
 def test_cum_forms_are_read_from_a_folder_with_a_quote_in_its_name(
@@ -457,6 +493,7 @@ def test_build_writes_each_list_and_where_it_came_from(
         "cum_dosage_forms.csv": 2,
         "fda_units.csv": 61,
         "cum_units.csv": 3,
+        "cum_ingredients.csv": 3,
     }
     assert read_csv(out / "invima_circular_420_codes.csv")[0] == {
         "name": "GASES",
@@ -485,6 +522,7 @@ def test_build_writes_each_list_and_where_it_came_from(
         },
         "registrations_without_form": 1,
         "components_without_unit": 1,
+        "components_without_ingredient": 1,
     }
     assert read_csv(out / "cum_units.csv")[0] == {
         "unit": "mg",
@@ -537,6 +575,7 @@ def test_build_reports_every_source_it_cannot_read(
         "INVIMA",
         "FDA",
         "NCI",
+        "CUM",
         "CUM",
         "CUM",
     ]
@@ -671,6 +710,7 @@ def test_cli_sources_writes_the_lists(
         "  cum_dosage_forms.csv                2 rows",
         "  fda_units.csv                       61 rows",
         "  cum_units.csv                       3 rows",
+        "  cum_ingredients.csv                 3 rows",
     ]
 
 

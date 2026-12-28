@@ -1,16 +1,16 @@
 unit,components,registrations
-mg,181662,26326
-g,41565,7345
-mcg,4768,471
+mg,182126,26402
+g,41648,7350
+mcg,4769,472
 IU,3823,910
 æg,3153,537
 UI,2553,472
 mg.,1709,240
-%,1194,132
-ml,1143,228
+%,1195,133
+ml,1145,229
 U.I.,402,39
 g.,383,80
-MG,344,81
+MG,355,83
 % (V/V),343,31
 mL,260,42
 U,239,78
@@ -20,7 +20,7 @@ mg/ml,116,45
 million IU,93,32
 -,89,5
 CCID50,85,15
-% (W/W),83,28
+% (W/W),84,29
 million organisms,83,5
 m3,73,2
 % (W/V),65,15
@@ -47,9 +47,9 @@ QS,27,14
 % v/v,25,2
 mg/mL,25,10
 U Ph.Eu,24,1
+Ul,24,1
 mCi,24,8
 mL.,24,3
-Ul,23,1
 V/ V,23,1
 % w/w,22,2
 MUI,22,4
@@ -63,8 +63,9 @@ CFU/g,19,7
 billion organisms/mg,18,3
 mg (titer),18,4
 GBq,17,12
+U/ml,17,3
+csp,17,6
 ELISA unit,16,6
-csp,16,5
 log 10 UFP,16,1
 million unit,16,3
 millones,16,3
@@ -77,7 +78,6 @@ KIU,10,2
 UI / mL,10,2
 aeg,10,2
 DICC50,9,1
-U/ml,9,2
 log TCID50,9,1
 ng,9,4
 µmol,9,1

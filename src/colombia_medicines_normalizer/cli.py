@@ -5,7 +5,7 @@ import os
 from collections.abc import Sequence
 from pathlib import Path
 
-from colombia_medicines_normalizer import __version__, sources
+from colombia_medicines_normalizer import __version__, ingredients, sources
 
 PROG = "colnorm"
 DESCRIPTION = (
@@ -20,11 +20,12 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", title="commands")
     sources_parser = commands.add_parser(
         "sources",
-        help="download the lists of dosage forms and units and write them",
+        help="download the lists of forms, units and ingredients and write them",
         description=(
             "Download the dosage forms of INVIMA's Circular 420, the FDA and "
-            "the CUM, and the units of the FDA and the CUM, and write one list "
-            "per source, with where each came from."
+            "the CUM, the units of the FDA and the CUM, and the active "
+            "ingredients of the CUM, and write one list per source, with where "
+            "each came from."
         ),
     )
     sources_parser.add_argument(
@@ -44,13 +45,28 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="write nothing; fail if a list differs from the sources today",
     )
+    ingredients_parser = commands.add_parser(
+        "ingredients",
+        help="make the list of active ingredients again from the CUM's texts",
+        description=(
+            "Read every text of an active ingredient in the CUM with the rules "
+            "and the overrides, and write the ingredients and the ingredient "
+            "each text leads to. Reviewed rows stay as they are."
+        ),
+    )
+    ingredients_parser.add_argument(
+        "--dest",
+        type=Path,
+        default=ingredients.DEFAULT_DIR,
+        help="folder with overrides.csv, for the lists (default: the package's own)",
+    )
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the command line and return the process exit code.
 
-    0 means success, 1 means a source could not be read or a list changed,
+    0 means success, 1 means a file could not be read or a list changed,
     and argparse exits with 2 when the command itself is wrong. A bare call
     prints the help text.
     """
@@ -59,6 +75,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command is None:
         parser.print_help()
         return 0
+    if args.command == "ingredients":
+        return _ingredients(args.dest)
     return _sources(args.dest, args.release, check=args.check)
 
 
@@ -89,4 +107,17 @@ def _sources(dest: Path, release: Path | None, *, check: bool) -> int:
     width = max(len(name) for name in report.rows)
     for name, rows in report.rows.items():
         print(f"  {name.ljust(width)}  {rows} {'row' if rows == 1 else 'rows'}")
+    return 0
+
+
+def _ingredients(dest: Path) -> int:
+    try:
+        rows = ingredients.write(dest)
+    except (ingredients.IngredientsError, sources.SourceError, OSError) as error:
+        print(f"The ingredients could not be written: {error}")
+        return 1
+    print(f"Wrote the ingredients to {dest}:")
+    width = max(len(name) for name in rows)
+    for name, count in rows.items():
+        print(f"  {name.ljust(width)}  {count} {'row' if count == 1 else 'rows'}")
     return 0

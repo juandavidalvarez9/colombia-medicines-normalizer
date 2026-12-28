@@ -1,4 +1,4 @@
-"""The sources of dosage forms and units, read as published, with their origin.
+"""The sources of forms, units and ingredients, as published, with their origin.
 
 Three public lists name the dosage forms, and the CUM shows the ones in use:
 
@@ -14,6 +14,9 @@ Three public lists name the dosage forms, and the CUM shows the ones in use:
 
 For units, the same NCI file has the UCUM codes the FDA accepts in its
 labels, and the CUM shows each unit as it is written, with how much uses it.
+
+For active ingredients, the CUM is the only source: each text as written, with
+how much uses it. The names and codes of the WHO and the FDA come later.
 
 `build` downloads them and writes one CSV file per list, plus sources.json
 with the address, time, size and SHA-256 of each download. `check` builds
@@ -137,6 +140,20 @@ class CumUnit:
     unit: str
     components: int
     registrations: int
+
+
+@dataclass(frozen=True)
+class CumIngredient:
+    """A text of the CUM's composition that names an active ingredient.
+
+    A registration is held out when it is one of the fifth of them that
+    `held_out` sets apart to measure the rules on texts never seen.
+    """
+
+    text: str
+    components: int
+    registrations: int
+    held_out_registrations: int
 
 
 @dataclass(frozen=True)
@@ -398,6 +415,43 @@ def cum_units(release: Path) -> tuple[list[CumUnit], int]:
     return units, int(empty[0]) if empty else 0
 
 
+def cum_ingredients(release: Path) -> tuple[list[CumIngredient], int]:
+    """Each text of an ingredient, most used first, and the components with none."""
+    _need(release, UNIT_TABLES)
+    composicion = quote_text((release / "composicion.parquet").as_posix())
+    with duckdb.connect() as connection:
+        rows = connection.execute(
+            "SELECT principioactivo, count(*), "
+            "list(DISTINCT (source_dataset, expediente)) "
+            f"FROM read_parquet({composicion}) "
+            "WHERE principioactivo IS NOT NULL "
+            "GROUP BY principioactivo ORDER BY 2 DESC, 1"
+        ).fetchall()
+        empty = connection.execute(
+            f"SELECT count(*) FROM read_parquet({composicion}) "
+            "WHERE principioactivo IS NULL"
+        ).fetchone()
+    texts = [
+        CumIngredient(
+            text=str(text),
+            components=int(n),
+            registrations=len(found),
+            held_out_registrations=sum(held_out(str(number)) for _, number in found),
+        )
+        for text, n, found in rows
+    ]
+    return texts, int(empty[0]) if empty else 0
+
+
+def held_out(expediente: str) -> bool:
+    """Whether a registration is in the fifth never used to write the rules.
+
+    It depends only on the registration number, so all the texts of a
+    registration are always on the same side, in every release.
+    """
+    return int(hashlib.sha256(expediente.encode()).hexdigest(), 16) % 5 == 0
+
+
 def _need(release: Path, tables: Sequence[str]) -> None:
     missing = [name for name in tables if not (release / name).is_file()]
     if missing:
@@ -469,6 +523,7 @@ LISTS: dict[str, type] = {
     "cum_dosage_forms.csv": CumForm,
     "fda_units.csv": FdaUnit,
     "cum_units.csv": CumUnit,
+    "cum_ingredients.csv": CumIngredient,
 }
 
 
@@ -522,6 +577,12 @@ def build(dest: Path, release: Path) -> Report:
         units, without_unit = cum_units(release)
     except SourceError as error:
         problems.extend(f"CUM: {problem}" for problem in error.problems)
+    ingredients: list[CumIngredient] = []
+    without_ingredient = 0
+    try:
+        ingredients, without_ingredient = cum_ingredients(release)
+    except SourceError as error:
+        problems.extend(f"CUM: {problem}" for problem in error.problems)
     if problems:
         raise SourceError(problems)
 
@@ -532,6 +593,7 @@ def build(dest: Path, release: Path) -> Report:
         "cum_dosage_forms.csv": cum,
         "fda_units.csv": fda_units,
         "cum_units.csv": units,
+        "cum_ingredients.csv": ingredients,
     }
     manifest: dict[str, Any] = {
         key: {
@@ -551,6 +613,7 @@ def build(dest: Path, release: Path) -> Report:
         "sha256": _release_checksums(release),
         "registrations_without_form": without_form,
         "components_without_unit": without_unit,
+        "components_without_ingredient": without_ingredient,
     }
     rows = {name: len(items) for name, items in lists.items()}
     manifest["files"] = rows
