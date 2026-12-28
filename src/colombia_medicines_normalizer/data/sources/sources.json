@@ -31,7 +31,8 @@
     },
     "registrations_without_form": 156,
     "components_without_unit": 7,
-    "components_without_ingredient": 0
+    "components_without_ingredient": 0,
+    "registrations_held_out": 7323
   },
   "files": {
     "invima_circular_420_vocabulary.csv": 30,
@@ -40,6 +41,7 @@
     "cum_dosage_forms.csv": 111,
     "fda_units.csv": 61,
     "cum_units.csv": 194,
-    "cum_ingredients.csv": 21047
+    "cum_ingredients.csv": 21047,
+    "cum_products.csv": 35120
   }
 }

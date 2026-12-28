@@ -668,8 +668,10 @@ name,LORATADINA LRD-X,loratadina,,Otra forma de escribir el nombre
 name,LOSARTAN MONO-POTASICA,losartan,,Otra forma de escribir el nombre
 name,LOSARTAN MOONO-POTASICA,losartan,typo,
 name,LOVASTINA,lovastatina,typo,
+name,LOXILAN,ioxilan,typo,La marca del producto es OXILAN
 name,LUBIPROSTONA,lubiprostone,,
 name,LUMENFANTRINA,lumefantrina,typo,
+name,LVADURA SELENIO,levadura-de-selenio,typo,
 name,M-INOSITOL,inositol,typo,
 name,MACROGOL TIPO 8000,macrogol-8000,,Otra forma de escribir el nombre
 name,MAGALDRATE,magaldrato,,
@@ -813,6 +815,7 @@ name,PENTAMIDINA DIISETIONATO,pentamidina,typo,
 name,PENTETREOTIDE,pentetreotida,,Otra forma de escribir el nombre
 name,PENTOXIFLINA,pentoxifilina,typo,
 name,PEPTINA CITRICA,pectina-citrica,typo,
+name,PERENZEPINA,pirenzepina,typo,El ATC del registro es de pirenzepina
 name,PERFLOXACINE,pefloxacina,typo,
 name,PEROXIDO DEHIDROGRENOAL,peroxido-de-hidrogeno,typo,
 name,PEROXIDO PEROXIDO DE BENZOILO,peroxido-de-benzoilo,,Otra forma de escribir el nombre
@@ -1227,6 +1230,7 @@ text,L-CYSTEINE,cisteina,,Leído a mano: el nombre está en otra parte del texto
 text,L-METHIONINE,metionina,,Leído a mano: el nombre está en otra parte del texto
 text,L-SERINAL-TREONINA,,groups,Nombra más de un principio
 text,LACTATO FERROSO DIHIDRATADO EQUIVALENTE A HIERRO,lactato-ferroso,,Leído a mano: el nombre está en otra parte del texto
+text,LANSOPRAZOL (COMO GRANULOS ENTERICOS RECUBIERTOS),lansoprazol,,El ATC del registro es de lansoprazol
 text,LANSOPRAZOL (COMO MICROGRANULOS CON CUBIERTA ENTERIA 8%),lansoprazol,,Leído a mano: el nombre está en otra parte del texto
 text,LEUPRORELINA,leuprorelina,,Leído a mano: el nombre está en otra parte del texto
 text,LEVODROPROPIZINA,levodropropizina,,Leído a mano: el nombre está en otra parte del texto
@@ -1241,6 +1245,11 @@ text,LYC-O-MATO 6% LYCOPCIN,licopeno,,Leído a mano: el nombre está en otra par
 text,MAGNESIO (COMO CARBONATO Y OXIDO),,groups,Nombra más de un principio
 text,MAGNESIO (HIDROGENO FOSFATO DE MAGNESIO TRIHIDRATO + ÓXIDO DE MAGNESIO)),,groups,Nombra más de un principio
 text,MANGANESO II SULFATO MONOHIDRATO,sulfato-de-manganeso,,Otra forma de escribir el nombre
+text,MEZCLA DE MEROPENEM TRIHIDRATO Y CARBONATO DE SODIO EQUIVALENTE A 500 MG DE MEROPENEM ANHIDRO,meropenem,,El carbonato de sodio va con el meropenem en el polvo
+text,MEZCLA DE MEROPENEM TRIHIDRATO Y CARBONATO DE SODIO EQUIVALENTE A MEROPENEM ANHIDRO,meropenem,,El carbonato de sodio va con el meropenem en el polvo
+text,MEZCLA DE MEROPENEM TRIHIDRATO Y CARBONATO DE SODIO EQUIVALENTE A MEROPENEMBASE,meropenem,,El carbonato de sodio va con el meropenem en el polvo
+text,MEZCLA DE MEROPENEM TRIHIDRATO Y CARBONATO DE SODIOEQUIVALENTE A 1000.00 MGDE MEROPENEM ANHIDRO,meropenem,,El carbonato de sodio va con el meropenem en el polvo
+text,MEZCLA DE MEROPENEM TRIHIDRATO Y CARBONATO DE SODIOEQUIVALENTE A MEROPENEM ANHIDRO,meropenem,,El carbonato de sodio va con el meropenem en el polvo
 text,MOLIBDANO DE SODIO ANHIDRO ( EQUIVALENTE A 25 MCG DE MOLIBDENO ),molibdato-de-sodio,typo,El CUM escribe MOLIBDANO
 text,MOLIBDATO DE SODIO (MO 99) (5.0 - 50.0 GBQ) EL DÍA DE LA CALIBRACIONY PERNECTATO DE SODIO (99MTC) VARIABLE BASADA EN LA ACTIVIDAD DEL MOLIBDENO MO-99,,groups,Nombra más de un principio
 text,MOLIBDENO 99 COMO MOLIBDATO DE SODIO 2.15 - 43.00 GBQ EN LA FECHA DE REFERENCIA (ART),molibdato-de-sodio-mo-99,,El isótopo es parte del nombre
