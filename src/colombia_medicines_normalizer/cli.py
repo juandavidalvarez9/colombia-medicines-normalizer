@@ -50,15 +50,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="make the list of active ingredients again from the CUM's texts",
         description=(
             "Read every text of an active ingredient in the CUM with the rules "
-            "and the overrides, and write the ingredients and the ingredient "
-            "each text leads to. Reviewed rows stay as they are."
+            "and the files written by hand, and write the ingredients and the "
+            "ingredient each text leads to. Reviewed rows stay as they are."
         ),
     )
     ingredients_parser.add_argument(
         "--dest",
         type=Path,
         default=ingredients.DEFAULT_DIR,
-        help="folder with overrides.csv, for the lists (default: the package's own)",
+        help="folder with overrides.csv, synonyms.csv and names.csv, for the lists "
+        "(default: the package's own)",
     )
     brands_parser = commands.add_parser(
         "brands",

@@ -283,16 +283,24 @@ counts as a derived work.
 ## The list of active ingredients
 
 Two files lead each text of the CUM to an active ingredient, named without
-its salt. Rules make them, and `overrides.csv` holds the exceptions, written
-by hand. The list is CC BY-SA 4.0, like the CUM it comes from.
+its salt. Rules make them from the CUM and from three files written by hand:
+`overrides.csv` holds the exceptions, `synonyms.csv` the names of one substance
+and `names.csv` the names to show. The list is CC BY-SA 4.0, like the CUM it
+comes from.
 
-20,714 of the 21,047 texts lead to one of 3,730 ingredients. The 500 most
-used ingredients cover 84% of the composition rows. 2,061 ingredients come
-from a single text.
+The chemical structures and the spelling of 81 names were read in December 2026 in
+[ChEMBL](https://www.ebi.ac.uk/chembl/), of EMBL-EBI, which is CC BY-SA 3.0. The
+other sources of a synonym are pages that `synonyms.csv` links; nothing else is
+copied from them.
+
+20,714 of the 21,047 texts lead to one of 3,730 names. 163 of them are another
+name of an ingredient of the list, which leaves 3,567 ingredients. The 500 most
+used names cover 84% of the composition rows. 2,061 names come from a single text.
 
 A person who knows the regulation reviewed, on 2026-12-27, the names of the 500
 most used ingredients and what 400 texts lead to: 398 texts are reviewed. The
-other two were corrected after the review and are not. A reviewed name does not mean that
+other two were corrected after the review and are not. Two of the names have
+changed since, "Ácido acetilsalicílico" and "Trimetoprima", so 498 are reviewed. A reviewed name does not mean that
 every text that leads to it is reviewed. The `reviewed` column of each file
 says which rows are.
 
@@ -304,13 +312,16 @@ One row per active ingredient.
 | --- | --- |
 | `id` | The name the CUM used most when the ingredient entered the list, in lowercase, without accents, with hyphens between the words; it never changes later |
 | `name` | The ingredient's name in Spanish |
-| `name_source` | Where the name comes from; always `cum` for now |
+| `name_source` | Where the name comes from: `chembl` when ChEMBL lists it with that spelling, `cum` for the rest |
+| `same_as` | The `id` of the ingredient this is another name of; empty when the row is the ingredient itself |
 | `note` | The reason for a choice, in Spanish; empty when there is nothing to explain |
 | `reviewed` | `yes` when a person has reviewed the row, `no` until then |
 
 ### `ingredient_variants.csv`
 
-One row per text of the CUM: 21,047 rows.
+One row per text of the CUM: 21,047 rows. A text leads to the name it uses, also
+when that name is a synonym. To group by substance, change each `ingredient` for
+its `same_as` in `ingredients.csv` when it has one: it is always one step.
 
 | Field | Meaning |
 | --- | --- |
@@ -330,7 +341,7 @@ One row per text of the CUM: 21,047 rows.
 
 ### `overrides.csv`
 
-1,331 names or texts that the rules cannot lead to the right ingredient:
+1,332 names or texts that the rules cannot lead to the right ingredient:
 misspellings, other ways to write a name and texts that name several
 substances. They come from reading, one by one, the names that at most three
 texts share, except the texts that are only in held-out registrations, and from
@@ -345,6 +356,63 @@ registration settled it, and the text is left `unclear` when it did not.
 | `ingredient` | The `id` of the ingredient it leads to; empty when the flag says it is not one ingredient |
 | `flag` | The flag of the texts it applies to; empty for nothing |
 | `note` | The reason, in Spanish; empty when there is nothing to explain |
+
+### `synonyms.csv`
+
+163 names of the CUM that are another name of one of 128 ingredients.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The `id` of the name |
+| `same_as` | The `id` of the ingredient; it is never a synonym itself |
+| `basis` | The kind of evidence, one of the list below |
+| `salt` | The salt or ester that the name has and the ingredient does not; it goes to the texts that do not give one |
+| `evidence` | What shows that the two names are one substance, in Spanish |
+
+The kinds of evidence, with the names that each one joins:
+
+- `structure`, 100: both names have the same InChIKey, without the salt.
+- `record`, 3: ChEMBL has both names in one record.
+- `ester`, 4: the name is the ingredient with an ester, as in tenofovir disoproxil.
+- `source`, 28: a page that was read gives the two names, or the old name with the
+  formula of the other; the row links it.
+- `cum_text`, 19: a text of the CUM gives both names.
+- `same_words`, 3: the same words in another order.
+- `spelling`, 6: a misspelling of the other name.
+
+How names are joined:
+
+- Isomers, isotopes and prodrugs with a name of their own stay apart:
+  salbutamol and levosalbutamol, aciclovir and valaciclovir.
+- An ester that keeps the name of its base goes with it. That is a choice of this
+  list: tenofovir disoproxil is given in other amounts than tenofovir.
+- Vitamins A, B6, B12, D, E and K, named only by the letter, stay apart from
+  retinol, piridoxina or colecalciferol, because each can be several substances.
+- Four groups that look like synonyms stay apart because nothing that was read
+  settles them: chromium chloride, hydroxyethyl starch, panthenol and dimethicone.
+- One ingredient does not mean that two medicines can replace each other.
+
+**The pairs are not reviewed.** A person went through the groups on 2026-12-29, but
+that reading did not pass its own control: it did not find the wrong pairs put
+there to test it. So no pair rests on it and no row is `reviewed` because of it.
+The wrong pairs are not joined.
+
+### `names.csv`
+
+126 names to show, with where each comes from.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The `id` of the ingredient |
+| `name` | The name to show |
+| `source` | `chembl` when ChEMBL lists the name with that spelling, `cum` when it is the one the CUM uses |
+| `note` | The reason, in Spanish; it says when nothing confirms that the name is the Spanish INN |
+
+The aim is the international nonproprietary name (INN) in Spanish. 45 of the 126
+could not be confirmed and keep the CUM's name. ChEMBL lists the names of a
+substance without their language and without saying which is the INN, so `chembl` is
+a good sign and not a proof. An `id` never changes, so "Tiamazol" has the `id`
+`metimazol`.
 
 ### How the rules read a text
 
@@ -368,9 +436,9 @@ registration settled it, and the text is left `unclear` when it did not.
   only salts and other common words are corrected. Pairs of real words that look
   alike, such as inulina and insulina, are listed in the rules and stay apart.
 - Texts that differ only in accents, spaces or signs lead to the same place.
-- Different names of one substance, such as dipirona and metamizol, are not
-  joined yet. Different endings, such as ciprofloxacino and ciprofloxacina,
-  are.
+- Different endings of a name, such as ciprofloxacino and ciprofloxacina, are one
+  name. Different names, such as dipirona and metamizol, are joined by
+  `synonyms.csv`.
 - The flags:
   - `typo`: the text is misspelled.
   - `groups`: the text names several ingredients.
@@ -433,7 +501,7 @@ brands are in a single registration.
 
 The list covers every registration, also the fifth of them held out to measure the
 rules. The rules still take the companies and the words of the ingredients only from
-the rest. 2,469 rows, with 2,134 brands that no other registration has, come only
+the rest. 2,455 rows, with 2,134 brands that no other registration has, come only
 from registrations held out and have `split` = `held_out`. Nobody read them to look
 for errors, except the names of the three samples below, so they come from the rules
 alone.
@@ -442,17 +510,18 @@ A person who knows the regulation reviewed 200 rows on 2026-12-27, 190 brands: 4
 that sound like another medicine or have several sets of ingredients, and the 160
 most used of the rest. They are the ones with `reviewed` = `yes`. The review came
 before the registrations held out were in the list. They gave other ingredients to
-four of its brands, which are now flagged `ambiguous`: DOLEX NIÑOS, EXELON, NAFAZOL
-and SERVAMOX.
+three of its brands, which are now flagged `ambiguous`: EXELON, NAFAZOL and SERVAMOX.
+The 200 rows are 199 since the synonyms were joined: ACTRON had one with
+acetaminofen and another with paracetamol.
 
 ### `brands.csv`
 
-One row per brand and set of ingredients: 16,178 rows.
+One row per brand and set of ingredients: 16,103 rows.
 
 | Field | Meaning |
 | --- | --- |
 | `brand` | The brand in capitals, with its Ñ but without accents; of several spellings, the one most registrations use |
-| `ingredients` | The `id` of each of its active ingredients, in alphabetical order, joined by `+` |
+| `ingredients` | The `id` of each of its active ingredients, never of a synonym, in alphabetical order, joined by `+` |
 | `registrations` | Registrations with that brand and those ingredients |
 | `flag` | `ambiguous`, `incomplete` or empty |
 | `split` | `held_out` when every registration of the row is held out, `train` for the rest |
@@ -489,7 +558,7 @@ review of the third sample corrected.
   as much, the one with a hyphen stays: PIRE-FEN.
 - The flags:
   - `ambiguous`: other rows have the same brand with other ingredients, so the
-    brand alone does not say what a product has. 901 brands are.
+    brand alone does not say what a product has. 844 brands are.
   - `incomplete`: an ingredient of the product could not be named, so the row
     does not have them all. 147 rows are.
 
@@ -541,9 +610,14 @@ expect from the names that a new release brings.
   one substance can have several names.
 - An isotope is part of the name: "molibdato de sodio Mo-99" is a
   radiopharmaceutical and "molibdato de sodio" a trace element.
-- Different names of one ingredient make a brand look ambiguous: DOLEX has a row
-  with "acetaminofen" and another with "paracetamol". They join when the synonyms
-  do.
+- Joining the synonyms took the flag `ambiguous` from 57 brands, such as DOLEX
+  NIÑOS, and 844 keep it. Some of those still have one ingredient under two names
+  that are not joined, such as "vitamina-d" and "colecalciferol", or the names of a
+  vaccine or a blood factor.
+- "VITAMINA A ACIDA (TRETINOINA) (ACIDO RETINOICO)" leads to vitamin A, and it is
+  tretinoin.
+- The rules drop the numbers of a chemical name, so two substances can share a
+  name. The list has "Ácido N imino diacético" for a text on mebrofenin.
 - Some brands sound like an ingredient they do not have. GABAPENTAX is
   thiopental, CLOTRICAP itraconazole and OSIMERTYK trabectedin. The ATC code of
   their registrations says the same, so they are not errors of the CUM.
@@ -567,8 +641,8 @@ today. The "Sources" workflow runs the check on GitHub's servers
 for every pull request that changes how the sources are read.
 
 `uv run colnorm ingredients` makes the list of active ingredients again from
-`cum_ingredients.csv` and `overrides.csv`. The tests fail when the list is not
-what the rules and the overrides give. Rows that a person has reviewed stay as
+`cum_ingredients.csv`, `overrides.csv`, `synonyms.csv` and `names.csv`. The tests
+fail when the list is not what the rules and those files give. Rows that a person has reviewed stay as
 they are, and the tests fail if a new rule would lead them somewhere else.
 
 `uv run colnorm brands` makes the list of brands again from `cum_products.csv`,

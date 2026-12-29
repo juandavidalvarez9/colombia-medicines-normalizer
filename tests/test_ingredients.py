@@ -18,7 +18,9 @@ from colombia_medicines_normalizer.ingredient_rules import squash
 from colombia_medicines_normalizer.ingredients import (
     Ingredient,
     IngredientsError,
+    Name,
     Override,
+    Synonym,
     Variant,
 )
 from colombia_medicines_normalizer.sources import CumIngredient
@@ -33,12 +35,15 @@ CUM = [
     CumIngredient("EXCESO 6.0%", 2, 2, 0),
     CumIngredient("LOZARTAN", 1, 1, 1),
     CumIngredient("RP287-953", 1, 1, 0),
+    CumIngredient("FOLACINA", 5, 5, 0),
 ]
 OVERRIDES = [
     Override("name", "IBUPROFEN", "ibuprofeno", "", "Nombre en inglés"),
     Override("name", "LOZARTAN", "losartan", "typo", ""),
     Override("text", "RP287-953", "", "unclear", "Código interno"),
 ]
+SYNONYMS = [Synonym("folacina", "acido-folico", "structure", "", "La misma")]
+NAMES = [Name("losartan", "Losartán", "chembl", "")]
 
 
 def write(path: Path, kind: type, items: list[Any]) -> None:
@@ -53,6 +58,8 @@ def folders(tmp_path: Path) -> tuple[Path, Path]:
     source_dir.mkdir()
     write(source_dir / "cum_ingredients.csv", CumIngredient, CUM)
     write(folder / ingredients.OVERRIDES, Override, OVERRIDES)
+    write(folder / ingredients.SYNONYMS, Synonym, SYNONYMS)
+    write(folder / ingredients.NAMES, Name, NAMES)
     ingredients.write(folder, source_dir)
     return folder, source_dir
 
@@ -68,10 +75,13 @@ def check_with(folders: tuple[Path, Path]) -> Change:
     def run(file: str, key: str, **changes: str) -> list[str]:
         kind = ingredients.FILES[file]
         made, variants, overrides = ingredients.read(folder)
+        synonyms, names = ingredients.read_synonyms(folder)
         lists: dict[str, list[Any]] = {
             ingredients.INGREDIENTS: made,
             ingredients.VARIANTS: variants,
             ingredients.OVERRIDES: overrides,
+            ingredients.SYNONYMS: synonyms,
+            ingredients.NAMES: names,
         }
         rows = lists[file]
         changed = [
@@ -94,9 +104,10 @@ def test_the_rules_and_the_overrides_make_the_list() -> None:
     made, variants = ingredients.generate(CUM, OVERRIDES)
 
     assert made == [
-        Ingredient("acido-folico", "Ácido fólico", "cum", "", "no"),
-        Ingredient("ibuprofeno", "Ibuprofeno", "cum", "", "no"),
-        Ingredient("losartan", "Losartán", "cum", "", "no"),
+        Ingredient("acido-folico", "Ácido fólico", "cum", "", "", "no"),
+        Ingredient("folacina", "Folacina", "cum", "", "", "no"),
+        Ingredient("ibuprofeno", "Ibuprofeno", "cum", "", "", "no"),
+        Ingredient("losartan", "Losartán", "cum", "", "", "no"),
     ]
     by_text = {row.text: row for row in variants}
     assert [row.text for row in variants] == sorted(row.text for row in CUM)
@@ -167,7 +178,7 @@ def test_a_name_no_text_spells_right_comes_from_the_override() -> None:
         [Override("name", "SOMASTATINA", "somatostatina", "typo", "")],
     )
 
-    assert made == [Ingredient("somatostatina", "Somatostatina", "cum", "", "no")]
+    assert made == [Ingredient("somatostatina", "Somatostatina", "cum", "", "", "no")]
 
 
 def test_a_compound_from_an_override_keeps_its_salt_only_in_its_name() -> None:
@@ -181,7 +192,7 @@ def test_a_compound_from_an_override_keeps_its_salt_only_in_its_name() -> None:
 
 
 def test_an_id_stays_when_another_spelling_becomes_the_usual() -> None:
-    before = [Ingredient("n-acetilcisteina", "N-acetilcisteina", "cum", "", "no")]
+    before = [Ingredient("n-acetilcisteina", "N-acetilcisteina", "cum", "", "", "no")]
 
     made, _variants = ingredients.generate(
         [CumIngredient("N ACETILCISTEINA", 5, 5, 0)], (), (before, [])
@@ -282,13 +293,83 @@ def test_a_reviewed_name_stays(folders: tuple[Path, Path], check_with: Change) -
     folder, source_dir = folders
 
     assert (
-        check_with(ingredients.INGREDIENTS, "losartan", name="Losartan", reviewed="yes")
+        check_with(ingredients.INGREDIENTS, "ibuprofeno", name="IBU", reviewed="yes")
         == []
     )
     ingredients.write(folder, source_dir)
-    assert "losartan,Losartan,cum,,yes" in (folder / ingredients.INGREDIENTS).read_text(
-        encoding="utf-8"
+    made, _variants, _overrides = ingredients.read(folder)
+    assert Ingredient("ibuprofeno", "IBU", "cum", "", "", "yes") in made
+
+
+# Synonyms and names -------------------------------------------------------------
+
+
+def test_a_synonym_keeps_its_row_and_says_what_it_is() -> None:
+    made, variants = ingredients.generate(CUM, OVERRIDES, synonyms=SYNONYMS)
+
+    by_id = {row.id: row for row in made}
+    assert by_id["folacina"].same_as == "acido-folico"
+    assert by_id["folacina"].name == "Folacina"
+    # The text leads to the name it uses, and `current` to the ingredient.
+    assert {row.text: row.ingredient for row in variants}["FOLACINA"] == "folacina"
+    assert ingredients.current(made) == {"folacina": "acido-folico"}
+
+
+@pytest.mark.parametrize(
+    ("text", "synonym", "salt"),
+    [
+        ("DIFENILHIDANTOINATO", ("structure", "SODICO"), "SODICO"),
+        # The salt the text gives stays; an ester goes before it.
+        ("AMINOLEVULINATO CLORHIDRATO", ("structure", "SODICO"), "CLORHIDRATO"),
+        ("AMINOLEVULINATO CLORHIDRATO", ("ester", "METILO"), "METILO CLORHIDRATO"),
+    ],
+)
+def test_the_salt_in_the_name_of_a_synonym_is_not_lost(
+    text: str, synonym: tuple[str, str], salt: str
+) -> None:
+    basis, part = synonym
+    texts = [CumIngredient(text, 1, 1, 0), CumIngredient("FENITOINA", 5, 5, 0)]
+    old = ingredients.slug(text.split()[0])
+    rows = [Synonym(old, "fenitoina", basis, part, "La misma")]
+
+    _made, variants = ingredients.generate(texts, synonyms=rows)
+
+    assert {row.text: row.salt for row in variants} == {text: salt, "FENITOINA": ""}
+
+
+def test_a_name_that_changes_needs_a_new_review() -> None:
+    made, variants = ingredients.generate(CUM, OVERRIDES)
+    reviewed = [dataclasses.replace(row, reviewed="yes") for row in made]
+    names = [
+        Name("ibuprofeno", "Ibuprofeno", "chembl", ""),
+        Name("losartan", "Losartano", "chembl", "Otro nombre"),
+    ]
+
+    again, _ = ingredients.generate(CUM, OVERRIDES, (reviewed, variants), (), names)
+
+    by_id = {row.id: row for row in again}
+    assert by_id["ibuprofeno"] == Ingredient(
+        "ibuprofeno", "Ibuprofeno", "chembl", "", "", "yes"
     )
+    assert by_id["losartan"] == Ingredient(
+        "losartan", "Losartano", "chembl", "", "Otro nombre", "no"
+    )
+    # Without its row in names.csv, the name is the CUM's again.
+    last, _ = ingredients.generate(CUM, OVERRIDES, (again, variants))
+    assert {row.id: row for row in last}["losartan"] == Ingredient(
+        "losartan", "Losartán", "cum", "", "", "no"
+    )
+
+
+def test_two_rows_for_one_id_are_reported(folders: tuple[Path, Path]) -> None:
+    folder, source_dir = folders
+    write(folder / ingredients.SYNONYMS, Synonym, SYNONYMS * 2)
+    write(folder / ingredients.NAMES, Name, NAMES * 2)
+
+    problems = ingredients.check(folder, source_dir)
+
+    assert "folacina: has more than one synonym row" in problems
+    assert "losartan: has more than one name" in problems
 
 
 # The rules of the list ----------------------------------------------------------
@@ -327,7 +408,7 @@ def test_a_list_that_follows_every_rule_has_no_problems(
             "ingredient_variants.csv",
             "IBUPROFENO",
             {"salt": "SODICO"},
-            "not what the rules and overrides give",
+            "not what the rules and the files by hand give",
         ),
         ("overrides.csv", "LOZARTAN", {"scope": "word"}, "unknown scope"),
         ("overrides.csv", "RP287-953", {"text": "RP1"}, "the CUM has no such text"),
@@ -335,6 +416,15 @@ def test_a_list_that_follows_every_rule_has_no_problems(
         ("overrides.csv", "LOZARTAN", {"flag": "odd"}, "unknown flag"),
         ("overrides.csv", "LOZARTAN", {"ingredient": ""}, "an ingredient or a flag"),
         ("overrides.csv", "LOZARTAN", {"ingredient": "x"}, "unknown ingredient 'x'"),
+        ("ingredients.csv", "folacina", {"same_as": ""}, "the files by hand give"),
+        ("synonyms.csv", "folacina", {"id": "x"}, "x: unknown ingredient 'x'"),
+        ("synonyms.csv", "folacina", {"same_as": "x"}, "unknown ingredient 'x'"),
+        ("synonyms.csv", "folacina", {"same_as": "folacina"}, "another synonym"),
+        ("synonyms.csv", "folacina", {"basis": "odd"}, "unknown basis"),
+        ("synonyms.csv", "folacina", {"evidence": ""}, "gives no evidence"),
+        ("names.csv", "losartan", {"id": "x"}, "unknown ingredient 'x'"),
+        ("names.csv", "losartan", {"id": "folacina"}, "is a synonym"),
+        ("names.csv", "losartan", {"source": "who"}, "unknown source"),
     ],
 )
 def test_a_broken_rule_is_reported(
@@ -353,7 +443,8 @@ def test_read_refuses_a_file_with_other_columns(folders: tuple[Path, Path]) -> N
         ingredients.read(folder)
 
     assert error.value.problems == (
-        "ingredients.csv: the columns should be id, name, name_source, note, reviewed",
+        "ingredients.csv: the columns should be id, name, name_source, same_as, note, "
+        "reviewed",
     )
 
 
@@ -391,6 +482,62 @@ def test_texts_that_differ_only_in_accents_spaces_or_signs_agree(
         assert leads.setdefault(squash(row.text), target) == target, row.text
 
 
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("acetaminofen", "paracetamol"),
+        ("dipirona", "metamizol"),
+        # An ester stays with its base.
+        ("tenofovir-disoproxilo", "tenofovir"),
+    ],
+)
+def test_names_of_one_substance_are_joined(
+    package: tuple[list[Ingredient], list[Variant], list[Override]], old: str, new: str
+) -> None:
+    assert ingredients.current(package[0])[old] == new
+
+
+@pytest.mark.parametrize(
+    "group",
+    [
+        # An isomer is another substance than the mixture it comes from.
+        ("bromfeniramina", "dexbromfeniramina"),
+        ("cetirizina", "levocetirizina"),
+        ("salbutamol", "levosalbutamol"),
+        ("zopiclona", "eszopiclona"),
+        ("pantenol", "dexpantenol"),
+        # Names that look alike.
+        ("cianocobalamina", "hidroxocobalamina", "vitamina-b12"),
+        ("fluocinolona", "fluocinonida"),
+        ("podofilina", "podofilotoxina"),
+        ("prednisolona", "prednisona"),
+        ("pseudoefedrina", "efedrina"),
+        ("rifampicina", "rifamicina"),
+        ("mebrofenina", "etifenina", "acido-n-imino-diacetico"),
+        # An isotope and a prodrug.
+        ("molibdato-de-sodio", "molibdato-de-sodio-mo-99"),
+        ("aciclovir", "valaciclovir"),
+        # A vitamin named by its letter can be more than one substance.
+        ("vitamina-a", "retinol", "tretinoina"),
+        ("vitamina-b6", "piridoxina"),
+        ("vitamina-d", "colecalciferol", "ergocalciferol"),
+        ("vitamina-e", "alfa-tocoferol"),
+        ("vitamina-k", "fitomenadiona"),
+        # Nothing read says that they are the same.
+        ("dimeticona", "simeticona", "dimetilpolisiloxano"),
+    ],
+)
+def test_different_substances_stay_apart(
+    package: tuple[list[Ingredient], list[Variant], list[Override]],
+    group: tuple[str, ...],
+) -> None:
+    now = ingredients.current(package[0])
+    known = {row.id for row in package[0]}
+
+    assert set(group) <= known
+    assert len({now.get(each, each) for each in group}) == len(group)
+
+
 # The command --------------------------------------------------------------------
 
 
@@ -398,6 +545,8 @@ def test_cli_ingredients_writes_the_lists(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     write(tmp_path / ingredients.OVERRIDES, Override, [])
+    write(tmp_path / ingredients.SYNONYMS, Synonym, [])
+    write(tmp_path / ingredients.NAMES, Name, [])
 
     code = main(["ingredients", "--dest", str(tmp_path)])
 
