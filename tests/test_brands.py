@@ -25,10 +25,14 @@ TEXTS = [
     CumIngredient("ACETAMINOFEN", 50, 40, 8),
     CumIngredient("GELATINA", 5, 5, 0),
     CumIngredient("EXTRACTOS VARIOS", 1, 1, 0),
+    CumIngredient("PARACETAMOL", 9, 9, 0),
 ]
 TEXT_OVERRIDES = [
     ingredients.Override("text", "GELATINA", "", "not_active", ""),
     ingredients.Override("text", "EXTRACTOS VARIOS", "", "groups", ""),
+]
+SYNONYMS = [
+    ingredients.Synonym("acetaminofen", "paracetamol", "structure", "", "La misma")
 ]
 PRODUCTS = [
     CumProduct("DOLOFEN® 400 MG TABLETAS", "IBUPROFENO", 5, 0),
@@ -70,6 +74,8 @@ def folders(tmp_path: Path) -> Folders:
     write(source_dir / "cum_ingredients.csv", CumIngredient, TEXTS)
     write(source_dir / "cum_products.csv", CumProduct, PRODUCTS)
     write(ingredients_dir / ingredients.OVERRIDES, ingredients.Override, TEXT_OVERRIDES)
+    write(ingredients_dir / ingredients.SYNONYMS, ingredients.Synonym, [])
+    write(ingredients_dir / ingredients.NAMES, ingredients.Name, [])
     ingredients.write(ingredients_dir, source_dir)
     write(folder / brands.OVERRIDES, Override, OVERRIDES)
     brands.write(folder, ingredients_dir, source_dir)
@@ -106,6 +112,19 @@ def test_each_brand_has_a_row_for_each_set_of_ingredients() -> None:
         Brand("MIGRANOL", "ibuprofeno", 1, "", "train", "Tras el nombre", "no"),
         Brand("MISTERIX", "", 1, "incomplete", "train", "", "no"),
     ]
+
+
+def test_the_names_of_one_substance_are_one_ingredient() -> None:
+    products = [
+        CumProduct("DOLOFEN", "ACETAMINOFEN", 1, 0),
+        CumProduct("DOLOFEN TABLETAS", "PARACETAMOL", 2, 0),
+    ]
+
+    made = brands.generate(
+        products, variants(), current={"acetaminofen": "paracetamol"}
+    )
+
+    assert made == [Brand("DOLOFEN", "paracetamol", 3, "", "train", "", "no")]
 
 
 def test_an_override_takes_a_brand_away() -> None:
@@ -184,6 +203,32 @@ def test_a_row_stays_reviewed_when_only_its_signs_change(folders: Folders) -> No
 
     rows, _overrides = brands.read(folder)
     assert [row.brand for row in rows if row.reviewed == "yes"] == ["MIGRANOL"]
+
+
+def test_a_row_stays_reviewed_when_its_ingredient_gets_a_current_name(
+    folders: Folders,
+) -> None:
+    folder, ingredients_dir, source_dir = folders
+    rows, _overrides = brands.read(folder)
+    write(
+        folder / brands.BRANDS,
+        Brand,
+        [
+            dataclasses.replace(row, reviewed="yes")
+            if row.ingredients == "acetaminofen"
+            else row
+            for row in rows
+        ],
+    )
+    write(ingredients_dir / ingredients.SYNONYMS, ingredients.Synonym, SYNONYMS)
+    ingredients.write(ingredients_dir, source_dir)
+
+    brands.write(*folders)
+
+    after, _overrides = brands.read(folder)
+    assert [(row.brand, row.ingredients) for row in after if row.reviewed == "yes"] == [
+        ("DOLOFEN", "paracetamol")
+    ]
 
 
 def test_a_reviewed_row_that_the_rules_no_longer_give_stops_the_command(
@@ -271,7 +316,8 @@ def test_every_ingredient_of_a_brand_is_in_the_list_of_ingredients(
 ) -> None:
     rows, _overrides = package
     made, _variants, _ = ingredients.read()
-    known = {row.id for row in made}
+    # Only current ids: a brand never has the old name of an ingredient.
+    known = {row.id for row in made if not row.same_as}
 
     named = {name for row in rows for name in row.ingredients.split("+") if name}
     assert named <= known

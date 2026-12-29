@@ -47,14 +47,20 @@ Rules read each of the 21,047 texts of an active ingredient and take apart
 its name, its salt, what it is equivalent to and the amounts written in it.
 "BESILATO DE AMLODIPINO 6.94 MG EQUIVALENTE A AMLODIPINO" leads to
 "Amlodipino", with its salt, and says that the 6.94 mg are of the salt.
-20,714 texts lead to one of 3,730 ingredients. The other 333 name several
-ingredients, an excipient or nothing that can be read, and say why. Names
-that mean the same, such as "Dipirona" and "Metamizol", are still two
-ingredients: the WHO's names come later.
+20,714 texts lead to one of 3,730 names. The other 333 name several
+ingredients, an excipient or nothing that can be read, and say why.
 
-A person reviewed the names of the 500 most used ingredients, which cover 84%
-of the rows of the composition, and 398 texts. The rest of the list is not
-reviewed. Two samples say how good it is:
+163 of the names are another name of an ingredient of the list: "Dipirona" says
+in `same_as` that it is "Metamizol". That leaves 3,567 ingredients. Two names are
+joined when something shows that they are one substance, most often the same
+chemical structure, and each one carries its evidence. An isomer, an isotope or a
+prodrug is another ingredient. So is a vitamin named only by its letter, such as
+"Vitamina D", because it can be more than one substance. The same ingredient does
+not mean that two medicines can replace each other.
+
+A person reviewed the names of 498 of the most used ingredients, which cover
+84% of the rows of the composition, and 398 texts. The rest of the list, with its
+synonyms, is not reviewed. Two samples say how good it is:
 
 - 195 of 200 texts drawn at random from the whole list (97.5%) led to the right
   ingredient. This is the reviewed sample; its five errors are fixed.
@@ -70,13 +76,13 @@ active ingredients it is registered with.
 
 A brand is not enough to know what a medicine has:
 
-- 901 brands have products with different ingredients, and are flagged
+- 844 brands have products with different ingredients, and are flagged
   `ambiguous`. ACTRON is ibuprofen in some registrations and acetaminophen in
   others.
 - Some names sound like another medicine. GABAPENTAX is thiopental, not
   gabapentin, and CLOTRICAP is itraconazole, not clotrimazole.
 
-A person reviewed 200 of the 16,178 rows of the list: the most used brands, and some that
+A person reviewed 199 of the 16,103 rows of the list: the most used brands, and some that
 sound like another medicine or have several sets of ingredients. The rest is not
 reviewed.
 
@@ -122,9 +128,12 @@ Windows with Python 3.12, 3.13 and 3.14.
 - About one in seven texts that the rules had not seen led to a wrong or
   untidy ingredient: glued words, misspellings, vaccines and words about the
   quality that the rules did not know.
-- An ingredient is named as the CUM names it. Synonyms are not joined, and
-  there is no INN, UNII or ATC code yet.
-- 2,469 of the 16,178 rows of the list of brands come only from registrations
+- The synonyms were looked for among the names the CUM uses, so some are still
+  apart, above all of vaccines, blood products and biological medicines. No
+  person has confirmed the pairs. There is no UNII or ATC code yet.
+- 81 names were checked against ChEMBL. The rest are the ones the CUM uses, and
+  they are not always the international name (INN).
+- 2,455 of the 16,103 rows of the list of brands come only from registrations
   held out to measure the rules, and have `split` = `held_out`. They come from the
   rules alone: except for the samples, nobody looked for errors in them.
 - 17 units of the CUM have two readings or none, such as KIU, and lead to

@@ -29,17 +29,25 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - A list of 3,730 active ingredients. `colnorm ingredients` makes it with rules
   that split each text into ingredient, salt, reference and stated amounts, and
   with a file of exceptions written by hand. A text that is not one ingredient is
-  flagged instead. The names of the 500 most used ingredients and what 398 texts
+  flagged instead. 498 names of the most used ingredients and what 398 texts
   lead to are reviewed; the rest is not.
 - `colnorm sources` also writes the names of the products of the CUM, each with
   its ingredients and the registrations held out to measure the rules.
 - A list of 15,068 brands, each with its active ingredients. `colnorm brands`
   makes it with rules that read the brand in the name of each product, and with
   a file of exceptions written by hand. A brand with products of different
-  ingredients is flagged `ambiguous`. 200 rows are reviewed.
+  ingredients is flagged `ambiguous`. 199 rows are reviewed.
+- The names of one substance are joined: 163 of the 3,730 names say in the new
+  column `same_as` which of the 3,567 ingredients they are. `synonyms.csv` has the
+  evidence of each. The ids do not change. The pairs are not reviewed.
+- `names.csv` has the names to show for 126 ingredients. 81 are in ChEMBL with
+  that spelling, such as "Tiamazol" for metimazol; the other 45 are the CUM's, not
+  confirmed as the INN.
 
 ### Changed
 
+- The list of brands uses the current name of each ingredient, so 844 brands are
+  ambiguous and not 901.
 - The lists of the CUM come from the release of 2026-12-16. The forms and the
   units are the same as in November; their counts are not.
 

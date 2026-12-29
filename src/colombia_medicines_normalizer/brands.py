@@ -17,7 +17,7 @@ break.
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Collection, Iterable, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
@@ -51,7 +51,8 @@ class BrandsError(Exception):
 class Brand:
     """A brand and one set of active ingredients it is registered with.
 
-    `ingredients` joins their ids with "+", in alphabetical order. `split` is
+    `ingredients` joins the ids of their current names with "+", in alphabetical
+    order: paracetamol, also for a product with acetaminofén. `split` is
     `held_out` when every registration with them is held out.
     """
 
@@ -98,12 +99,13 @@ def generate(
     variants: Iterable[Variant],
     overrides: Sequence[Override] = (),
     reviewed: Collection[tuple[str, str]] = (),
+    current: Mapping[str, str] | None = None,
 ) -> list[Brand]:
     """The brands, in alphabetical order.
 
     `reviewed` has the brand, as `squash` leaves it, and the ingredients of the
     rows that a person has reviewed: a row stays reviewed when only its spaces,
-    its signs or an Ñ change.
+    its signs or an Ñ change. `current` leads each synonym to its ingredient.
     """
     found = read_products(products, variants, overrides)
     known = {row.text: row for row in variants}
@@ -114,7 +116,7 @@ def generate(
         if brand:
             key, has = (
                 squash(brand),
-                composition(split_texts(product.ingredients), known),
+                composition(split_texts(product.ingredients), known, current or {}),
             )
             spellings[key][brand] += product.registrations
             sets[key][has] += product.registrations
@@ -198,10 +200,13 @@ def _with_enye(brand: str, name: str) -> str:
     return " ".join(found)
 
 
-def composition(texts: Iterable[str], variants: dict[str, Variant]) -> tuple[str, bool]:
+def composition(
+    texts: Iterable[str], variants: Mapping[str, Variant], current: Mapping[str, str]
+) -> tuple[str, bool]:
     """The ids of the ingredients of a product, and whether they are all there."""
     rows = [variants.get(text) for text in texts]
-    ids = {row.ingredient for row in rows if row and row.ingredient}
+    found = {row.ingredient for row in rows if row and row.ingredient}
+    ids = {current.get(each, each) for each in found}
     unnamed = any(row is None or row.flag in UNNAMED for row in rows)
     return "+".join(sorted(ids)), bool(ids) and not unnamed
 
@@ -222,7 +227,7 @@ def check(
     """Every rule the list in `folder` breaks; empty if it breaks none."""
     rows, overrides = read(folder)
     made = _made(folder, ingredients_dir, source_dir)
-    problems = [*_check_overrides(overrides), *_lost(rows, made)]
+    problems = [*_check_overrides(overrides), *_lost(rows, made, ingredients_dir)]
     for row in rows:
         if row.flag not in FLAGS:
             problems.append(f"{row.brand}: unknown flag {row.flag!r}")
@@ -248,7 +253,9 @@ def write(
     Raises `BrandsError`, and writes nothing, when a reviewed row would be lost.
     """
     made = _made(folder, ingredients_dir, source_dir)
-    if (folder / BRANDS).exists() and (lost := _lost(read(folder)[0], made)):
+    if (folder / BRANDS).exists() and (
+        lost := _lost(read(folder)[0], made, ingredients_dir)
+    ):
         raise BrandsError(lost)
     (folder / BRANDS).write_text(to_csv(made, Brand), encoding="utf-8", newline="")
     return len(made)
@@ -256,24 +263,34 @@ def write(
 
 def _made(folder: Path, ingredients_dir: Path, source_dir: Path) -> list[Brand]:
     products: list[CumProduct] = sources.read_list(source_dir, "cum_products.csv")
-    _, variants, _ = ingredients.read(ingredients_dir)
+    names, variants, _ = ingredients.read(ingredients_dir)
+    current = ingredients.current(names)
     overrides: list[Override] = _read(folder, OVERRIDES, Override)
     reviewed: set[tuple[str, str]] = set()
     if (folder / BRANDS).exists():
         rows, _ = read(folder)
         reviewed = {
-            (squash(r.brand), r.ingredients) for r in rows if r.reviewed == "yes"
+            (squash(r.brand), _now(r.ingredients, current))
+            for r in rows
+            if r.reviewed == "yes"
         }
-    return generate(products, variants, overrides, reviewed)
+    return generate(products, variants, overrides, reviewed, current)
 
 
-def _lost(rows: list[Brand], made: list[Brand]) -> list[str]:
+def _now(ids: str, current: Mapping[str, str]) -> str:
+    """The same ingredients with the ids of their current names."""
+    return "+".join(sorted({current.get(each, each) for each in ids.split("+")}))
+
+
+def _lost(rows: list[Brand], made: list[Brand], ingredients_dir: Path) -> list[str]:
+    current = ingredients.current(ingredients.read(ingredients_dir)[0])
     now = {(squash(row.brand), row.ingredients) for row in made}
     return [
         f"{row.brand} ({row.ingredients}): reviewed, but the rules or the CUM no "
         "longer give it"
         for row in rows
-        if row.reviewed == "yes" and (squash(row.brand), row.ingredients) not in now
+        if row.reviewed == "yes"
+        and (squash(row.brand), _now(row.ingredients, current)) not in now
     ]
 
 

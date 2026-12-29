@@ -1,15 +1,20 @@
 """One list of active ingredients, built from the texts of the CUM.
 
 The CUM writes the ingredient, its salt, the amount and what the amount is
-equivalent to in one text, and spells each in many ways. Three files:
+equivalent to in one text, and spells each in many ways. Five files:
 
-- `ingredients.csv` has one row per ingredient, named without its salt.
+- `ingredients.csv` has one row per ingredient, named without its salt. A name
+  that is a synonym of another one says which in `same_as`.
 - `ingredient_variants.csv` has every text of the CUM with the ingredient it
   leads to and what the text says about it: salt, reference and amounts.
-- `overrides.csv` is the only one written by hand: the misspellings and the
-  texts that the rules of `ingredient_rules` cannot read.
+- `overrides.csv` is written by hand: the misspellings and the texts that the
+  rules of `ingredient_rules` cannot read.
+- `synonyms.csv` is written by hand: the names of one substance, each with the
+  evidence that they are the same.
+- `names.csv` is written by hand: the names to show that are not just what the
+  CUM writes most, or whose source is another one.
 
-`generate` makes the first two from the CUM and the overrides, and keeps the
+`generate` makes the first two from the CUM and the other three, and keeps the
 rows a person has reviewed. `check` lists every rule the files break.
 """
 
@@ -18,7 +23,7 @@ import io
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import astuple, dataclass, fields, replace
 from pathlib import Path
 from typing import Any
@@ -37,6 +42,8 @@ DEFAULT_DIR = Path(__file__).parent / "data" / "ingredients"
 INGREDIENTS = "ingredients.csv"
 VARIANTS = "ingredient_variants.csv"
 OVERRIDES = "overrides.csv"
+SYNONYMS = "synonyms.csv"
+NAMES = "names.csv"
 METHODS = ("rule", "manual")
 FLAGS = ("", "typo", "groups", "not_active", "contradiction", "unclear")
 # What a text with one of these flags says is not one ingredient.
@@ -45,6 +52,17 @@ AMOUNT_SIDES = ("", "declared", "reference", "both")
 SPLITS = ("train", "held_out")
 SCOPES = ("name", "text")
 REVIEWED = ("yes", "no")
+NAME_SOURCES = ("cum", "chembl")
+# What says that two names are one substance, from the strongest to the weakest.
+BASES = (
+    "structure",
+    "record",
+    "ester",
+    "source",
+    "cum_text",
+    "same_words",
+    "spelling",
+)
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 
@@ -58,11 +76,16 @@ class IngredientsError(Exception):
 
 @dataclass(frozen=True)
 class Ingredient:
-    """An active ingredient, without its salt."""
+    """An active ingredient, without its salt.
+
+    `same_as` is the id of the current name of the same substance, or empty when
+    this is the current one.
+    """
 
     id: str
     name: str
     name_source: str
+    same_as: str
     note: str
     reviewed: str
 
@@ -107,10 +130,37 @@ class Override:
     note: str
 
 
+@dataclass(frozen=True)
+class Synonym:
+    """A name of the CUM that is another name of the ingredient `same_as`.
+
+    `basis` is the kind of evidence and `evidence` the evidence itself. `salt` is
+    the salt or ester that the name has and the ingredient does not.
+    """
+
+    id: str
+    same_as: str
+    basis: str
+    salt: str
+    evidence: str
+
+
+@dataclass(frozen=True)
+class Name:
+    """The name to show for an ingredient, and where it comes from."""
+
+    id: str
+    name: str
+    source: str
+    note: str
+
+
 FILES: dict[str, type] = {
     INGREDIENTS: Ingredient,
     VARIANTS: Variant,
     OVERRIDES: Override,
+    SYNONYMS: Synonym,
+    NAMES: Name,
 }
 
 
@@ -125,6 +175,16 @@ def read(
     )
 
 
+def read_synonyms(folder: Path = DEFAULT_DIR) -> tuple[list[Synonym], list[Name]]:
+    """Read the synonyms and the names. Raises `IngredientsError`."""
+    return _read(folder, SYNONYMS, Synonym), _read(folder, NAMES, Name)
+
+
+def current(ingredients: Iterable[Ingredient]) -> dict[str, str]:
+    """The id of the current name of each ingredient that is a synonym."""
+    return {row.id: row.same_as for row in ingredients if row.same_as}
+
+
 def slug(name: str) -> str:
     """The id of a name: "Ácido fólico" is "acido-folico"."""
     return re.sub(r"[^a-z0-9]+", "-", plain(name).lower()).strip("-")
@@ -137,13 +197,16 @@ def generate(
     texts: Sequence[CumIngredient],
     overrides: Sequence[Override] = (),
     kept: tuple[Sequence[Ingredient], Sequence[Variant]] = ((), ()),
+    synonyms: Sequence[Synonym] = (),
+    names: Sequence[Name] = (),
 ) -> tuple[list[Ingredient], list[Variant]]:
     """The two lists, in alphabetical order.
 
     Words and names are counted without the held-out registrations, so what
     is measured on those texts says how the rules do on texts never seen.
     `kept` is the list as it is: its reviewed rows stay as they are, and an
-    id never changes.
+    id never changes. A text leads to the name it uses, also when that name is a
+    synonym: `same_as` says which ingredient it is.
     """
     seen = {row.text: row.registrations - row.held_out_registrations for row in texts}
     reader = Reader(vocabulary(seen.items()))
@@ -164,16 +227,18 @@ def generate(
 
     def ingredient(wanted: str, unwritten: str = "") -> str:
         old = known.get(wanted)
-        names = spellings.get(wanted)
+        written = spellings.get(wanted)
         # An override may lead to a name that no text of the CUM spells right.
         best = unwritten.replace("-", " ").upper() or wanted
-        if names:
-            best = min(names, key=lambda name: (-names[name], name))
-        row = old or Ingredient(slug(best), _display(best, accents), "cum", "", "no")
+        if written:
+            best = min(written, key=lambda name: (-written[name], name))
+        shown = _display(best, accents)
+        row = old or Ingredient(slug(best), shown, "cum", "", "", "no")
         if row.reviewed == "no":
-            row = replace(row, name=_display(best, accents))
+            row = replace(row, name=shown)
         return ingredients.setdefault(wanted, row).id
 
+    salts = {row.id: row for row in synonyms if row.salt}
     variants = []
     for row in sorted(texts, key=lambda row: row.text):
         if row.text in reviewed:
@@ -203,8 +268,40 @@ def generate(
             salt = reader.salt_beside(row.text, found.replace("-", " "))
             if salt and not _names_salt(found, salt):
                 split = replace(split, salt=salt)
+        if found in salts:
+            split = replace(split, salt=_with_salt(split.salt, salts[found]))
         variants.append(_variant(row, split, found, method))
-    return sorted(ingredients.values(), key=lambda row: row.id), variants
+    rows = _named(ingredients.values(), synonyms, names)
+    return sorted(rows, key=lambda row: row.id), variants
+
+
+def _with_salt(salt: str, synonym: Synonym) -> str:
+    """The salt of a text whose name has one of its own: "METILO CLORHIDRATO"."""
+    if synonym.basis == "ester" and salt and salt not in synonym.salt:
+        return f"{synonym.salt} {salt}"
+    return salt or synonym.salt
+
+
+def _named(
+    rows: Iterable[Ingredient], synonyms: Iterable[Synonym], names: Iterable[Name]
+) -> list[Ingredient]:
+    """The ingredients with what the two files written by hand say of them."""
+    same_as = {row.id: row.same_as for row in synonyms}
+    shown = {row.id: row for row in names}
+    done = []
+    for row in rows:
+        new = replace(row, name_source="cum", same_as=same_as.get(row.id, ""), note="")
+        if name := shown.get(row.id):
+            new = replace(
+                new,
+                name=name.name,
+                name_source=name.source,
+                note=name.note,
+                # Nobody has reviewed a name that has just changed.
+                reviewed=row.reviewed if name.name == row.name else "no",
+            )
+        done.append(new)
+    return done
 
 
 def _names_salt(ingredient: str, salt: str) -> bool:
@@ -344,37 +441,34 @@ def check(
 ) -> list[str]:
     """Every rule the list in `folder` breaks; empty if it breaks none."""
     ingredients, variants, overrides = read(folder)
+    synonyms, names = read_synonyms(folder)
     texts: list[CumIngredient] = sources.read_list(source_dir, "cum_ingredients.csv")
     problems = [
         *_check_ingredients(ingredients, variants),
         *_check_variants(variants, ingredients, texts),
         *_check_overrides(overrides, ingredients, texts),
+        *_check_synonyms(synonyms, ingredients),
+        *_check_names(names, synonyms, ingredients),
     ]
     if not problems:
-        made = generate(texts, overrides, (ingredients, variants))
+        made = generate(texts, overrides, (ingredients, variants), synonyms, names)
         lists: tuple[tuple[str, Iterable[Any]], ...]
         lists = ((INGREDIENTS, made[0]), (VARIANTS, made[1]))
         for name, rows in lists:
             if (folder / name).read_text(encoding="utf-8") != to_csv(rows, FILES[name]):
                 problems.append(
-                    f"{name}: is not what the rules and overrides give; "
+                    f"{name}: is not what the rules and the files by hand give; "
                     "run `colnorm ingredients`"
                 )
-        problems.extend(_changed_reviews(ingredients, variants, overrides, texts))
+        fresh = generate(texts, overrides, (ingredients, []), synonyms, names)[1]
+        problems.extend(_changed_reviews(variants, {row.text: row for row in fresh}))
     return problems
 
 
 def _changed_reviews(
-    ingredients: list[Ingredient],
-    variants: list[Variant],
-    overrides: list[Override],
-    texts: list[CumIngredient],
+    variants: Iterable[Variant], now: Mapping[str, Variant]
 ) -> list[str]:
     """The reviewed texts that the rules would now lead somewhere else."""
-    if all(row.reviewed == "no" for row in variants):
-        return []
-    _, fresh = generate(texts, overrides, (ingredients, []))
-    now = {row.text: row for row in fresh}
     return [
         f"{row.text!r}: reviewed as {row.ingredient or row.flag!r}, but the rules "
         f"now give {now[row.text].ingredient or now[row.text].flag!r}"
@@ -387,19 +481,20 @@ def _changed_reviews(
 def write(
     folder: Path = DEFAULT_DIR, source_dir: Path = sources.DEFAULT_DEST
 ) -> dict[str, int]:
-    """Make the two lists again from the CUM and the overrides in `folder`.
+    """Make the two lists again from the CUM and the files by hand in `folder`.
 
     Returns the number of rows of each one.
     """
     texts: list[CumIngredient] = sources.read_list(source_dir, "cum_ingredients.csv")
     overrides: list[Override] = _read(folder, OVERRIDES, Override)
+    synonyms, names = read_synonyms(folder)
     kept: tuple[list[Ingredient], list[Variant]] = ([], [])
     if (folder / INGREDIENTS).exists() and (folder / VARIANTS).exists():
         kept = (
             _read(folder, INGREDIENTS, Ingredient),
             _read(folder, VARIANTS, Variant),
         )
-    made = generate(texts, overrides, kept)
+    made = generate(texts, overrides, kept, synonyms, names)
     lists: tuple[tuple[str, Iterable[Any]], ...]
     lists = ((INGREDIENTS, made[0]), (VARIANTS, made[1]))
     for name, rows in lists:
@@ -444,7 +539,7 @@ def _check_ingredients(
             problems.append(f"{row.id}: the id is repeated")
         if not row.name or names[plain(row.name)] > 1:
             problems.append(f"{row.id}: the name {row.name!r} is empty or repeated")
-        if row.name_source != "cum":
+        if row.name_source not in NAME_SOURCES:
             problems.append(f"{row.id}: unknown name_source {row.name_source!r}")
         if row.reviewed not in REVIEWED:
             problems.append(f"{row.id}: reviewed should be yes or no")
@@ -523,4 +618,45 @@ def _check_overrides(
             problems.append(f"{row.text!r}: needs an ingredient or a flag, not both")
         elif row.ingredient and row.ingredient not in ids:
             problems.append(f"{row.text!r}: unknown ingredient {row.ingredient!r}")
+    return problems
+
+
+def _check_synonyms(
+    synonyms: list[Synonym], ingredients: list[Ingredient]
+) -> list[str]:
+    problems: list[str] = []
+    ids = {row.id for row in ingredients}
+    count = Counter(row.id for row in synonyms)
+    for row in synonyms:
+        if count[row.id] > 1:
+            problems.append(f"{row.id}: has more than one synonym row")
+        for each in (row.id, row.same_as):
+            if each not in ids:
+                problems.append(f"{row.id}: unknown ingredient {each!r}")
+        # The current name is one step away, never two.
+        if row.same_as in count:
+            problems.append(f"{row.id}: leads to {row.same_as!r}, another synonym")
+        if row.basis not in BASES:
+            problems.append(f"{row.id}: unknown basis {row.basis!r}")
+        if not row.evidence:
+            problems.append(f"{row.id}: gives no evidence")
+    return problems
+
+
+def _check_names(
+    names: list[Name], synonyms: list[Synonym], ingredients: list[Ingredient]
+) -> list[str]:
+    problems: list[str] = []
+    ids = {row.id for row in ingredients}
+    old = {row.id for row in synonyms}
+    count = Counter(row.id for row in names)
+    for row in names:
+        if count[row.id] > 1:
+            problems.append(f"{row.id}: has more than one name")
+        if row.id not in ids:
+            problems.append(f"{row.name!r}: unknown ingredient {row.id!r}")
+        if row.id in old:
+            problems.append(f"{row.id}: is a synonym, so its name is the CUM's")
+        if row.source not in NAME_SOURCES:
+            problems.append(f"{row.id}: unknown source {row.source!r}")
     return problems
