@@ -63,6 +63,7 @@ BASES = (
     "ester",
     "source",
     "cum_text",
+    "product",
     "same_words",
     "spelling",
 )

@@ -37,22 +37,30 @@ and versions follow [Semantic Versioning](https://semver.org/).
   makes it with rules that read the brand in the name of each product, and with
   a file of exceptions written by hand. A brand with products of different
   ingredients is flagged `ambiguous`. 199 rows are reviewed.
-- The names of one substance are joined: 163 of the 3,730 names say in the new
-  column `same_as` which of the 3,567 ingredients they are. `synonyms.csv` has the
+- The names of one substance are joined: 223 of the 3,730 names say in the new
+  column `same_as` which of the 3,507 ingredients they are. `synonyms.csv` has the
   evidence of each. The ids do not change. The pairs are not reviewed.
 - `names.csv` has the names to show for 126 ingredients. 81 are in ChEMBL with
   that spelling, such as "Tiamazol" for metimazol; the other 45 are the CUM's, not
   confirmed as the INN.
-- `ingredient_codes.csv` has the FDA's UNII of 2,164 of the 3,567 ingredients, the
+- `ingredient_codes.csv` has the FDA's UNII of 2,102 of the 3,507 ingredients, the
   substance that the FDA relates each to and what the code rests on. The other
-  1,403 say why they have none. 86 codes are reviewed.
+  1,405 say why they have none. 86 codes are reviewed.
 
 ### Changed
 
-- The list of brands uses the current name of each ingredient, so 844 brands are
+- The list of brands uses the current name of each ingredient, so 831 brands are
   ambiguous and not 901.
+- 60 of the 223 joins come from the ingredients that shared a UNII. Of the 56 codes
+  that were in more than one ingredient, 4 still are, and a test lists them.
 - The lists of the CUM come from the release of 2026-12-16. The forms and the
   units are the same as in November; their counts are not.
+
+### Fixed
+
+- "Vitamina B3" had the UNII of nicotinic acid, and its two texts say nicotinamide.
+  "Aluminio hidróxido" had the one of aluminium hydroxide, and its text is an aluminium
+  acetate. Both have no code now, and say why.
 
 ### Removed
 

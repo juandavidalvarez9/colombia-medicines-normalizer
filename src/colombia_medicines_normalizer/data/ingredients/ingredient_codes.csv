@@ -6,7 +6,6 @@ id,unii,parent_unii,basis,evidence,reason,reviewed
 2-hidroxi-4-metiltio-butirato-de-calcio,,,,,not_found,no
 2-oxo-3-fenil-acido-propionico,,,,,not_found,no
 2-oxo-3-fenilpropionato-de-calcico,7V9Q5UU79A,7V9Q5UU79A,fda_name,CALCIUM 2-OXO-3-PHENYLPROPIONATE,,no
-3-metil-2-oxobutarato-de-calcio,00T4085CBX,00T4085CBX,fda_name,CALCIUM 3-METHYL-2-OXOBUTYRATE,,no
 3-metil-2-oxobutirato-de-calcio,00T4085CBX,00T4085CBX,fda_name,CALCIUM 3-METHYL-2-OXOBUTYRATE,,no
 3-metil-2-oxovalerato,,,,,not_found,no
 3-metil-2-oxovalerato-de-calcio,,,,,not_confirmed,no
@@ -74,10 +73,8 @@ aceite-de-soya-fraccionado,,,,,not_found,no
 aceite-de-trementina,,,,,not_found,no
 aceite-de-zanahoria,,,,,not_found,no
 aceite-esencial-de-anis,,,,,not_found,no
-aceite-esencial-de-eucalipto,2R04ONI662,SI1P2XF3M3,fda_name,EUCALYPTUS OIL,,no
 aceite-esencial-de-hierbabuena,,,,,not_found,no
 aceite-esencial-eucaliptol,,,,,not_found,no
-aceite-higado-de-pescado,BN5IO4652Q,BN5IO4652Q,fda_name,FISH LIVER OIL,,no
 aceite-mineral,T5L8T28FGP,T5L8T28FGP,fda_name,MINERAL OIL,,no
 aceite-purode-higado-de-bacalao,,,,,not_found,no
 aceite-vegetal-hidrogenado,,,,,not_found,no
@@ -102,7 +99,6 @@ acetonitrilo,Z072SB282N,Z072SB282N,translated_name,,,no
 aciclovir,X4HES1O11F,X4HES1O11F,structure,CHEMBL184,,no
 acido-2-fenilbencimidazol-5-sulfonico,,,,,not_found,no
 acido-acetico,Q40Q9N063P,Q40Q9N063P,structure,CHEMBL539,,no
-acido-acetico-glacial,Q40Q9N063P,Q40Q9N063P,structure,CHEMBL539,,no
 acido-acetil-salicilico,R16CO5Y76E,R16CO5Y76E,structure,CHEMBL25,,no
 acido-alendronico,X1J18R4W8P,X1J18R4W8P,structure,CHEMBL870,,no
 acido-alginico,8C3Z4148WZ,8C3Z4148WZ,translated_name,,,no
@@ -172,7 +168,6 @@ acido-paraaminobenzoico,TL2TJE8QTX,TL2TJE8QTX,structure,CHEMBL542,,yes
 acido-pentetico,7A314HQM0I,7A314HQM0I,structure,CHEMBL780,,no
 acido-pipemidico,LT12J5HVR8,LT12J5HVR8,structure,CHEMBL30116,,no
 acido-poliacrilico,,,,,not_found,no
-acido-pseudomonico,D0GX863OA5,D0GX863OA5,structure,CHEMBL719,,no
 acido-quenodesoxicolico,0GEI24LG0J,0GEI24LG0J,structure,CHEMBL240597,,no
 acido-risedronico,KM2Z91756Z,KM2Z91756Z,structure,CHEMBL923,,yes
 acido-salicilico,O414PZ4LPZ,O414PZ4LPZ,structure,CHEMBL424,,no
@@ -211,12 +206,9 @@ aglutinogenos-fimbria,,,,,not_found,no
 agomelatina,137R1N49AD,137R1N49AD,structure,CHEMBL10878,,no
 agregado-de-albumina,,,,,not_found,no
 agua,059QF0KO0R,059QF0KO0R,structure,CHEMBL1098659,,no
-agua-bidestilada,059QF0KO0R,059QF0KO0R,structure,CHEMBL1098659,,no
 agua-de-hamamelis,,,,,not_found,no
 agua-de-mar,,,,,not_found,no
 agua-desionizada,,,,,not_found,no
-agua-destilada,059QF0KO0R,059QF0KO0R,structure,CHEMBL1098659,,no
-agua-purificada,059QF0KO0R,059QF0KO0R,structure,CHEMBL1098659,,no
 aire,K21NZZ5Y0B,K21NZZ5Y0B,translated_name,,,no
 alanil-glutamina,U5JDO2770Z,U5JDO2770Z,structure,CHEMBL3707366,,no
 alanina,OF5P57N2ZX,OF5P57N2ZX,structure,CHEMBL279597,,no
@@ -236,7 +228,6 @@ alcaftadina,7Z8O94ECSX,7Z8O94ECSX,structure,CHEMBL1201747,,no
 alcanfor,5TJD82A1ET,5TJD82A1ET,fda_name,CAMPHOR (SYNTHETIC),,no
 alcanfor-sintetico,,,,,not_found,no
 alclometasona,136H45TB7B,136H45TB7B,fda_name,ALCLOMETASONE,,no
-alcohol,3K9958V90M,3K9958V90M,structure,CHEMBL545,,no
 alcohol-antiseptico,,,,,not_found,no
 alcohol-bencilico,LKG8494WBH,LKG8494WBH,structure,CHEMBL720,,no
 alcohol-cetoestearilico,2DMT128M1S,2DMT128M1S,translated_name,,,no
@@ -291,7 +282,7 @@ alumbre,,,,,not_found,no
 aluminio,CPD4NFA903,CPD4NFA903,translated_name,,,no
 aluminio-acetato-calcio,,,,,not_found,no
 aluminio-coloidal,,,,,not_found,no
-aluminio-hidroxido,5QB0T2IUN0,5QB0T2IUN0,structure,CHEMBL1200706,,no
+aluminio-hidroxido,,,,,other_substance,no
 aluminio-los-dos-principios-activos,,,,,not_found,no
 alverina,46TIR1560O,46TIR1560O,structure,CHEMBL253371,,no
 amantadina,BF4C9Z1J53,BF4C9Z1J53,structure,CHEMBL660,,no
@@ -313,7 +304,6 @@ aminoglutetimida,0O54ZQ14I9,0O54ZQ14I9,structure,CHEMBL488,,no
 aminopiridina,BH3B64OKL9,BH3B64OKL9,structure,CHEMBL284348,,no
 amiodarona,N3RQ532IUT,N3RQ532IUT,structure,CHEMBL633,,no
 amisulprida,8110R61I4U,8110R61I4U,structure,CHEMBL243712,,no
-amitriptalina,1806D8D52K,1806D8D52K,structure,CHEMBL629,,no
 amitriptilina,1806D8D52K,1806D8D52K,structure,CHEMBL629,,no
 amivantamab,0JSR7Z0NB6,0JSR7Z0NB6,translated_name,,,no
 amlodipino,1J444QC288,1J444QC288,structure,CHEMBL1491,,no
@@ -321,7 +311,6 @@ amodiaquina,220236ED28,220236ED28,structure,CHEMBL682,,no
 amonica-de-nonil-fenoxipoli-etanol-sulfatado,,,,,not_found,no
 amorolfina,AB0BHP2FH0,AB0BHP2FH0,translated_name,,,no
 amoxicilina,9EM05410Q9,9EM05410Q9,structure,CHEMBL1082,,no
-amoxicillin,9EM05410Q9,9EM05410Q9,structure,CHEMBL1082,,no
 ampicilina,7C782967RD,7C782967RD,structure,CHEMBL174,,no
 ampicilina-y-sulbactam,,,,,not_found,no
 amprenavir,5S0W860XNR,5S0W860XNR,structure,CHEMBL116,,no
@@ -329,7 +318,6 @@ anagralida,,,,,not_found,no
 anastrozol,2Z07MYW1AZ,2Z07MYW1AZ,structure,CHEMBL1399,,no
 anato,,,,,not_found,no
 anatoxina-difterica,,,,,not_found,no
-anatoxina-tetanica,K3W1N8YP13,K3W1N8YP13,fda_name,CLOSTRIDIUM TETANI TOXOID ANTIGEN (FORMALDEHYDE INACTIVATED),,no
 andasetron,,,,,not_found,no
 andexanet-alfa,BI009E452R,BI009E452R,translated_name,,,no
 andusomeran,4F9QRS7ZV2,4F9QRS7ZV2,translated_name,,,no
@@ -427,7 +415,6 @@ avanafil,DR5S136IVO,DR5S136IVO,fda_name,AVANAFIL,,no
 avelumab,KXG2PJ551I,KXG2PJ551I,translated_name,,,no
 avibactam,7352665165,7352665165,structure,CHEMBL1689063,,no
 axitinib,C9LVQ0YUXG,C9LVQ0YUXG,structure,CHEMBL1289926,,no
-azacitadina,M801H13NRU,M801H13NRU,structure,CHEMBL1489,,no
 azacitidina,M801H13NRU,M801H13NRU,structure,CHEMBL1489,,no
 azatadina,94Z39NID6C,94Z39NID6C,structure,CHEMBL946,,no
 azatioprina,MRK240IY2L,MRK240IY2L,structure,CHEMBL1542,,no
@@ -509,7 +496,6 @@ bifidobacterium-infantis-viv,,,,,not_found,no
 bifidobacterium-lactis,,,,,not_found,no
 bifidobacterium-longum,831AQW699W,831AQW699W,fda_name,BIFIDOBACTERIUM LONGUM,,no
 bifidobacterium-longum-ro52,,,,,not_found,no
-bifidobacterium-longun,831AQW699W,831AQW699W,fda_name,BIFIDOBACTERIUM LONGUM,,no
 bifonazol,QYJ305Z91O,QYJ305Z91O,structure,CHEMBL277535,,no
 bilastina,PA1123N395,PA1123N395,structure,CHEMBL1742423,,no
 bilis-de-buey,,,,,not_found,no
@@ -595,7 +581,6 @@ calcio-pantotenato-en-forma-de-calcio-carbonato,,,,,not_found,no
 calcio-sulfato-aluminio,,,,,not_found,no
 calcio-y-calcio-hipofosfito,,,,,not_found,no
 calcipotriol,143NQ3779B,143NQ3779B,structure,CHEMBL1200666,,no
-calciriol,FXC9231JVH,FXC9231JVH,structure,CHEMBL846,,no
 calcitonina,DF35I47HCM,DF35I47HCM,translated_name,,,no
 calcitonina-de-salmon,7SFC6U2VI5,7SFC6U2VI5,fda_name,CALCITONIN SALMON,,no
 calcitriol,FXC9231JVH,FXC9231JVH,structure,CHEMBL846,,no
@@ -683,7 +668,6 @@ cefditoren,81QS09V3YW,81QS09V3YW,fda_name,CEFDITOREN,,no
 cefepima,807PW4VQE3,807PW4VQE3,structure,CHEMBL186,,no
 cefixima,XZ7BG04GJX,XZ7BG04GJX,structure,CHEMBL1541,,no
 cefoperazona,7U75I1278D,7U75I1278D,structure,CHEMBL507674,,no
-cefoperazone,7U75I1278D,7U75I1278D,structure,CHEMBL507674,,no
 cefotaxima,N2GI8B1GK7,N2GI8B1GK7,structure,CHEMBL1730,,no
 cefoxitina,6OEV9DX57Y,6OEV9DX57Y,structure,CHEMBL996,,no
 cefpiroma,S72Q2F09HY,S72Q2F09HY,structure,CHEMBL65794,,no
@@ -692,7 +676,6 @@ cefprozil,1M698F4H4E,1M698F4H4E,fda_name,CEFPROZIL ANHYDROUS,,no
 cefradina,9YA6SX5S4D,9YA6SX5S4D,structure,CHEMBL1604,,no
 ceftarolina-fosamilo,7P6FQA5D21,H36Z0FHR8K,structure,CHEMBL501122,,no
 ceftazidima,DZR1ENT301,DZR1ENT301,structure,CHEMBL44354,,no
-ceftazidina,DZR1ENT301,DZR1ENT301,structure,CHEMBL44354,,no
 ceftibuteno,IW71N46B4Y,IW71N46B4Y,structure,CHEMBL1605,,no
 ceftobiprole,5T97333YZK,5T97333YZK,fda_name,CEFTOBIPROLE,,no
 ceftolozano,37A4IES95Q,37A4IES95Q,structure,CHEMBL2103872,,no
@@ -752,7 +735,6 @@ cisplatino,Q20Q21Q62J,Q20Q21Q62J,fda_name,CISPLATIN,,no
 cisteamina,5UX2SD1KE2,5UX2SD1KE2,structure,CHEMBL602,,no
 cisteina,K848JZ4886,K848JZ4886,structure,CHEMBL863,,no
 cistina,48TCX9A1VT,48TCX9A1VT,structure,CHEMBL590540,,no
-cistracurio,QX62KLI41N,QX62KLI41N,structure,CHEMBL1201248,,no
 citalopram,0DHU5B8D6V,0DHU5B8D6V,structure,CHEMBL549,,no
 citarabina,04079A1RDZ,04079A1RDZ,structure,CHEMBL803,,no
 citarabina-b-d-arabinofuranosilcitosina,,,,,not_found,no
@@ -762,7 +744,6 @@ citrato-de-boro,S043P4DV22,S043P4DV22,translated_name,,,no
 citrato-de-calcio,86117BWO7P,2M83C4R6ZB,structure,CHEMBL2106123,,no
 citrato-de-cobre,,,,,not_found,no
 citrato-de-galio-ga-67,4LJK511Z86,99T03J52W0,translated_name,,,no
-citrato-de-hierro-y-amonio,UVP74NG1C5,91O4LML611,fda_name,FERRIC AMMONIUM CITRATE,,no
 citrato-de-potasio,86R1NVR0HW,86R1NVR0HW,structure,CHEMBL1200458,,no
 citrato-de-sodio,RS7A450LGA,XF417D3PSL,structure,CHEMBL1355,,no
 citrato-de-sodio-y-selenio,,,,,not_found,no
@@ -814,7 +795,6 @@ cloroxilenol,0F32U78V2Q,0F32U78V2Q,translated_name,,,no
 clorpromazina,U42B7VYA4P,U42B7VYA4P,structure,CHEMBL71,,no
 clorpropamida,WTM2C3IL2X,WTM2C3IL2X,structure,CHEMBL498,,no
 clortalidona,Q0MQD1073Q,Q0MQD1073Q,structure,CHEMBL1055,,no
-cloruro-cromico,Z310X5O5RP,X1N4508KF1,fda_name,CHROMIC CHLORIDE ANHYDROUS,,no
 cloruro-de-amonio,01Q9PC255D,54S68520I4,structure,CHEMBL1200939,,no
 cloruro-de-calcio,OFM21057LP,2M83C4R6ZB,structure,CHEMBL1200668,,no
 cloruro-de-cobre,P484053J2Y,8CBV67279L,translated_name,,,no
@@ -1039,7 +1019,6 @@ dimetindeno,661FH77Z3P,661FH77Z3P,translated_name,,,no
 dimetotiazina,1FTA475ZDB,1FTA475ZDB,structure,CHEMBL346977,,no
 dimiristoil-sn-glicero-3-fosfocolina,,,,,not_found,no
 dinitrato-de-isosorbida,IA7306519N,31C4KY9ESH,structure,CHEMBL6622,,no
-dinitrato-isosorbida,IA7306519N,31C4KY9ESH,structure,CHEMBL6622,,no
 dinoprostona,K7Q1JQR04M,K7Q1JQR04M,structure,CHEMBL548,,no
 diosmectita,,,,,other_substance,no
 diosmina,7QM776WJ5N,7QM776WJ5N,structure,CHEMBL231884,,yes
@@ -1110,7 +1089,6 @@ eftrenonacog-alfa-factor-de-coagulacion-ix-proteina-de-fusion-fc-rfixfc,,,,,not_
 elasomeran,EPK39PL4R4,EPK39PL4R4,translated_name,,,no
 elbasvir,632L571YDK,632L571YDK,structure,CHEMBL3039514,,no
 eletriptan,22QOO9B8KI,22QOO9B8KI,fda_name,ELETRIPTAN,,no
-eletriptano,22QOO9B8KI,22QOO9B8KI,fda_name,ELETRIPTAN,,no
 elexacaftor,RRN67GMB0V,RRN67GMB0V,structure,CHEMBL4298128,,no
 eliglustat,DR40J4WA67,DR40J4WA67,fda_name,ELIGLUSTAT,,no
 elosulfasa-alfa,ODJ69JZG85,ODJ69JZG85,translated_name,,,no
@@ -1173,7 +1151,6 @@ ertapenem,G32F6EID2H,G32F6EID2H,structure,CHEMBL1359,,no
 escina,RUU8G67GQM,RUU8G67GQM,fda_name,ESCIN,,no
 escitalopram,4O4S742ANY,4O4S742ANY,structure,CHEMBL1508,,no
 escoba-de-carnicero,,,,,not_found,no
-esencia-de-eucalipto,2R04ONI662,SI1P2XF3M3,fda_name,EUCALYPTUS OIL,,no
 esencia-de-frambuesa-soluble,,,,,not_found,no
 esencia-de-hojas-de-cedro,,,,,not_found,no
 esencia-de-limon,,,,,not_found,no
@@ -1208,7 +1185,6 @@ estibogluconato-de-sodio,V083S0159D,2QH3L1MO19,translated_name,,,no
 estiripentol,R02XOT8V8I,R02XOT8V8I,structure,CHEMBL1983350,,no
 estradiol,4TI98Z838E,4TI98Z838E,structure,CHEMBL135,,no
 estramustina,35LT29625A,35LT29625A,structure,CHEMBL1575,,no
-estrdiol,4TI98Z838E,4TI98Z838E,structure,CHEMBL135,,no
 estreptococos,,,,,not_found,no
 estreptomicina,Y45QSO73OB,Y45QSO73OB,structure,CHEMBL372795,,no
 estreptoquinasa,8X1OXL3SNU,8X1OXL3SNU,translated_name,,,no
@@ -1380,13 +1356,10 @@ factor-antihemofilico-formulada-con-sucrosa,,,,,not_found,no
 factor-antihemofilico-humano,839MOZ74GK,839MOZ74GK,fda_name,ANTIHEMOPHILIC FACTOR HUMAN,,no
 factor-antihemofilico-monoclonado,,,,,not_found,no
 factor-antihemofilico-pegilado,,,,,not_found,no
-factor-antihemofilico-recombinante,P89DR4NY54,P89DR4NY54,fda_name,"ANTIHEMOPHILIC FACTOR, HUMAN RECOMBINANT",,no
 factor-antihemofilico-viii,,,,,not_found,no
 factor-antihemofilico-viii-recombinante,,,,,not_found,no
 factor-de-coagulacion-de-sangre-humana-viii,,,,,not_found,no
-factor-de-coagulacion-humana-ix,6U90Y1795T,6U90Y1795T,fda_name,COAGULATION FACTOR IX HUMAN,,no
 factor-de-coagulacion-humano-viii,,,,,not_found,no
-factor-de-coagulacion-humanoix,6U90Y1795T,6U90Y1795T,fda_name,COAGULATION FACTOR IX HUMAN,,no
 factor-de-coagulacion-iivii-ix-x,,,,,not_found,no
 factor-de-coagulacion-ix-proteina-de-fusion-fc,,,,,not_found,no
 factor-de-coagulacion-viii,,,,,not_found,no
@@ -1394,17 +1367,13 @@ factor-de-coagulacion-xiii,,,,,not_found,no
 factor-de-crecimiento-epidermico-humano-recombinante-fce-hr,,,,,not_found,no
 factor-de-crecimiento-epidermico-humano-recombinante-fce-hum-rec,TZK30RF92W,TZK30RF92W,fda_name,NEPIDERMIN,,no
 factor-de-crecimiento-epidermico-humano-recombinante-fce-rec,,,,,not_found,no
-factor-de-von-willebrand-humano,ZE22NE22F1,ZE22NE22F1,fda_name,VON WILLEBRAND FACTOR HUMAN,,no
 factor-estimulante-colonia-granulocito-humana-recombinante-ecoli-vector,,,,,not_found,no
 factor-estimulante-de-colonias-de-granulocito-recombinante-humano,,,,,not_found,no
 factor-estimulante-de-colonias-de-granulocitos-rh-filgrastim,,,,,not_found,no
 factor-estimulante-de-colonias-granulociticasg-csf,,,,,not_found,no
 factor-hemofilico-recombinante,,,,,not_found,no
-factor-humano-de-coagulacion-ix,6U90Y1795T,6U90Y1795T,fda_name,COAGULATION FACTOR IX HUMAN,,no
 factor-humano-de-coagulacion-viii,,,,,not_found,no
 factor-humano-ix,,,,,not_found,no
-factor-humano-von-willebrand,ZE22NE22F1,ZE22NE22F1,fda_name,VON WILLEBRAND FACTOR HUMAN,,no
-factor-humano-vonwillebrand-roc,ZE22NE22F1,ZE22NE22F1,fda_name,VON WILLEBRAND FACTOR HUMAN,,no
 factor-ii,,,,,not_found,no
 factor-ii-de-coagulacion,,,,,not_found,no
 factor-ix,,,,,several,no
@@ -1412,7 +1381,6 @@ factor-ix-antihemofilico-b-botella,,,,,not_found,no
 factor-ix-de-coagulacion,,,,,not_found,no
 factor-ix-de-coagulacion-humano,6U90Y1795T,6U90Y1795T,fda_name,COAGULATION FACTOR IX HUMAN,,no
 factor-ix-de-coagulacion-recombinante,382L14738L,382L14738L,fda_name,COAGULATION FACTOR IX RECOMBINANT HUMAN,,no
-factor-ix-de-la-coagulacion-del-plasma-humano,6U90Y1795T,6U90Y1795T,fda_name,COAGULATION FACTOR IX HUMAN,,no
 factor-ix-de-la-coagulacion-del-plasma-humano-sometido-a-doble-inactivacion-viral,,,,,not_found,no
 factor-ix-humano,,,,,not_found,no
 factor-ix-humano-de-la-coagulacion-sanguinea,,,,,not_found,no
@@ -1457,11 +1425,9 @@ fedrilato,NT86R8M7J5,NT86R8M7J5,translated_name,,,no
 felipresina,17N2918V6G,17N2918V6G,fda_name,FELYPRESSIN,,yes
 felipresinato,,,,,not_found,no
 fenazopiridina,K2J09EMJ52,K2J09EMJ52,structure,CHEMBL1242,,no
-fenazopirina,K2J09EMJ52,K2J09EMJ52,structure,CHEMBL1242,,no
 fendimetrazina,AB2794W8KV,AB2794W8KV,structure,CHEMBL1615439,,no
 fenilalanina,47E5O17Y3R,47E5O17Y3R,structure,CHEMBL301523,,no
 fenilanalina,,,,,not_found,no
-fenilazopiridina,K2J09EMJ52,K2J09EMJ52,structure,CHEMBL1242,,no
 fenilbutazona,GN5P7K3T8S,GN5P7K3T8S,structure,CHEMBL101,,no
 fenilbutirato-de-glicerol,ZH6F1VCV7B,7WY7YBI87E,structure,CHEMBL2105745,,no
 fenilbutirato-de-sodio,NT6K61736T,7WY7YBI87E,structure,CHEMBL1746,,no
@@ -1478,7 +1444,6 @@ fenoprofeno,RA33EAC7KY,RA33EAC7KY,structure,CHEMBL1297,,no
 fenoterol,22M9P70OQ9,22M9P70OQ9,fda_name,FENOTEROL,,no
 fenoverina,N274ZQ6PZJ,N274ZQ6PZJ,translated_name,,,no
 fenoximetilpenicilina,Z61I075U2W,Z61I075U2W,structure,CHEMBL615,,no
-fenoximetilpeniclina,Z61I075U2W,Z61I075U2W,structure,CHEMBL615,,no
 fenproporex,W0194S5FOA,W0194S5FOA,structure,CHEMBL2105566,,no
 fentanilo,UF599785JZ,UF599785JZ,structure,CHEMBL596,,no
 fentermina,C045TQL4WP,C045TQL4WP,structure,CHEMBL1574,,no
@@ -1643,7 +1608,6 @@ gelatina-modificado-xf,,,,,not_found,no
 gelatina-succinilada,,,,,not_found,no
 gemcitabina,B76N6SBZ8R,A0Q7SO4OZE,structure,CHEMBL888,,no
 gemfibrozilo,Q8X02027X3,Q8X02027X3,structure,CHEMBL457,,no
-gemigliptin,5DHU18M5D6,5DHU18M5D6,structure,CHEMBL3707235,,no
 gemigliptina,5DHU18M5D6,5DHU18M5D6,structure,CHEMBL3707235,,no
 gemtuzumab-ozogamicina,8GZG754X6M,8GZG754X6M,fda_name,GEMTUZUMAB OZOGAMICIN,,yes
 gentamicina,T6Z9V48IKG,T6Z9V48IKG,fda_name,GENTAMICIN,,no
@@ -1710,7 +1674,6 @@ goma-de-karaya,73W9IQY50Q,73W9IQY50Q,fda_name,KARAYA GUM,,no
 goma-guar,E89I1637KE,E89I1637KE,translated_name,,,no
 gomenol,,,,,not_found,no
 gonadorelina,9O7312W37G,9O7312W37G,translated_name,,,no
-gonadotrofina-corionica-humana,20ED16GHEB,20ED16GHEB,fda_name,CHORIONIC GONADOTROPIN,,no
 gonadotropina-corionica,,,,,not_found,no
 gonadotropina-corionica-humana,20ED16GHEB,20ED16GHEB,fda_name,CHORIONIC GONADOTROPIN,,no
 gonadotropina-menopausica-humana,,,,,not_found,no
@@ -1860,14 +1823,12 @@ imatinib,BKJ8M8G5HI,BKJ8M8G5HI,structure,CHEMBL941,,no
 imidafenacina,XJR8Y07LJO,XJR8Y07LJO,structure,CHEMBL53366,,yes
 imiglucerasa,Q6U6J48BWY,Q6U6J48BWY,translated_name,,,no
 imipenem,Q20IM7HE75,Q20IM7HE75,structure,CHEMBL148,,no
-imipenen,Q20IM7HE75,Q20IM7HE75,structure,CHEMBL148,,no
 imipramina,OGG85SX4E4,OGG85SX4E4,structure,CHEMBL11,,no
 imiquimod,P1QW714R7M,P1QW714R7M,structure,CHEMBL1282,,no
 inavolisib,L4C1UY2NYH,L4C1UY2NYH,structure,CHEMBL4650215,,no
 inclisiran,UOW2C71PG5,UOW2C71PG5,translated_name,,,no
 indacaterol,8OR09251MQ,8OR09251MQ,structure,CHEMBL1095777,,no
 indapamida,F089I0511L,F089I0511L,structure,CHEMBL406,,no
-indapamina,F089I0511L,F089I0511L,structure,CHEMBL406,,no
 indinavir,9MG78X43ZT,9MG78X43ZT,structure,CHEMBL115,,no
 indobufeno,6T9949G4LZ,6T9949G4LZ,translated_name,,,no
 indometacina,XXE1CET956,XXE1CET956,structure,CHEMBL6,,no
@@ -1903,7 +1864,6 @@ inmunoglobulina-humana-anti-d,,,,,not_found,no
 inmunoglobulina-humana-anti-hepatitis-b,,,,,not_found,no
 inmunoglobulina-humana-anti-tetanica-gamaglobulina,,,,,not_found,no
 inmunoglobulina-humana-antitetanica,,,,,not_found,no
-inmunoglobulina-humana-de-la-hepatitis-b,XII270YC6M,XII270YC6M,fda_name,HUMAN HEPATITIS B VIRUS IMMUNE GLOBULIN,,no
 inmunoglobulina-humana-g,,,,,not_found,no
 inmunoglobulina-humana-normal,,,,,not_found,no
 inmunoglobulina-humana-normal-con-inactivacion-virica-proteinas-humanas,,,,,not_found,no
@@ -1937,7 +1897,6 @@ insulina-humana-dna-recombinante,,,,,not_found,no
 insulina-humana-isofana,,,,,not_found,no
 insulina-humana-monocomponente,,,,,not_found,no
 insulina-humana-monocomponente-biosintetica,,,,,not_found,no
-insulina-humana-recombinante,1Y17CTI5SR,1Y17CTI5SR,fda_name,INSULIN HUMAN,,no
 insulina-humana-recombinante-isofana,,,,,not_found,no
 insulina-isofana,,,,,not_found,no
 insulina-isofana-humana,,,,,not_found,no
@@ -2002,7 +1961,6 @@ ispaguila-seco-de-semillas,,,,,not_found,no
 ispagullaplantago-ovata,,,,,not_found,no
 isradipino,YO1UK1S598,YO1UK1S598,structure,CHEMBL1648,,no
 itoprida,81BMQ80QRL,81BMQ80QRL,structure,CHEMBL2107457,,no
-itopride,81BMQ80QRL,81BMQ80QRL,structure,CHEMBL2107457,,no
 itraconazol,304NUG5GF4,304NUG5GF4,fda_name,ITRACONAZOLE,,yes
 itrio-coloidal,,,,,not_found,no
 ivabradina,3H48L0LPZQ,3H48L0LPZQ,structure,CHEMBL471737,,no
@@ -2021,13 +1979,11 @@ kelp,,,,,not_found,no
 kelp-yodo,,,,,not_found,no
 ketamina,690G0D6V8H,690G0D6V8H,structure,CHEMBL742,,no
 ketoconazol,R9400W927I,R9400W927I,structure,CHEMBL295698,,no
-ketonazol,R9400W927I,R9400W927I,structure,CHEMBL295698,,no
 ketoprofeno,90Y4QC304K,90Y4QC304K,structure,CHEMBL571,,no
 ketorolaco,YZI5105V0L,YZI5105V0L,structure,CHEMBL469,,no
 ketotifeno,X49220T18G,X49220T18G,structure,CHEMBL534,,no
 klebsiella-pneumoniae,09PA36CT5R,09PA36CT5R,translated_name,,,no
 l-asparaginasa,G4FQ3CKY5R,G4FQ3CKY5R,fda_name,ASPARAGINASE,,no
-l-carbocisteina,740J2QX53R,740J2QX53R,structure,CHEMBL396416,,no
 l-ornitina-aspartato,JA08T3B97O,E524N2IXA3,fda_name,ORNITHINE ASPARTATE,,no
 l-reuteri,,,,,not_found,no
 l1-del-virus-del-papiloma-humano-tipo-16,,,,,not_found,no
@@ -2043,10 +1999,8 @@ lactato-de-hierro,,,,,not_found,no
 lactato-de-sodio,TU7HW0W0QT,LYR4M0NH37,structure,CHEMBL1357,,no
 lactato-ferroso,5JU4C2L5A0,GW89581OWR,translated_name,,,no
 lactoalbumina,,,,,not_found,no
-lactobacillus-acidophillus,1PRR1V42V5,1PRR1V42V5,fda_name,LACTOBACILLUS ACIDOPHILUS,,no
 lactobacillus-acidophilus,1PRR1V42V5,1PRR1V42V5,fda_name,LACTOBACILLUS ACIDOPHILUS,,no
 lactobacillus-acidophilus-ro52,,,,,not_found,no
-lactobacillus-acidophilusviv,1PRR1V42V5,1PRR1V42V5,fda_name,LACTOBACILLUS ACIDOPHILUS,,no
 lactobacillus-casei,,,,,not_found,no
 lactobacillus-casei-variedad-rhamnosus,,,,,not_found,no
 lactobacillus-delbrueckii-subesp-bulgaricus,,,,,not_found,no
@@ -2112,7 +2066,6 @@ levetiracetam-inyectble,,,,,not_found,no
 levo-pantoprazol,,,,,not_found,no
 levoamlodipino,0P6NLP6806,0P6NLP6806,structure,CHEMBL2111097,,no
 levobunolol,G6317AOI7K,G6317AOI7K,structure,CHEMBL1201237,,no
-levobupicaina,A5H73K9U3W,A5H73K9U3W,structure,CHEMBL1201193,,no
 levobupivacaina,A5H73K9U3W,A5H73K9U3W,structure,CHEMBL1201193,,no
 levocabastina,H68BP06S81,H68BP06S81,structure,CHEMBL1615438,,no
 levocarnitina,0G389FZZ9M,0G389FZZ9M,structure,CHEMBL1149,,no
@@ -2208,11 +2161,9 @@ meclozina,3L5TQ84570,3L5TQ84570,structure,CHEMBL1623,,no
 medio-de-cultivo-fermentado-neutralizado,,,,,not_found,no
 medrisona,D2UFC189XF,D2UFC189XF,structure,CHEMBL1201173,,no
 medroxiprogesterona,HSU1C9YRES,HSU1C9YRES,fda_name,MEDROXYPROGESTERONE,,no
-mefenamico-acido,367589PJ2C,367589PJ2C,structure,CHEMBL686,,no
 mefloquina,TML814419R,TML814419R,translated_name,,,no
 megestrol,EA6LD1M70M,EA6LD1M70M,fda_name,MEGESTROL,,no
 meglumina,6HG8UB2MUY,6HG8UB2MUY,structure,CHEMBL1200570,,yes
-meglumina-diatrizoato,3X9MR4N98U,5UVC90J1LK,structure,CHEMBL1200839,,no
 melagenina,,,,,not_found,no
 melatonina,JL5DK93RCL,JL5DK93RCL,structure,CHEMBL45,,no
 melfalan,Q41OR9510P,Q41OR9510P,structure,CHEMBL852,,no
@@ -2440,7 +2391,6 @@ olanzapina,N7U69T4SZR,N7U69T4SZR,structure,CHEMBL715,,no
 olaparib,WOH1JD9AR8,WOH1JD9AR8,structure,CHEMBL521686,,no
 oleato-de-etanolamina,U4RY8MRX7C,U4RY8MRX7C,structure,CHEMBL3989529,,no
 oleato-de-sodio,399SL044HN,399SL044HN,translated_name,,,no
-oleoresina-de-capsico,UW86K581WY,UW86K581WY,fda_name,CAPSICUM OLEORESIN,,no
 oleorresina-capsicum,UW86K581WY,UW86K581WY,fda_name,CAPSICUM OLEORESIN,,no
 oligosacarido-meningococico-grupo-a-conjugado-con-proteina-crm-de-corynebacterium-diphtheriae,,,,,not_found,no
 oligosacarido-meningococico-grupo-c-conjugado-con-proteina-crm197,,,,,not_found,no
@@ -2488,7 +2438,6 @@ oxido-amarillo-de-mercurio,,,,,not_found,no
 oxido-cuprico,V1XJQ704R4,V1XJQ704R4,translated_name,,,no
 oxido-de-aluminio,,,,,not_found,no
 oxido-de-cobre,,,,,several,no
-oxido-de-hiero-amarillo,EX438O2MRT,EX438O2MRT,fda_name,FERRIC OXIDE YELLOW,,no
 oxido-de-hierro,,,,,not_found,no
 oxido-de-hierro-amarillo,EX438O2MRT,EX438O2MRT,fda_name,FERRIC OXIDE YELLOW,,no
 oxido-de-hierro-rojo,,,,,not_found,no
@@ -2571,7 +2520,6 @@ penicilina,,,,,several,no
 penicilina-g-clemisol,5UL276H6TF,T97CB3796L,fda_name,CLEMIZOLE PENICILLIN,,no
 pentamidina,673LC5J4LQ,673LC5J4LQ,structure,CHEMBL55,,no
 pentetato-trisodico-de-calcio,G79YN26H5B,7A314HQM0I,structure,CHEMBL1200945,,no
-pentetato-trisodico-y-calcico,G79YN26H5B,7A314HQM0I,structure,CHEMBL1200945,,no
 pentetreotida,G083B71P98,G083B71P98,translated_name,,,no
 pentosan-polisulfato,F59P8B75R4,F59P8B75R4,translated_name,,,no
 pentosan-polisulfato-de-sodio,914032762Y,F59P8B75R4,fda_name,PENTOSAN POLYSULFATE SODIUM,,no
@@ -2763,7 +2711,6 @@ primaquina,MVR3634GX1,MVR3634GX1,structure,CHEMBL506,,no
 primidona,13AFD7670Q,13AFD7670Q,structure,CHEMBL856,,no
 procaina,4Z8Y51M438,4Z8Y51M438,structure,CHEMBL569,,no
 procainamida,L39WTC366D,L39WTC366D,structure,CHEMBL640,,no
-profafenona,68IQX3T69U,68IQX3T69U,structure,CHEMBL631,,no
 progesterona,4G7DS2Q64Y,4G7DS2Q64Y,structure,CHEMBL103,,no
 proguanil,S61K3P7B2V,S61K3P7B2V,structure,CHEMBL1377,,no
 prolina,9DLQ4CIU6V,9DLQ4CIU6V,structure,CHEMBL54922,,no
@@ -2835,8 +2782,6 @@ psyllium-hidrofilico-cascara,,,,,not_found,no
 pulpa-de-ciruelas,,,,,not_found,no
 pulpa-de-manzana,,,,,not_found,no
 pycnogenol,50JZ5Z98QY,50JZ5Z98QY,translated_name,,,no
-pyduro-de-potasio,1C4QK22F9J,09G4I6V86Q,structure,CHEMBL1141,,no
-pyridoxine,KV2JZ1BI6Z,KV2JZ1BI6Z,structure,CHEMBL1364,,no
 quelato-de-aminoacido-y-cobre,,,,,not_found,no
 quelato-de-aminoacido-y-manganeso,,,,,not_found,no
 quelato-de-boro,,,,,not_found,no
@@ -2861,7 +2806,6 @@ racepinefrina,,,,,not_found,no
 raiz-de-iris,,,,,not_found,no
 raiz-de-ruibarbo,,,,,not_found,no
 raloxifeno,YX9162EO3I,YX9162EO3I,structure,CHEMBL81,,no
-raloxifenol,YX9162EO3I,YX9162EO3I,structure,CHEMBL81,,no
 raltegravir,22VKV8053U,22VKV8053U,structure,CHEMBL254316,,no
 raltitrexed,FCB9EGG971,FCB9EGG971,translated_name,,,no
 ramipril,L35JN3I7SJ,6N5U4QFC3G,structure,CHEMBL1168,,no
@@ -2955,7 +2899,6 @@ s-adenosil-l-metionina-toluensulfonato,,,,,not_found,no
 s-atenolol,,,,,not_found,no
 s-metoprolol,,,,,not_found,no
 sacarato-de-calcio,SST07NLK7J,SST07NLK7J,structure,CHEMBL2104217,,no
-sacarato-ferrico,FZ7NYF5N8L,91O4LML611,fda_name,IRON SUCROSE,,no
 sacaridos-de-los-serotipos-4-9v-18c-19f-y-23f,,,,,not_found,no
 sacaridos-del-serotipo-6b,,,,,not_found,no
 sacarina,FST467XS7D,FST467XS7D,fda_name,SACCHARIN,,no
@@ -3222,7 +3165,6 @@ tetrizolina,S9U025Y077,S9U025Y077,structure,CHEMBL1266,,no
 tetrosfosmina-tetrafluoroborato,,,,,not_found,no
 tezacaftor,8RW88Y506K,8RW88Y506K,structure,CHEMBL3544914,,no
 tezepelumab,RJ1IW3B4QX,RJ1IW3B4QX,translated_name,,,no
-thiamine,X66NSO3N35,4ABT0J945J,structure,CHEMBL1588,,no
 thiotepay-se-realizara-dilucion-con-de-agua,,,,,not_found,no
 tiacetazona,,,,,not_found,no
 tiagabina,Z80I64HMNP,Z80I64HMNP,structure,CHEMBL1027,,no
@@ -3321,7 +3263,6 @@ trifluridina,RMW9V5RW38,RMW9V5RW38,structure,CHEMBL1129,,no
 trifosfato-de-calcio,,,,,not_found,no
 trigliceridos-de-acidos-grasos-saturados-de-cadena-media,,,,,not_found,no
 trigliceridos-de-cadena-media,C9H2L21V7U,C9H2L21V7U,fda_name,MEDIUM-CHAIN TRIGLYCERIDES,,no
-trigliceridos-de-cadena-media-mct,C9H2L21V7U,C9H2L21V7U,fda_name,MEDIUM-CHAIN TRIGLYCERIDES,,no
 trihexifenidilo,6RC5V8B7PO,6RC5V8B7PO,structure,CHEMBL1490,,no
 trimebutina,QZ1OJ92E5R,QZ1OJ92E5R,structure,CHEMBL190044,,no
 trimegestona,4658K0H08W,4658K0H08W,translated_name,,,no
@@ -3440,7 +3381,6 @@ virus-de-la-poliomielitis-tipo-2-inactivado-con-formaldehido,,,,,not_found,no
 virus-de-la-poliomielitis-tipo-3,,,,,not_found,no
 virus-de-la-poliomielitis-tipo-3-inactivado-con-formaldehido,,,,,not_found,no
 virus-de-la-rabia-inactivado,,,,,not_found,no
-virus-de-la-rubeola,U751HEX436,U751HEX436,translated_name,,,no
 virus-de-la-rubeola-vivo-atenuado,,,,,not_found,no
 virus-de-paperas,,,,,not_found,no
 virus-de-paperas-vivo-atenuado,,,,,not_found,no
@@ -3519,7 +3459,7 @@ vitamina-a,81G40H8B0T,81G40H8B0T,fda_name,VITAMIN A,,no
 vitamina-b12,,,,,several,no
 vitamina-b1como-tiamina,,,,,not_found,no
 vitamina-b25,,,,,not_found,no
-vitamina-b3,2679MF687A,2679MF687A,structure,CHEMBL573,,no
+vitamina-b3,,,,,several,no
 vitamina-b6,,,,,several,no
 vitamina-d,9VU1KI44GP,1C6V77QF41,translated_name,,,no
 vitamina-e,H4N855PNZ1,H4N855PNZ1,fda_name,.ALPHA.-TOCOPHEROL,,no

@@ -8,7 +8,7 @@ id,name,name_source,same_as,note,reviewed
 2-oxo-3-fenil-acido-propionico,2-oxo-3-fenil ácido propiónico,cum,,,no
 2-oxo-3-fenilpropionato-de-calcico,2-oxo-3-fenilpropionato de cálcico,cum,,,no
 2-propanol,2-propanol,cum,alcohol-isopropilico,,no
-3-metil-2-oxobutarato-de-calcio,3-metil-2-oxobutarato de calcio,cum,,,no
+3-metil-2-oxobutarato-de-calcio,3-metil-2-oxobutarato de calcio,cum,3-metil-2-oxobutirato-de-calcio,,no
 3-metil-2-oxobutirato-de-calcio,3 metil 2 oxobutirato de calcio,cum,,,no
 3-metil-2-oxovalerato,3-metil-2 oxovalerato,cum,,,no
 3-metil-2-oxovalerato-de-calcio,3 metil 2 oxovalerato de calcio,cum,,,no
@@ -77,10 +77,10 @@ aceite-de-soya-fraccionado,Aceite de soya fraccionado,cum,,,no
 aceite-de-trementina,Aceite de trementina,cum,,,no
 aceite-de-zanahoria,Aceite de zanahoria,cum,,,no
 aceite-esencial-de-anis,Aceite esencial de anis,cum,,,no
-aceite-esencial-de-eucalipto,Aceite esencial de eucalipto,cum,,,no
+aceite-esencial-de-eucalipto,Aceite esencial de eucalipto,cum,aceite-de-eucalipto,,no
 aceite-esencial-de-hierbabuena,Aceite esencial de hierbabuena,cum,,,no
 aceite-esencial-eucaliptol,Aceite esencial eucaliptol,cum,,,no
-aceite-higado-de-pescado,Aceite hígado de pescado,cum,,,no
+aceite-higado-de-pescado,Aceite hígado de pescado,cum,aceite-de-higado-de-pescado,,no
 aceite-mineral,Aceite mineral,cum,,,no
 aceite-purode-higado-de-bacalao,Aceite purode hígado de bacalao,cum,,,no
 aceite-vegetal-hidrogenado,Aceite vegetal hidrogenado,cum,,,no
@@ -111,7 +111,7 @@ aciclovir,Aciclovir,cum,,,yes
 acido-2-fenilbencimidazol-5-sulfonico,Ácido 2 fenilbencimidazol 5-sulfónico,cum,,,no
 acido-5-aminolevulinico,Ácido 5-aminolevulínico,cum,acido-aminolevulinico,,no
 acido-acetico,Ácido acético,cum,,,no
-acido-acetico-glacial,Ácido acético glacial,cum,,,no
+acido-acetico-glacial,Ácido acético glacial,cum,acido-acetico,,no
 acido-acetil-salicilico,Ácido acetilsalicílico,cum,,Nombre del CUM; no está confirmado que sea la DCI en español,no
 acido-alendronico,Ácido alendrónico,cum,,,yes
 acido-alfa-lipoico,Ácido alfa lipoico,cum,acido-tioctico,,no
@@ -188,7 +188,7 @@ acido-paraminobenzoico,Ácido paraminobenzoico,cum,acido-paraaminobenzoico,,no
 acido-pentetico,Ácido pentético,chembl,,,no
 acido-pipemidico,Ácido pipemídico,cum,,,no
 acido-poliacrilico,Ácido poliacrílico,cum,,,no
-acido-pseudomonico,Ácido pseudomónico,cum,,,no
+acido-pseudomonico,Ácido pseudomónico,cum,mupirocina,,no
 acido-quenodesoxicolico,Ácido quenodesoxicólico,cum,,,no
 acido-retinoico,Ácido retinoico,cum,tretinoina,,no
 acido-risedronico,Ácido risedrónico,cum,,,yes
@@ -229,12 +229,12 @@ aglutinogenos-fimbria,Aglutinogenos fimbria,cum,,,no
 agomelatina,Agomelatina,cum,,,no
 agregado-de-albumina,Agregado de albúmina,cum,,,no
 agua,Agua,cum,,,yes
-agua-bidestilada,Agua bidestilada,cum,,,no
+agua-bidestilada,Agua bidestilada,cum,agua,,no
 agua-de-hamamelis,Agua de hamamelis,cum,,,no
 agua-de-mar,Agua de mar,cum,,,no
 agua-desionizada,Agua desionizada,cum,,,no
-agua-destilada,Agua destilada,cum,,,no
-agua-purificada,Agua purificada,cum,,,no
+agua-destilada,Agua destilada,cum,agua,,no
+agua-purificada,Agua purificada,cum,agua,,no
 aire,Aire,cum,,,no
 alanil-glutamina,Alanil glutamina,cum,,Nombre del CUM; no está confirmado que sea la DCI en español,no
 alanina,Alanina,cum,,,yes
@@ -254,7 +254,7 @@ alcaftadina,Alcaftadina,cum,,,no
 alcanfor,Alcanfor,cum,,,yes
 alcanfor-sintetico,Alcanfor sintético,cum,,,no
 alclometasona,Alclometasona,cum,,,no
-alcohol,Alcohol,cum,,,no
+alcohol,Alcohol,cum,etanol,,no
 alcohol-absoluto,Alcohol absoluto,cum,etanol,,no
 alcohol-antiseptico,Alcohol antiséptico,cum,,,no
 alcohol-bencilico,Alcohol bencílico,cum,,,no
@@ -335,7 +335,7 @@ aminolevulinato-de-metilo,Aminolevulinato de metilo,cum,acido-aminolevulinico,,n
 aminopiridina,Fampridina,chembl,,El CUM escribe más Aminopiridina,no
 amiodarona,Amiodarona,cum,,,yes
 amisulprida,Amisulprida,cum,,,no
-amitriptalina,Amitriptalina,cum,,,no
+amitriptalina,Amitriptalina,cum,amitriptilina,,no
 amitriptilina,Amitriptilina,cum,,,yes
 amivantamab,Amivantamab,cum,,,no
 amlodipino,Amlodipino,cum,,,yes
@@ -343,7 +343,7 @@ amodiaquina,Amodiaquina,cum,,,no
 amonica-de-nonil-fenoxipoli-etanol-sulfatado,Amónica de nonil fenoxipoli etanol sulfatado,cum,,,no
 amorolfina,Amorolfina,cum,,,no
 amoxicilina,Amoxicilina,cum,,,yes
-amoxicillin,Amoxicillin,cum,,,no
+amoxicillin,Amoxicillin,cum,amoxicilina,,no
 ampicilina,Ampicilina,cum,,,yes
 ampicilina-y-sulbactam,Ampicilina y sulbactam,cum,,,no
 amprenavir,Amprenavir,cum,,,no
@@ -351,7 +351,7 @@ anagralida,Anagralida,cum,,,no
 anastrozol,Anastrozol,cum,,,yes
 anato,Anato,cum,,,no
 anatoxina-difterica,Anatoxina diftérica,cum,,,no
-anatoxina-tetanica,Anatoxina tetánica,cum,,,no
+anatoxina-tetanica,Anatoxina tetánica,cum,toxoide-tetanico,,no
 andasetron,Andasetron,cum,,,no
 andexanet-alfa,Andexanet alfa,cum,,,no
 andusomeran,Andusomeran,cum,,,no
@@ -451,7 +451,7 @@ avanafil,Avanafil,cum,,,no
 avelumab,Avelumab,cum,,,no
 avibactam,Avibactam,cum,,,no
 axitinib,Axitinib,cum,,,no
-azacitadina,Azacitadina,cum,,,no
+azacitadina,Azacitadina,cum,azacitidina,,no
 azacitidina,Azacitidina,cum,,,no
 azatadina,Azatadina,cum,,,no
 azatioprina,Azatioprina,cum,,,no
@@ -536,7 +536,7 @@ bifidobacterium-infantis-viv,Bifidobacterium infantis VIV,cum,,,no
 bifidobacterium-lactis,Bifidobacterium lactis,cum,,,no
 bifidobacterium-longum,Bifidobacterium longum,cum,,,no
 bifidobacterium-longum-ro52,Bifidobacterium longum RO52,cum,,,no
-bifidobacterium-longun,Bifidobacterium longun,cum,,,no
+bifidobacterium-longun,Bifidobacterium longun,cum,bifidobacterium-longum,,no
 bifonazol,Bifonazol,cum,,,no
 bilastina,Bilastina,cum,,,yes
 bilis-de-buey,Bilis de buey,cum,,,no
@@ -627,7 +627,7 @@ calcio-sulfato-aluminio,Calcio sulfato aluminio,cum,,,no
 calcio-trisodico-dietilentriamino-pentaacetato,Calcio trisódico dietilentriamino pentaacetato,cum,pentetato-trisodico-de-calcio,,no
 calcio-y-calcio-hipofosfito,Calcio y calcio hipofosfito,cum,,,no
 calcipotriol,Calcipotriol,cum,,,no
-calciriol,Calciriol,cum,,,no
+calciriol,Calciriol,cum,calcitriol,,no
 calcitonina,Calcitonina,cum,,,no
 calcitonina-de-salmon,Calcitonina de salmón,cum,,Nombre del CUM; no está confirmado que sea la DCI en español,no
 calcitonina-de-salmon-sintetica,Calcitonina de salmon sintética,cum,calcitonina-de-salmon,,no
@@ -719,7 +719,7 @@ cefditoren,Cefditoren,cum,,,no
 cefepima,Cefepima,cum,,,yes
 cefixima,Cefixima,cum,,,no
 cefoperazona,Cefoperazona,cum,,,no
-cefoperazone,Cefoperazone,cum,,,no
+cefoperazone,Cefoperazone,cum,cefoperazona,,no
 cefotaxima,Cefotaxima,cum,,,yes
 cefoxitina,Cefoxitina,cum,,,no
 cefpiroma,Cefpiroma,cum,,,no
@@ -728,7 +728,7 @@ cefprozil,Cefprozil,cum,,,no
 cefradina,Cefradina,cum,,,yes
 ceftarolina-fosamilo,Ceftarolina fosamilo,cum,,,no
 ceftazidima,Ceftazidima,cum,,,no
-ceftazidina,Ceftazidina,cum,,,no
+ceftazidina,Ceftazidina,cum,ceftazidima,,no
 ceftibuteno,Ceftibuteno,cum,,,no
 ceftobiprole,Ceftobiprole,cum,,,no
 ceftolozano,Ceftolozano,cum,,,no
@@ -791,7 +791,7 @@ cisplatino,Cisplatino,chembl,,,no
 cisteamina,Cisteamina,cum,,,no
 cisteina,Cisteína,cum,,,yes
 cistina,Cistina,cum,,,no
-cistracurio,Cistracurio,cum,,,no
+cistracurio,Cistracurio,cum,cisatracurio,,no
 citalopram,Citalopram,cum,,,no
 citarabina,Citarabina,cum,,,no
 citarabina-b-d-arabinofuranosilcitosina,Citarabina B-D-arabinofuranosilcitosina,cum,,,no
@@ -801,7 +801,7 @@ citrato-de-boro,Citrato de boro,cum,,,no
 citrato-de-calcio,Citrato de calcio,cum,,,yes
 citrato-de-cobre,Citrato de cobre,cum,,,no
 citrato-de-galio-ga-67,Citrato de galio Ga-67,cum,,,no
-citrato-de-hierro-y-amonio,Citrato de hierro y amonio,cum,,,no
+citrato-de-hierro-y-amonio,Citrato de hierro y amonio,cum,citrato-amoniacal-de-hierro,,no
 citrato-de-potasio,Citrato de potasio,cum,,,yes
 citrato-de-sodio,Citrato de sodio,cum,,,yes
 citrato-de-sodio-y-selenio,Citrato de sodio y selenio,cum,,,no
@@ -855,7 +855,7 @@ cloroxilenol,Cloroxilenol,cum,,,no
 clorpromazina,Clorpromazina,cum,,,no
 clorpropamida,Clorpropamida,cum,,,no
 clortalidona,Clortalidona,cum,,,yes
-cloruro-cromico,Cloruro crómico,cum,,,no
+cloruro-cromico,Cloruro crómico,cum,cloruro-de-cromo,,no
 cloruro-de-amonio,Cloruro de amonio,cum,,,no
 cloruro-de-calcio,Cloruro de calcio,cum,,,yes
 cloruro-de-cobre,Cloruro de cobre,cum,,,no
@@ -1098,7 +1098,7 @@ dimetindeno,Dimetindeno,cum,,,no
 dimetotiazina,Dimetotiazina,cum,,,no
 dimiristoil-sn-glicero-3-fosfocolina,Dimiristoil-sn-glicero-3-fosfocolina,cum,,,no
 dinitrato-de-isosorbida,Dinitrato de isosorbida,cum,,,no
-dinitrato-isosorbida,Dinitrato isosorbida,cum,,,no
+dinitrato-isosorbida,Dinitrato isosorbida,cum,dinitrato-de-isosorbida,,no
 dinoprostona,Dinoprostona,cum,,,no
 dioctil-sodio-sulfosuccinato,Dioctil sodio sulfosuccinato,cum,docusato-de-sodio,,no
 diosmectita,Diosmectita,cum,,Nombre del CUM; no está confirmado que sea la DCI en español,yes
@@ -1172,7 +1172,7 @@ eftrenonacog-alfa-factor-de-coagulacion-ix-proteina-de-fusion-fc-rfixfc,Eftrenon
 elasomeran,Elasomeran,cum,,,no
 elbasvir,Elbasvir,cum,,,no
 eletriptan,Eletriptán,cum,,,no
-eletriptano,Eletriptano,cum,,,no
+eletriptano,Eletriptano,cum,eletriptan,,no
 elexacaftor,Elexacaftor,cum,,,no
 eliglustat,Eliglustat,cum,,,no
 elosulfasa-alfa,Elosulfasa alfa,cum,,,no
@@ -1236,7 +1236,7 @@ ertapenem,Ertapenem,cum,,,no
 escina,Escina,cum,,,no
 escitalopram,Escitalopram,cum,,,yes
 escoba-de-carnicero,Escoba de carnicero,cum,,,no
-esencia-de-eucalipto,Esencia de eucalipto,cum,,,no
+esencia-de-eucalipto,Esencia de eucalipto,cum,aceite-de-eucalipto,,no
 esencia-de-frambuesa-soluble,Esencia de frambuesa soluble,cum,,,no
 esencia-de-hojas-de-cedro,Esencia de hojas de cedro,cum,,,no
 esencia-de-limon,Esencia de limon,cum,,,no
@@ -1271,7 +1271,7 @@ estibogluconato-de-sodio,Estibogluconato de sodio,cum,,,no
 estiripentol,Estiripentol,cum,,,no
 estradiol,Estradiol,chembl,,,yes
 estramustina,Estramustina,cum,,,no
-estrdiol,Estrdiol,cum,,,no
+estrdiol,Estrdiol,cum,estradiol,,no
 estreptococos,Estreptococos,cum,,,no
 estreptomicina,Estreptomicina,cum,,,no
 estreptoquinasa,Estreptoquinasa,cum,,,no
@@ -1446,13 +1446,13 @@ factor-antihemofilico-formulada-con-sucrosa,Factor antihemofílico formulada con
 factor-antihemofilico-humano,Factor antihemofílico humano,cum,,,no
 factor-antihemofilico-monoclonado,Factor antihemofílico monoclonado,cum,,,no
 factor-antihemofilico-pegilado,Factor antihemofílico pegilado,cum,,,no
-factor-antihemofilico-recombinante,Factor antihemofílico recombinante,cum,,,no
+factor-antihemofilico-recombinante,Factor antihemofílico recombinante,cum,factor-viii-recombinante,,no
 factor-antihemofilico-viii,Factor antihemofílico VIII,cum,,,no
 factor-antihemofilico-viii-recombinante,Factor antihemofílico VIII recombinante,cum,,,no
 factor-de-coagulacion-de-sangre-humana-viii,Factor de coagulación de sangre humana VIII,cum,,,no
-factor-de-coagulacion-humana-ix,Factor de coagulación humana IX,cum,,,no
+factor-de-coagulacion-humana-ix,Factor de coagulación humana IX,cum,factor-ix-de-coagulacion-humano,,no
 factor-de-coagulacion-humano-viii,Factor de coagulación humano VIII,cum,,,no
-factor-de-coagulacion-humanoix,Factor de coagulación humanoix,cum,,,no
+factor-de-coagulacion-humanoix,Factor de coagulación humanoix,cum,factor-ix-de-coagulacion-humano,,no
 factor-de-coagulacion-iivii-ix-x,Factor de coagulación IIVII IX X,cum,,,no
 factor-de-coagulacion-ix-proteina-de-fusion-fc,Factor de coagulación IX proteína de fusión fc,cum,,,no
 factor-de-coagulacion-viii,Factor de coagulación VIII,cum,,,no
@@ -1460,17 +1460,17 @@ factor-de-coagulacion-xiii,Factor de coagulación XIII,cum,,,no
 factor-de-crecimiento-epidermico-humano-recombinante-fce-hr,Factor de crecimiento epidérmico humano recombinante fce-hr,cum,,,no
 factor-de-crecimiento-epidermico-humano-recombinante-fce-hum-rec,Factor de crecimiento epidérmico humano recombinante fce hum rec,cum,,,no
 factor-de-crecimiento-epidermico-humano-recombinante-fce-rec,Factor de crecimiento epidérmico humano recombinante fce rec,cum,,,no
-factor-de-von-willebrand-humano,Factor de von willebrand humano,cum,,,no
+factor-de-von-willebrand-humano,Factor de von willebrand humano,cum,factor-von-willebrand,,no
 factor-estimulante-colonia-granulocito-humana-recombinante-ecoli-vector,Factor estimulante colonia-granulocito humana recombinante ecoli vector,cum,,,no
 factor-estimulante-de-colonias-de-granulocito-recombinante-humano,Factor estimulante de colonias de granulocito recombinante humano,cum,,,no
 factor-estimulante-de-colonias-de-granulocitos-rh-filgrastim,Factor estimulante de colonias de granulocitos rh filgrastim,cum,,,no
 factor-estimulante-de-colonias-granulociticasg-csf,Factor estimulante de colonias granulociticasg-csf,cum,,,no
 factor-hemofilico-recombinante,Factor hemofílico recombinante,cum,,,no
-factor-humano-de-coagulacion-ix,Factor humano de coagulación IX,cum,,,no
+factor-humano-de-coagulacion-ix,Factor humano de coagulación IX,cum,factor-ix-de-coagulacion-humano,,no
 factor-humano-de-coagulacion-viii,Factor humano de coagulación VIII,cum,,,no
 factor-humano-ix,Factor humano IX,cum,,,no
-factor-humano-von-willebrand,Factor humano von willebrand,cum,,,no
-factor-humano-vonwillebrand-roc,Factor humano vonwillebrand roc,cum,,,no
+factor-humano-von-willebrand,Factor humano von willebrand,cum,factor-von-willebrand,,no
+factor-humano-vonwillebrand-roc,Factor humano vonwillebrand roc,cum,factor-von-willebrand,,no
 factor-ii,Factor II,cum,,,no
 factor-ii-de-coagulacion,Factor II de coagulación,cum,,,no
 factor-ix,Factor IX,cum,,,no
@@ -1478,7 +1478,7 @@ factor-ix-antihemofilico-b-botella,Factor IX antihemofílico B botella,cum,,,no
 factor-ix-de-coagulacion,Factor IX de coagulación,cum,,,no
 factor-ix-de-coagulacion-humano,Factor IX de coagulación humano,cum,,,no
 factor-ix-de-coagulacion-recombinante,Factor IX de coagulación recombinante,cum,,,no
-factor-ix-de-la-coagulacion-del-plasma-humano,Factor IX de la coagulación del plasma humano,cum,,,no
+factor-ix-de-la-coagulacion-del-plasma-humano,Factor IX de la coagulación del plasma humano,cum,factor-ix-de-coagulacion-humano,,no
 factor-ix-de-la-coagulacion-del-plasma-humano-sometido-a-doble-inactivacion-viral,Factor IX de la coagulación del plasma humano sometido a doble inactivación viral,cum,,,no
 factor-ix-humano,Factor IX humano,cum,,,no
 factor-ix-humano-de-la-coagulacion-sanguinea,Factor IX humano de la coagulación sanguinea,cum,,,no
@@ -1523,11 +1523,11 @@ fedrilato,Fedrilato,cum,,,no
 felipresina,Felipresina,cum,,,no
 felipresinato,Felipresinato,cum,,,no
 fenazopiridina,Fenazopiridina,cum,,,no
-fenazopirina,Fenazopirina,cum,,,no
+fenazopirina,Fenazopirina,cum,fenazopiridina,,no
 fendimetrazina,Fendimetrazina,cum,,,no
 fenilalanina,Fenilalanina,cum,,,yes
 fenilanalina,Fenilanalina,cum,,,no
-fenilazopiridina,Fenilazopiridina,cum,,,no
+fenilazopiridina,Fenilazopiridina,cum,fenazopiridina,,no
 fenilbutazona,Fenilbutazona,cum,,,no
 fenilbutirato-de-glicerol,Fenilbutirato de glicerol,cum,,,no
 fenilbutirato-de-sodio,Fenilbutirato de sodio,cum,,,no
@@ -1545,7 +1545,7 @@ fenoprofeno,Fenoprofeno,cum,,,no
 fenoterol,Fenoterol,cum,,,no
 fenoverina,Fenoverina,cum,,,no
 fenoximetilpenicilina,Fenoximetilpenicilina,chembl,,,no
-fenoximetilpeniclina,Fenoximetilpeniclina,cum,,,no
+fenoximetilpeniclina,Fenoximetilpeniclina,cum,fenoximetilpenicilina,,no
 fenproporex,Fenproporex,cum,,,no
 fentanilo,Fentanilo,cum,,,yes
 fentermina,Fentermina,cum,,,no
@@ -1714,7 +1714,7 @@ gelatina-modificado-xf,Gelatina modificado xf,cum,,,no
 gelatina-succinilada,Gelatina succinilada,cum,,,no
 gemcitabina,Gemcitabina,cum,,,yes
 gemfibrozilo,Gemfibrozilo,cum,,,yes
-gemigliptin,Gemigliptin,cum,,,no
+gemigliptin,Gemigliptin,cum,gemigliptina,,no
 gemigliptina,Gemigliptina,cum,,,no
 gemtuzumab-ozogamicina,Gemtuzumab ozogamicina,cum,,,no
 gentamicina,Gentamicina,cum,,,yes
@@ -1784,7 +1784,7 @@ goma-de-karaya,Goma de karaya,cum,,,no
 goma-guar,Goma guar,cum,,,no
 gomenol,Gomenol,cum,,,no
 gonadorelina,Gonadorelina,cum,,,no
-gonadotrofina-corionica-humana,Gonadotrofina coriónica humana,cum,,,no
+gonadotrofina-corionica-humana,Gonadotrofina coriónica humana,cum,gonadotropina-corionica-humana,,no
 gonadotropina-corionica,Gonadotropina coriónica,cum,,,no
 gonadotropina-corionica-humana,Gonadotropina coriónica humana,cum,,,no
 gonadotropina-menopausica-humana,Gonadotropina menopaúsica humana,cum,,,no
@@ -1945,14 +1945,14 @@ imatinib,Imatinib,cum,,,yes
 imidafenacina,Imidafenacina,cum,,,no
 imiglucerasa,Imiglucerasa,cum,,,no
 imipenem,Imipenem,cum,,,no
-imipenen,Imipenen,cum,,,no
+imipenen,Imipenen,cum,imipenem,,no
 imipramina,Imipramina,cum,,,yes
 imiquimod,Imiquimod,cum,,,no
 inavolisib,Inavolisib,cum,,,no
 inclisiran,Inclisiran,cum,,,no
 indacaterol,Indacaterol,cum,,,no
 indapamida,Indapamida,cum,,,yes
-indapamina,Indapamina,cum,,,no
+indapamina,Indapamina,cum,indapamida,,no
 indinavir,Indinavir,cum,,,no
 indobufeno,Indobufeno,cum,,,no
 indometacina,Indometacina,cum,,,no
@@ -1988,7 +1988,7 @@ inmunoglobulina-humana-anti-d,Inmunoglobulina humana anti-D,cum,,,no
 inmunoglobulina-humana-anti-hepatitis-b,Inmunoglobulina humana anti-hepatitis B,cum,,,no
 inmunoglobulina-humana-anti-tetanica-gamaglobulina,Inmunoglobulina humana anti tetánica gamaglobulina,cum,,,no
 inmunoglobulina-humana-antitetanica,Inmunoglobulina humana antitetánica,cum,,,no
-inmunoglobulina-humana-de-la-hepatitis-b,Inmunoglobulina humana de la hepatitis B,cum,,,no
+inmunoglobulina-humana-de-la-hepatitis-b,Inmunoglobulina humana de la hepatitis B,cum,inmunoglobulina-hepatitis-b,,no
 inmunoglobulina-humana-g,Inmunoglobulina humana G,cum,,,no
 inmunoglobulina-humana-normal,Inmunoglobulina humana normal,cum,,,no
 inmunoglobulina-humana-normal-con-inactivacion-virica-proteinas-humanas,Inmunoglobulina humana normal con inactivación vírica proteínas humanas,cum,,,no
@@ -2022,7 +2022,7 @@ insulina-humana-dna-recombinante,Insulina humana dna recombinante,cum,,,no
 insulina-humana-isofana,Insulina humana isofana,cum,,,no
 insulina-humana-monocomponente,Insulina humana monocomponente,cum,,,no
 insulina-humana-monocomponente-biosintetica,Insulina humana monocomponente biosintética,cum,,,no
-insulina-humana-recombinante,Insulina humana recombinante,cum,,,no
+insulina-humana-recombinante,Insulina humana recombinante,cum,insulina-humana,,no
 insulina-humana-recombinante-isofana,Insulina humana recombinante isofana,cum,,,no
 insulina-isofana,Insulina isofana,cum,,,no
 insulina-isofana-humana,Insulina isofana humana,cum,,,no
@@ -2092,7 +2092,7 @@ ispaguila-seco-de-semillas,Ispaguila seco de semillas,cum,,,no
 ispagullaplantago-ovata,Ispagullaplantago ovata,cum,,,no
 isradipino,Isradipino,cum,,,no
 itoprida,Itoprida,cum,,,no
-itopride,Itopride,cum,,,no
+itopride,Itopride,cum,itoprida,,no
 itraconazol,Itraconazol,cum,,,yes
 itrio-coloidal,Itrio coloidal,cum,,,no
 ivabradina,Ivabradina,cum,,,no
@@ -2111,14 +2111,14 @@ kelp,Kelp,cum,,,no
 kelp-yodo,Kelp yodo,cum,,,no
 ketamina,Ketamina,cum,,,no
 ketoconazol,Ketoconazol,cum,,,yes
-ketonazol,Ketonazol,cum,,,no
+ketonazol,Ketonazol,cum,ketoconazol,,no
 ketoprofeno,Ketoprofeno,cum,,,yes
 ketorolaco,Ketorolaco,cum,,,yes
 ketotifeno,Ketotifeno,cum,,,yes
 klebsiella-pneumoniae,Klebsiella pneumoniae,cum,,,no
 l-alanil-l-glutamina,L-alanil L-glutamina,cum,alanil-glutamina,,no
 l-asparaginasa,L-asparaginasa,cum,,,no
-l-carbocisteina,L-carbocisteína,cum,,,no
+l-carbocisteina,L-carbocisteína,cum,carbocisteina,,no
 l-ornitina-aspartato,L-ornitina-aspartato,cum,,,no
 l-reuteri,L-reuteri,cum,,,no
 l-triyodotironina,L triyodotironina,cum,liotironina,,no
@@ -2135,10 +2135,10 @@ lactato-de-hierro,Lactato de hierro,cum,,,no
 lactato-de-sodio,Lactato de sodio,cum,,,yes
 lactato-ferroso,Lactato ferroso,cum,,,no
 lactoalbumina,Lactoalbumina,cum,,,no
-lactobacillus-acidophillus,Lactobacillus acidophillus,cum,,,no
+lactobacillus-acidophillus,Lactobacillus acidophillus,cum,lactobacillus-acidophilus,,no
 lactobacillus-acidophilus,Lactobacillus acidophilus,cum,,,no
 lactobacillus-acidophilus-ro52,Lactobacillus acidophilus RO52,cum,,,no
-lactobacillus-acidophilusviv,Lactobacillus acidophilusviv,cum,,,no
+lactobacillus-acidophilusviv,Lactobacillus acidophilusviv,cum,lactobacillus-acidophilus,,no
 lactobacillus-casei,Lactobacillus casei,cum,,,no
 lactobacillus-casei-variedad-rhamnosus,Lactobacillus casei variedad rhamnosus,cum,,,no
 lactobacillus-delbrueckii-subesp-bulgaricus,Lactobacillus delbrueckii subesp bulgaricus,cum,,,no
@@ -2207,7 +2207,7 @@ levetiracetam-inyectble,Levetiracetam inyectble,cum,,,no
 levo-pantoprazol,Levo pantoprazol,cum,,,no
 levoamlodipino,Levoamlodipino,cum,,Nombre del CUM; no está confirmado que sea la DCI en español,yes
 levobunolol,Levobunolol,cum,,,no
-levobupicaina,Levobupicaína,cum,,,no
+levobupicaina,Levobupicaína,cum,levobupivacaina,,no
 levobupivacaina,Levobupivacaína,cum,,,no
 levocabastina,Levocabastina,cum,,,no
 levocarnitina,Levocarnitina,cum,,,no
@@ -2306,11 +2306,11 @@ medio-de-cultivo-fermentado-neutralizado,Medio de cultivo fermentado neutralizad
 medrisona,Medrisona,cum,,,no
 medronato-de-sodio,Medronato de sodio,cum,acido-medronico,,no
 medroxiprogesterona,Medroxiprogesterona,cum,,,yes
-mefenamico-acido,Mefenámico ácido,cum,,,no
+mefenamico-acido,Mefenámico ácido,cum,acido-mefenamico,,no
 mefloquina,Mefloquina,cum,,,no
 megestrol,Megestrol,cum,,,no
 meglumina,Meglumina,cum,,,no
-meglumina-diatrizoato,Meglumina diatrizoato,cum,,,no
+meglumina-diatrizoato,Meglumina diatrizoato,cum,amidotrizoato-de-meglumina,,no
 melagenina,Melagenina,cum,,,no
 melatonina,Melatonina,cum,,,yes
 melfalan,Melfalán,cum,,,no
@@ -2556,7 +2556,7 @@ olanzapina,Olanzapina,cum,,,yes
 olaparib,Olaparib,cum,,,no
 oleato-de-etanolamina,Oleato de etanolamina,cum,,,no
 oleato-de-sodio,Oleato de sodio,cum,,,no
-oleoresina-de-capsico,Oleoresina de cápsico,cum,,,no
+oleoresina-de-capsico,Oleoresina de cápsico,cum,oleorresina-capsicum,,no
 oleorresina-capsicum,Oleorresina capsicum,cum,,,no
 oligosacarido-meningococico-grupo-a-conjugado-con-proteina-crm-de-corynebacterium-diphtheriae,Oligosacarido meningocócico grupo a conjugado con proteína crm de corynebacterium diphtheriae,cum,,,no
 oligosacarido-meningococico-grupo-c-conjugado-con-proteina-crm197,Oligosacarido meningocócico grupo C conjugado con proteína CRM197,cum,,,no
@@ -2604,7 +2604,7 @@ oxido-amarillo-de-mercurio,Óxido amarillo de mercurio,cum,,,no
 oxido-cuprico,Óxido cúprico,cum,,,no
 oxido-de-aluminio,Óxido de aluminio,cum,,,no
 oxido-de-cobre,Óxido de cobre,cum,,,yes
-oxido-de-hiero-amarillo,Óxido de hiero amarillo,cum,,,no
+oxido-de-hiero-amarillo,Óxido de hiero amarillo,cum,oxido-de-hierro-amarillo,,no
 oxido-de-hierro,Óxido de hierro,cum,,,no
 oxido-de-hierro-amarillo,Óxido de hierro amarillo,cum,,,no
 oxido-de-hierro-rojo,Óxido de hierro rojo,cum,,,no
@@ -2692,7 +2692,7 @@ penicilina-g-clemizol,Penicilina G clemizol,cum,bencilpenicilina,,no
 penicilina-v,Penicilina V,cum,fenoximetilpenicilina,,no
 pentamidina,Pentamidina,cum,,,no
 pentetato-trisodico-de-calcio,Pentetato trisódico de calcio,cum,,Nombre del CUM; no está confirmado que sea la DCI en español,no
-pentetato-trisodico-y-calcico,Pentetato trisódico y cálcico,cum,,,no
+pentetato-trisodico-y-calcico,Pentetato trisódico y cálcico,cum,pentetato-trisodico-de-calcio,,no
 pentetreotida,Pentetreotida,cum,,,no
 pentosan-polisulfato,Pentosan polisulfato,cum,,,no
 pentosan-polisulfato-de-sodio,Pentosan polisulfato de sodio,cum,,,no
@@ -2889,7 +2889,7 @@ primaquina,Primaquina,cum,,,no
 primidona,Primidona,cum,,,no
 procaina,Procaína,cum,,,yes
 procainamida,Procainamida,cum,,,no
-profafenona,Profafenona,cum,,,no
+profafenona,Profafenona,cum,propafenona,,no
 progesterona,Progesterona,cum,,,yes
 proguanil,Proguanil,cum,,,no
 prolina,Prolina,cum,,,yes
@@ -2965,8 +2965,8 @@ psyllium-husk,Psyllium husk,cum,cascara-de-semilla-de-psyllium,,no
 pulpa-de-ciruelas,Pulpa de ciruelas,cum,,,no
 pulpa-de-manzana,Pulpa de manzana,cum,,,no
 pycnogenol,Pycnogenol,cum,,,no
-pyduro-de-potasio,Pyduro de potasio,cum,,,no
-pyridoxine,Pyridoxine,cum,,,no
+pyduro-de-potasio,Pyduro de potasio,cum,yoduro-de-potasio,,no
+pyridoxine,Pyridoxine,cum,piridoxina,,no
 quelato-de-aminoacido-y-cobre,Quelato de aminoacido y cobre,cum,,,no
 quelato-de-aminoacido-y-manganeso,Quelato de aminoacido y manganeso,cum,,,no
 quelato-de-boro,Quelato de boro,cum,,,no
@@ -2992,7 +2992,7 @@ racepinefrina,Racepinefrina,cum,,,no
 raiz-de-iris,Raíz de iris,cum,,,no
 raiz-de-ruibarbo,Raíz de ruibarbo,cum,,,no
 raloxifeno,Raloxifeno,cum,,,no
-raloxifenol,Raloxifenol,cum,,,no
+raloxifenol,Raloxifenol,cum,raloxifeno,,no
 raltegravir,Raltegravir,cum,,,no
 raltitrexed,Raltitrexed,cum,,,no
 ramipril,Ramipril,cum,,,no
@@ -3092,7 +3092,7 @@ s-metoprolol,S metoprolol,cum,,,no
 sacarato-de-calcio,Sacarato de calcio,cum,,,no
 sacarato-de-hidroxido-ferrico,Sacarato de hidróxido férrico,cum,hierro-sacarosa,,no
 sacarato-de-hierro,Sacarato de hierro,cum,hierro-sacarosa,,no
-sacarato-ferrico,Sacarato férrico,cum,,,no
+sacarato-ferrico,Sacarato férrico,cum,hierro-sacarosa,,no
 sacaridos-de-los-serotipos-4-9v-18c-19f-y-23f,Sacaridos de los serotipos 4 9V 18C 19F y 23F,cum,,,no
 sacaridos-del-serotipo-6b,Sacaridos del serotipo 6B,cum,,,no
 sacarina,Sacarina,cum,,,no
@@ -3370,7 +3370,7 @@ tetrizolina,Tetrizolina,chembl,,,no
 tetrosfosmina-tetrafluoroborato,Tetrosfosmina tetrafluoroborato,cum,,,no
 tezacaftor,Tezacaftor,cum,,,no
 tezepelumab,Tezepelumab,cum,,,no
-thiamine,Thiamine,cum,,,no
+thiamine,Thiamine,cum,tiamina,,no
 thiotepay-se-realizara-dilucion-con-de-agua,Thiotepay se realizara dilucion con de agua,cum,,,no
 tiacetazona,Tiacetazona,cum,,,no
 tiagabina,Tiagabina,cum,,,no
@@ -3471,7 +3471,7 @@ trifluridina,Trifluridina,cum,,,no
 trifosfato-de-calcio,Trifosfato de calcio,cum,,,no
 trigliceridos-de-acidos-grasos-saturados-de-cadena-media,Triglicéridos de ácidos grasos saturados de cadena media,cum,,,no
 trigliceridos-de-cadena-media,Triglicéridos de cadena media,cum,,,yes
-trigliceridos-de-cadena-media-mct,Triglicéridos de cadena media mct,cum,,,no
+trigliceridos-de-cadena-media-mct,Triglicéridos de cadena media mct,cum,trigliceridos-de-cadena-media,,no
 trihexifenidilo,Trihexifenidilo,cum,,,no
 trimebutina,Trimebutina,cum,,,yes
 trimegestona,Trimegestona,cum,,,no
@@ -3594,7 +3594,7 @@ virus-de-la-poliomielitis-tipo-2-inactivado-con-formaldehido,Virus de la poliomi
 virus-de-la-poliomielitis-tipo-3,Virus de la poliomielitis tipo 3,cum,,,no
 virus-de-la-poliomielitis-tipo-3-inactivado-con-formaldehido,Virus de la poliomielitis tipo 3 inactivado con formaldehido,cum,,,no
 virus-de-la-rabia-inactivado,Virus de la rabia inactivado,cum,,,no
-virus-de-la-rubeola,Virus de la rubeola,cum,,,no
+virus-de-la-rubeola,Virus de la rubeola,cum,virus-de-rubeola,,no
 virus-de-la-rubeola-vivo-atenuado,Virus de la rubeola vivo atenuado,cum,,,no
 virus-de-paperas,Virus de paperas,cum,,,no
 virus-de-paperas-vivo-atenuado,Virus de paperas vivo atenuado,cum,,,no

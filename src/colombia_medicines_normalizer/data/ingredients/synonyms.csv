@@ -1,13 +1,17 @@
 id,same_as,basis,salt,evidence
 17-beta-estradiol,estradiol,structure,,17beta-estradiol y estradiol: InChIKey VOXZDWNPVJITMN-ZBRFXRBCSA-N (CHEMBL135)
 2-propanol,alcohol-isopropilico,structure,,2-propanol y isopropyl alcohol: InChIKey KFZMGEQAYNKOFK-UHFFFAOYSA-N (CHEMBL582)
+3-metil-2-oxobutarato-de-calcio,3-metil-2-oxobutirato-de-calcio,spelling,,Error de escritura de 3 metil 2 oxobutirato de calcio; los dos textos dicen que es el alfa-ceto análogo de valina
 51w89-cis-atracurio,cisatracurio,structure,,51w89 y cisatracurium: InChIKey YXSLJKQTIDHPOT-LJCJQEJUSA-N (CHEMBL1201248)
+aceite-esencial-de-eucalipto,aceite-de-eucalipto,source,,"DeCS define el aceite de eucalipto como el líquido oleoso de las hojas, que es el aceite esencial: https://decs.bvsalud.org/en/ths/resource/?id=57785"
+aceite-higado-de-pescado,aceite-de-higado-de-pescado,same_words,,Las mismas palabras sin la preposición
 acesulfame-k,acesulfame,structure,POTASICO,acesulfame k y acesulfame potassium: InChIKey YGCFIWIQZPHFLU-UHFFFAOYSA-N (CHEMBL176687)
 acetaminofen,paracetamol,structure,,acetaminophen y paracetamol: InChIKey RZVAJINKPMORJF-UHFFFAOYSA-N (CHEMBL112)
 acetilsalicilato-de-dl-lisina,acido-acetil-salicilico,structure,LISINA,aspirin dl-lysine y acetylsalicylic acid: InChIKey BSYNRYMUTXBXSQ-UHFFFAOYSA-N (CHEMBL25)
 acetilsalicilato-de-lisina,acido-acetil-salicilico,structure,LISINA,aspirin lysine y acetylsalicylic acid: InChIKey BSYNRYMUTXBXSQ-UHFFFAOYSA-N (CHEMBL25)
 acetilsalicilico-acido,acido-acetil-salicilico,structure,,Otra escritura de acetylsalicylic acid: InChIKey BSYNRYMUTXBXSQ-UHFFFAOYSA-N (CHEMBL25)
 acido-5-aminolevulinico,acido-aminolevulinico,source,,ChEBI 17549 los lista como sinónimos: https://www.ebi.ac.uk/chebi/CHEBI:17549
+acido-acetico-glacial,acido-acetico,structure,,glacial acetic acid y acetic acid: InChIKey QTBSBXVTEAMEQO-UHFFFAOYSA-N (CHEMBL539)
 acido-alfa-lipoico,acido-tioctico,structure,,alpha lipoic acid y thioctic acid: InChIKey AGBQKNBQESQNJD-UHFFFAOYSA-N (CHEMBL33864)
 acido-amino-acetico,glicina,cum_text,,El CUM escribe ACIDO AMINOACETICO (GLICINA)
 acido-dietilentriaminopentaacetico,acido-pentetico,cum_text,,El CUM escribe ÁCIDO PENTÉTICO (DTPA - ÁCIDO DIETILÉN TRIAMINO PENTA ACÉTICO)
@@ -15,31 +19,47 @@ acido-dimercaptosuccinico,succimero,source,,MeSH lo lista como sinónimo de succ
 acido-metilen-difosfonico,acido-medronico,structure,,"phosphonic acid, methylenebis- y medronic acid: InChIKey MBKDYNNUVRNNRF-UHFFFAOYSA-N (CHEMBL180570)"
 acido-p-amino-benzoico,acido-paraaminobenzoico,structure,,4-aminobenzoic acid y p-aminobenzoic acid: InChIKey ALYNCZNDIQEVRV-UHFFFAOYSA-N (CHEMBL542)
 acido-paraminobenzoico,acido-paraaminobenzoico,structure,,Otra escritura de p-aminobenzoic acid: InChIKey ALYNCZNDIQEVRV-UHFFFAOYSA-N (CHEMBL542)
+acido-pseudomonico,mupirocina,cum_text,,El CUM escribe ACIDO PSEUDOMONICO (MUPIROCIN)
 acido-retinoico,tretinoina,structure,,retinoic acid y tretinoin: InChIKey SHGAZHPCJJPHSC-YCNIQYBTSA-N (CHEMBL38)
 adrenalina,epinefrina,structure,,adrenaline y epinephrine: InChIKey UCTWMZQNUQWSLP-VIFPVBQESA-N (CHEMBL679)
+agua-bidestilada,agua,structure,,distilled water y water: InChIKey XLYOFNOQVPJJNP-UHFFFAOYSA-N (CHEMBL1098659)
+agua-destilada,agua,structure,,distilled water y water: InChIKey XLYOFNOQVPJJNP-UHFFFAOYSA-N (CHEMBL1098659)
+agua-purificada,agua,structure,,purified water y water: InChIKey XLYOFNOQVPJJNP-UHFFFAOYSA-N (CHEMBL1098659)
+alcohol,etanol,structure,,alcohol y ethanol: InChIKey LFQSCWFLJHTTHZ-UHFFFAOYSA-N (CHEMBL545)
 alcohol-absoluto,etanol,structure,,"alcohol, dehydrated y ethanol: InChIKey LFQSCWFLJHTTHZ-UHFFFAOYSA-N (CHEMBL545)"
 alcohol-etilico,etanol,structure,,ethyl alcohol y ethanol: InChIKey LFQSCWFLJHTTHZ-UHFFFAOYSA-N (CHEMBL545)
 alfametildopa,metildopa,structure,,alpha-methyldopa y methyldopa: InChIKey CJCSPKMFHVPWAR-JTQLQIEISA-N (CHEMBL459)
 aminolevulinato-de-metilo,acido-aminolevulinico,ester,METILO,Éster de la misma base: el nombre de la base más un radical
+amitriptalina,amitriptilina,spelling,,Error de escritura de Amitriptilina; ATC del registro: N06AA09
+amoxicillin,amoxicilina,structure,,amoxicillin y amoxicilina: InChIKey LSQZJLSUYDQPKJ-NJBDSQKTSA-N (CHEMBL1082)
+anatoxina-tetanica,toxoide-tetanico,source,,La Clínica Universidad de Navarra da anatoxina como sinónimo de toxoide del tétanos: https://www.cun.es/diccionario-medico/terminos/vacuna-antitetanica-antidifteria
 ascorbato-de-niacinamida,nicotinamida-ascorbato,same_words,,"Niacinamida es nicotinamida, unidas por su estructura"
 aspirina,acido-acetil-salicilico,structure,,aspirin y acetylsalicylic acid: InChIKey BSYNRYMUTXBXSQ-UHFFFAOYSA-N (CHEMBL25)
+azacitadina,azacitidina,spelling,,Error de escritura de Azacitidina; ATC del registro: L01BC07
 azucar,sacarosa,source,,"Merck da ""Azúcar"" como sinónimo de sacarosa: https://www.merckmillipore.com/CR/es/product/sial/s5016"
 benoxinato,oxibuprocaina,structure,,benoxinate y oxybuprocaine: InChIKey CMHHMUWAYWTMGS-UHFFFAOYSA-N (CHEMBL1200)
 betametildigoxina,metildigoxina,structure,,.beta.-methyldigoxin y metildigoxin: InChIKey IYJMSDVSVHDVGT-PEQKVOOWSA-N (CHEMBL1697843)
+bifidobacterium-longun,bifidobacterium-longum,spelling,,Error de escritura de Bifidobacterium longum; no hay especie longun
 borax,borato-de-sodio,structure,,borax y sodium borate: InChIKey CDMADVZSLOHIFP-UHFFFAOYSA-N (CHEMBL3833375)
 brea-de-hulla,alquitran-de-hulla,source,,DeCS lo lista como sinónimo: https://decs.bvsalud.org/en/ths/resource/?id=3061
 bromopride,bromoprida,structure,,Otra escritura de bromopride: InChIKey GIYAQDDTCWHPPL-UHFFFAOYSA-N (CHEMBL399510)
 bromotrimetilfenilcarbamoilmetilminodiacetico,mebrofenina,source,,Es el nombre químico de mebrofenina: https://www.drugfuture.com/chemdata/mebrofenin.html
 calcio-trisodico-dietilentriamino-pentaacetato,pentetato-trisodico-de-calcio,structure,,calcium trisodium pentetate y pentetate calcium trisodium: InChIKey QPCDCPDFJACHGM-UHFFFAOYSA-N (CHEMBL780)
+calciriol,calcitriol,spelling,,Error de escritura de Calcitriol; ATC del registro: A11CC04
 calcitonina-de-salmon-sintetica,calcitonina-de-salmon,source,,CISMeF lo lista como sinónimo de MeSH: https://www.cismef.org/page/detail/en/MSH_SC_028815
 cana3-dtpa,pentetato-trisodico-de-calcio,cum_text,,El CUM escribe CALCIO TRISODICO DIETILENTRIAMINO PENTAACETATO (DTPA) (CA NA3 DTPA)
 carboximaltosa-hierro,hierro-carboximaltosa,same_words,,Las mismas palabras en otro orden
 carboximetilcisteina,carbocisteina,structure,,dl-3-(carboxymethylthio)alanine y carbocisteine: InChIKey GBFLZEXEOZUWRN-VKHMYHEASA-N (CHEMBL396416)
+cefoperazone,cefoperazona,structure,,cefoperazone y cefoperazona: InChIKey GCFBRXLSHGKWDP-XCGNWRKASA-N (CHEMBL507674)
+ceftazidina,ceftazidima,spelling,,Error de escritura de Ceftazidima; ATC del registro: J01DD02
 cetil-trimetilamonio,cetrimonio,structure,,cetyltrimethylammonium ion y cetrimonium: InChIKey RLGQACBPNDBWTB-UHFFFAOYSA-N (CHEMBL1183605)
 ciclonamina,etamsilato,cum_text,,El CUM escribe CICLONAMINA (ETAMSILATO)
 cis-dicloro-diamino-platino,cisplatino,record,,"cis-diamminedichloroplatinum y cisplatin: mismo registro de ChEMBL, CHEMBL11359"
+cistracurio,cisatracurio,spelling,,Error de escritura de Cisatracurio; ATC del registro: M03AC11
+citrato-de-hierro-y-amonio,citrato-amoniacal-de-hierro,source,,Quimi-k da iron ammonium citrate como sinónimo de citrato de hierro amoniacal: https://www.quimi-k.com/fichas/citrato-de-hierro-amoniacal/
 clodronato-de-sodio,acido-clodronico,structure,DISODICO,clodronate disodium y clodronic acid: InChIKey ACSIXWWBWUQEHA-UHFFFAOYSA-N (CHEMBL12318)
 clorfeniramina,clorfenamina,structure,,chlorpheniramine y chlorphenamine: InChIKey SOYKEARSMXGVTM-UHFFFAOYSA-N (CHEMBL505)
+cloruro-cromico,cloruro-de-cromo,cum_text,,"El CUM escribe CLORURO DE CROMO (III)HEXAHIDRATADO, y crómico es cromo (III)"
 coaltar,alquitran-de-hulla,cum_text,,El CUM escribe SOLUCION DE ALQUITRAN DE HULLA (COAL TAR SOLUTION USP)
 complejo-de-hidroxido-de-hierro-en-sacarosa,hierro-sacarosa,source,,DeCS lo lista como sinónimo de hierro sacarosa: https://decs.bvsalud.org/en/ths/resource/?id=57708
 complejo-de-hidroxido-ferrico-y-polimaltosa,hidroxido-de-hierro-iii-polimaltosado,source,,"MeSH lista juntos ferric hydroxide-polymaltose, iron hydroxide polymaltose e iron polymaltose: https://meshb.nlm.nih.gov/record/ui?ui=C013276"
@@ -58,21 +78,38 @@ dietilentriamino-pentaacetato,acido-pentetico,structure,,dtpa y pentetic acid: I
 difenilhidantoinato-de-sodio,fenitoina,structure,SODICO,diphenylhydantoin y phenytoin: InChIKey CXOFVDLJLONNDW-UHFFFAOYSA-N (CHEMBL16)
 dihidroxicolecalciferol,calcitriol,cum_text,,El CUM escribe CALCITRIOL(1.25-DIHIDROXICOLECALCIFEROL)
 dihidroxiprogesterona,algestona,structure,,dihydroxyprogesterone acetophenide y algestone acetophenide: InChIKey AHBKIEXBQNRDNL-FVCOMRFXSA-N (CHEMBL3989742)
+dinitrato-isosorbida,dinitrato-de-isosorbida,same_words,,Las mismas palabras sin la preposición
 dioctil-sodio-sulfosuccinato,docusato-de-sodio,structure,,dioctyl sodium sulfosuccinate y docusate sodium: InChIKey HNSDLXPSAYFUHK-UHFFFAOYSA-N (CHEMBL1477036)
 dipirona,metamizol,structure,,dipyrone y metamizole: InChIKey LVWZTYCIRDMTEY-UHFFFAOYSA-N (CHEMBL461522)
 edta,edetato-de-sodio,structure,,edta disodium y edetate disodium: InChIKey ZGTMUACCHSMWAC-UHFFFAOYSA-L (CHEMBL1749)
+eletriptano,eletriptan,cum_text,,El CUM escribe HIDROBROMURO DE ELETRIPTANO EQUIVALENTE A ELETRIPTAN
 ergoloid,dihidroergotoxina,cum_text,,El CUM escribe DIHIDROERGOTOXINA MESILATO (ERGOLOID MESILATO)
+esencia-de-eucalipto,aceite-de-eucalipto,source,,Acofarma llama esencia de eucalipto oral al aceite esencial de Eucalyptus globulus: https://acofarma.secure.hoxsolutions.com/h/getfimg_v2/ffa22ea628136e76.pdf
+estrdiol,estradiol,spelling,,Error de escritura de Estradiol; ATC del registro: G03CA03
 eter-glicerico-de-guayacol,guaifenesina,structure,,guaiacol glyceryl ether y guaifenesin: InChIKey HSRJKNPTNIJEKV-UHFFFAOYSA-N (CHEMBL980)
 etifenina-acido-n-iminodiacetico,etifenina,cum_text,,El CUM escribe ETIFENINA. ACIDO N( 2.6- DIETILACETANILIDO) IMINODIACÉTICO
 etilaminbenzoato,benzocaina,structure,,ethyl aminobenzoate y benzocaine: InChIKey BLFLLBZGZJTVJG-UHFFFAOYSA-N (CHEMBL278172)
+factor-antihemofilico-recombinante,factor-viii-recombinante,source,,La Clínica Universidad de Navarra dice que factor antihemofílico es el nombre clásico del factor VIII: https://www.cun.es/diccionario-medico/terminos/factor-antihemofilico
+factor-de-coagulacion-humana-ix,factor-ix-de-coagulacion-humano,same_words,,Las mismas palabras en otro orden
+factor-de-coagulacion-humanoix,factor-ix-de-coagulacion-humano,spelling,,Error de escritura de Factor IX de coagulación humano; ATC del registro: B02BD04
+factor-de-von-willebrand-humano,factor-von-willebrand,product,,WILATE y VONCENTO están en el CUM con los dos nombres
+factor-humano-de-coagulacion-ix,factor-ix-de-coagulacion-humano,same_words,,Las mismas palabras en otro orden
+factor-humano-von-willebrand,factor-von-willebrand,product,,"HAEMATE P está en el CUM con este nombre y con factor von Willebrand humano, que es el de WILATE"
+factor-humano-vonwillebrand-roc,factor-von-willebrand,product,,WILFACTIN está en el CUM con este nombre y con factor humano von Willebrand; RCo es la prueba con que se mide
+factor-ix-de-la-coagulacion-del-plasma-humano,factor-ix-de-coagulacion-humano,same_words,,"Las mismas palabras; dice además que viene del plasma, como todo factor IX humano que no es recombinante"
+fenazopirina,fenazopiridina,spelling,,Error de escritura de Fenazopiridina; ATC del registro: G04BX06
+fenilazopiridina,fenazopiridina,spelling,,Error de escritura de Fenazopiridina; ATC del registro: G04BX06
 fenofibrato-de-colina,acido-fenofibrico,structure,COLINA,choline fenofibrate y fenofibric acid: InChIKey MQOBSOSZFYZQOK-UHFFFAOYSA-N (CHEMBL981)
+fenoximetilpeniclina,fenoximetilpenicilina,spelling,,Error de escritura de Fenoximetilpenicilina; ATC del registro: J01CE02
 filoquinona,fitomenadiona,cum_text,,El CUM escribe VITAMINA K1 (COMO FILOQUINONA)
 fitonadiona,fitomenadiona,structure,,phytonadione y phytomenadione: InChIKey MBWXNTAXLNYFJB-NKFFZRIASA-N (CHEMBL1550)
 folato,acido-folico,structure,,folate y folic acid: InChIKey OVBPIULPVIDEAO-LBPRGKRZSA-N (CHEMBL1622)
 gamabenceno-hexacloruro,lindano,structure,,gamma benzene hexachloride y lindane: InChIKey JLYXXMFPNIAWKQ-GNIYUCBRSA-N (CHEMBL15891)
+gemigliptin,gemigliptina,structure,,gemigliptin y gemigliptina: InChIKey ZWPRRQZNBDYKLH-VIFPVBQESA-N (CHEMBL3707235)
 gliceril-guayacolato,guaifenesina,structure,,glyceryl guaiacolate y guaifenesin: InChIKey HSRJKNPTNIJEKV-UHFFFAOYSA-N (CHEMBL980)
 glicerina,glicerol,structure,,glycerin y glycerol: InChIKey PEDCQBHIVMGVHV-UHFFFAOYSA-N (CHEMBL692)
 glucoforanosido,tribenosido,cum_text,,El CUM escribe GLUCOFORANOSIDO(TRIBENOSIDO)
+gonadotrofina-corionica-humana,gonadotropina-corionica-humana,source,,La Clínica Universidad de Navarra dice que gonadotrofina y gonadotropina designan lo mismo: https://www.cun.es/diccionario-medico/terminos/gonadotropina-corionica-humana
 guayacolato-de-glicerilo,guaifenesina,structure,,glyceryl guaiacolate y guaifenesin: InChIKey HSRJKNPTNIJEKV-UHFFFAOYSA-N (CHEMBL980)
 hexahidrobenzoato-de-estradiol,estradiol,ester,HEXAHIDROBENZOATO,Éster de la misma base: el nombre de la base más un radical
 hexametilen-propilen-amino-oxima,exametazime,structure,,dl-hm-pao y exametazime: InChIKey BPNZYADGDZPRTK-MAEUFBSDSA-N (CHEMBL2218892)
@@ -84,19 +121,31 @@ hidroxiurea,hidroxicarbamida,structure,,hydroxyurea y hydroxycarbamide: InChIKey
 hierro-aminoquelado-bisglicinado,bisglicinato-ferroso,cum_text,,El CUM escribe BISGLICINATO FERROSO QUELATO (HIERRO AMINOQUELADO AL 20.97%)
 hierro-aminoquelado-triglicinado,hierro-triglicinado-aminoquelado,same_words,,Las mismas palabras en otro orden
 hierro-bisglicina-quelato,bisglicinato-ferroso,source,,ChEBI 757203 lista Iron bis-glycinate chelate como sinónimo de ferrous bisglycinate: https://www.ebi.ac.uk/chebi/CHEBI:757203
+imipenen,imipenem,spelling,,Error de escritura de Imipenem; ATC del registro: J01DH51
+indapamina,indapamida,spelling,,Error de escritura de Indapamida; ATC del registro: C09BX01
+inmunoglobulina-humana-de-la-hepatitis-b,inmunoglobulina-hepatitis-b,source,,"El otro nombre es de HYPERHEP B, que para la FDA es Hepatitis B Immune Globulin (Human): https://www.fda.gov/vaccines-blood-biologics/hyperhep-b"
+insulina-humana-recombinante,insulina-humana,cum_text,,"El CUM escribe INSULINA HUMANA (RECOMBINANTE), y ese texto ya es insulina humana"
 iodoclorohidroxiquinolina,clioquinol,structure,,iodochlorhydroxyquin y clioquinol: InChIKey QCDFBFJGMNKBDO-UHFFFAOYSA-N (CHEMBL497)
 isopropanol,alcohol-isopropilico,structure,,isopropanol y isopropyl alcohol: InChIKey KFZMGEQAYNKOFK-UHFFFAOYSA-N (CHEMBL582)
 isorbide,isosorbida,structure,,isosorbide-5-mononitrate y isosorbide mononitrate: InChIKey YWXYYJSYQOXTPL-SLPGGIOYSA-N (CHEMBL1311)
 isosorbide,isosorbida,structure,,Otra escritura de isosorbide mononitrate: InChIKey YWXYYJSYQOXTPL-SLPGGIOYSA-N (CHEMBL1311)
 isosorbide-5,isosorbida,structure,,isosorbide-5-mononitrate y isosorbide mononitrate: InChIKey YWXYYJSYQOXTPL-SLPGGIOYSA-N (CHEMBL1311)
+itopride,itoprida,structure,,itopride y itoprida: InChIKey QQQIECGTIMUVDS-UHFFFAOYSA-N (CHEMBL2107457)
+ketonazol,ketoconazol,spelling,,Error de escritura de Ketoconazol; ATC del registro: J02AB02
 l-alanil-l-glutamina,alanil-glutamina,structure,,l-alanyl-l-glutamine y alanyl glutamine: InChIKey HJCMDXDYPOUFDY-WHFBIAKZSA-N (CHEMBL3707366)
+l-carbocisteina,carbocisteina,structure,,l-carbocisteine y carbocisteine: InChIKey GBFLZEXEOZUWRN-VKHMYHEASA-N (CHEMBL396416)
 l-triyodotironina,liotironina,source,,PubChem da a los dos nombres el InChIKey AUYYCJSJGJYCDS-LBPRGKRZSA-N: https://pubchem.ncbi.nlm.nih.gov/compound/liothyronine
+lactobacillus-acidophillus,lactobacillus-acidophilus,spelling,,Error de escritura de Lactobacillus acidophilus; no hay especie acidophillus
+lactobacillus-acidophilusviv,lactobacillus-acidophilus,spelling,,"Error de escritura de Lactobacillus acidophilus; lleva pegado VIV., de vivo"
 lauril-sulfato-sodico,lauril-sulfato-de-sodio,structure,,Otra escritura de sodium lauryl sulfate: InChIKey DBMJMQXJHONAFJ-UHFFFAOYSA-M (CHEMBL23393)
 leucovorina,acido-folinico,structure,,leucovorin y folinic acid: InChIKey VVIAGPKUTFNRDU-ABLWVSNPSA-N (CHEMBL1679)
 leuprolida,leuprorelina,structure,,leuprolide y leuprorelin: InChIKey GFIJNRVAKGFPGQ-LIJARHBVSA-N (CHEMBL1201199)
+levobupicaina,levobupivacaina,spelling,,Error de escritura de Levobupivacaína; el producto se llama CHIROCAINE LEVOBUPIVACAINA
 lomitapide,lomitapida,structure,,Otra escritura de lomitapide: InChIKey MBBCVAKAJPKAKM-UHFFFAOYSA-N (CHEMBL354541)
 meclizina,meclozina,structure,,meclizine y meclozine: InChIKey OCJYIGYOJCODJL-UHFFFAOYSA-N (CHEMBL1623)
 medronato-de-sodio,acido-medronico,structure,SODICO,medronate y medronic acid: InChIKey MBKDYNNUVRNNRF-UHFFFAOYSA-N (CHEMBL180570)
+mefenamico-acido,acido-mefenamico,same_words,,Las mismas palabras en otro orden
+meglumina-diatrizoato,amidotrizoato-de-meglumina,structure,,diatrizoate meglumine y meglumine amidotrizoate: InChIKey MIKKOBKEXMRYFQ-WZTVWXICSA-N (CHEMBL1200839)
 mercaptoetansulfonato-de-sodio,mesna,source,,Es el nombre químico de mesna: https://en.wikipedia.org/wiki/Mesna
 mercurocromo,merbromina,record,,"mercurochrome y merbromin: mismo registro de ChEMBL, CHEMBL3833381"
 metil-rosanilina,violeta-de-genciana,structure,,methylrosanilinium chloride y gentian violet: InChIKey ZXJXZNDDNMQXFV-UHFFFAOYSA-M (CHEMBL459265)
@@ -115,27 +164,35 @@ noradrenalina,norepinefrina,structure,,noradrenaline y norepinephrine: InChIKey 
 noretindrona,noretisterona,structure,,norethindrone y norethisterone: InChIKey VIKNJXKGJWUCNN-XGXHKTLJSA-N (CHEMBL1162)
 noveon-aa1,policarbofilo,cum_text,,El CUM escribe NOVEON AA1 (POLICARBÓFILO)
 octildimetilpaba,padimato,structure,,octyl dimethyl paba y padimate o: InChIKey WYWZRNAHINYAEF-UHFFFAOYSA-N (CHEMBL1323699)
+oleoresina-de-capsico,oleorresina-capsicum,source,,ChEBI 753237 es capsicum oleoresin; cápsico es Capsicum en español: https://www.ebi.ac.uk/chebi/CHEBI:753237
+oxido-de-hiero-amarillo,oxido-de-hierro-amarillo,spelling,,Error de escritura de Óxido de hierro amarillo; es un color de la cubierta
 oxpentifilina,pentoxifilina,structure,,oxpentifylline y pentoxifylline: InChIKey BYPFEZZEUUWMEJ-UHFFFAOYSA-N (CHEMBL628)
 pancurio,pancuronio,spelling,,Error de escritura de Pancuronio
 penicilina-g,bencilpenicilina,structure,,penicillin g y benzylpenicillin: InChIKey JGSARLDLIJGVTE-MBNYWOFBSA-N (CHEMBL29)
 penicilina-g-clemizol,bencilpenicilina,source,CLEMIZOL,MeSH la lleva a penicilina G: https://meshb.nlm.nih.gov/record/ui?ui=C030906
 penicilina-v,fenoximetilpenicilina,structure,,penicillin v y phenoxymethylpenicillin: InChIKey BPLBGHOLXOTWMN-MBNYWOFBSA-N (CHEMBL615)
+pentetato-trisodico-y-calcico,pentetato-trisodico-de-calcio,product,,PENTACIS está en el CUM con los dos nombres
 pirofosfato-tetrasodico,pirofosfato-de-sodio,structure,,tetrasodium pyrophosphate y sodium pyrophosphate: InChIKey FQENQNTWSFEDLI-UHFFFAOYSA-J (CHEMBL450079)
 polietilenglicol-3350,macrogol-3350,source,,Macrogol es la DCI de polietilenglicol y el número es su peso molecular: https://wikidoc.org/index.php/Macrogol
 polietilenglicol-4000,macrogol-4000,source,,Macrogol es la DCI de polietilenglicol y el número es su peso molecular: https://wikidoc.org/index.php/Macrogol
 polivinilpirrolidona,povidona,source,,DrugBank lo lista como sinónimo de povidona: https://go.drugbank.com/drugs/DB11061
 pramoxina,pramocaina,structure,,pramoxine y pramocaine: InChIKey DQKXQSGTHWVTAD-UHFFFAOYSA-N (CHEMBL1198)
+profafenona,propafenona,spelling,,Error de escritura de Propafenona; ATC del registro: C01BC03
 proparacaina,proximetacaina,structure,,proparacaine y proxymetacaine: InChIKey KCLANYCVBBTKTO-UHFFFAOYSA-N (CHEMBL1196)
 propinox,pargeverina,structure,,propinox y pargeverine: InChIKey QNPHCSSJLHAKSA-UHFFFAOYSA-N (CHEMBL1872101)
 propinoxato,pargeverina,source,,PR Vademécum da pargeverina como sinónimo: https://ar.prvademecum.com/principio-activo/propinoxato-1227/
 psyllium-husk,cascara-de-semilla-de-psyllium,cum_text,,El CUM escribe PSYLLIUM HUSK (CASCARA DE SEMILLA DE PSYLLIUM)
+pyduro-de-potasio,yoduro-de-potasio,spelling,,Error de escritura de Yoduro de potasio; el producto es TINTURA DE YODO y el texto da su equivalente en yodo
+pyridoxine,piridoxina,structure,,pyridoxine y piridoxina: InChIKey LXNHXLLTXMVWPM-UHFFFAOYSA-N (CHEMBL1364)
 quinalapril,quinapril,spelling,,Error de escritura de Quinapril
+raloxifenol,raloxifeno,spelling,,Error de escritura de Raloxifeno; ATC del registro: G03XC01
 resorcina,resorcinol,structure,,resorcin y resorcinol: InChIKey GHMLBKRAJCXXBS-UHFFFAOYSA-N (CHEMBL24147)
 resorcina-blanca,resorcinol,structure,,resorcin y resorcinol: InChIKey GHMLBKRAJCXXBS-UHFFFAOYSA-N (CHEMBL24147)
 s-amlodipino,levoamlodipino,structure,,s-amlodipine y levamlodipine: InChIKey HTIQEAQVCYTUBX-KRWDZBQOSA-N (CHEMBL2111097)
 s-carboximetilcisteina,carbocisteina,cum_text,,El CUM escribe CARBOCISTEINA (S-CARBOXIMETILCISTEINA)
 sacarato-de-hidroxido-ferrico,hierro-sacarosa,source,,DeCS lo lista como sinónimo de hierro sacarosa: https://decs.bvsalud.org/en/ths/resource/?id=57708
 sacarato-de-hierro,hierro-sacarosa,source,,DeCS lo lista como sinónimo de hierro sacarosa: https://decs.bvsalud.org/en/ths/resource/?id=57708
+sacarato-ferrico,hierro-sacarosa,source,,DeCS lo lista como sinónimo de hierro sacarosa: https://decs.bvsalud.org/en/ths/resource/?id=57708
 salcatonina,calcitonina-de-salmon,source,,CISMeF lo lista como sinónimo de MeSH: https://www.cismef.org/page/detail/en/MSH_SC_028815
 smectita-dioctahedral,diosmectita,cum_text,,El CUM escribe SMECTITA DIOCTAHEDRAL ( DIOSMECTITA)
 succinilcolina,suxametonio,structure,,succinylcholine y suxamethonium: InChIKey AXOIZCJOOAYSMI-UHFFFAOYSA-N (CHEMBL703)
@@ -147,12 +204,15 @@ tenofovir-disoproxilo,tenofovir,ester,DISOPROXILO FUMARATO,Éster de la misma ba
 teofilinato-de-ambroxol,acebrofilina,structure,,ambroxol theophyllinate y acebrophylline: InChIKey IPUHJDQWESJTGD-PFWPSKEQSA-N (CHEMBL4297663)
 tetraborato-de-sodio,borato-de-sodio,structure,,sodium tetraborate y sodium borate: InChIKey CDMADVZSLOHIFP-UHFFFAOYSA-N (CHEMBL3833375)
 tetrahidrozolina,tetrizolina,structure,,tetrahydrozoline y tetryzoline: InChIKey BYJAVTDNIXVSPW-UHFFFAOYSA-N (CHEMBL1266)
+thiamine,tiamina,structure,,thiamine y tiamina: InChIKey MYVIATVLJGTBFV-UHFFFAOYSA-M (CHEMBL1588)
 timerosal,tiomersal,record,,"thimerosal y thiomersal: mismo registro de ChEMBL, CHEMBL508338"
 tiroxina,levotiroxina,structure,,thyroxine y levothyroxine: InChIKey XUIIKFGFIJCVMT-LBPRGKRZSA-N (CHEMBL1624)
+trigliceridos-de-cadena-media-mct,trigliceridos-de-cadena-media,same_words,,"Las mismas palabras con sus siglas en inglés, MCT"
 trinitrato-de-glicerilo,nitroglicerina,structure,,glyceryl trinitrate y nitroglycerin: InChIKey SNIOPGDIGTZGOP-UHFFFAOYSA-N (CHEMBL730)
 urea-c14,urea-14c,structure,,urea-14c y urea c-14: InChIKey XSQUKJJJFZCRTK-NJFSPNSNSA-N (CHEMBL2096635)
 urokinasa,uroquinasa,spelling,,Error de escritura de Uroquinasa
 vinorelvina,vinorelbina,spelling,,Error de escritura de Vinorelbina
+virus-de-la-rubeola,virus-de-rubeola,same_words,,Las mismas palabras con el artículo
 vitamina-b1,tiamina,structure,,vitamin b1 y thiamine: InChIKey JZRWCGZRTZMZEH-UHFFFAOYSA-N (CHEMBL1547)
 vitamina-b2,riboflavina,structure,,vitamin b2 y riboflavin: InChIKey AUNGANRZJHBGPY-SCRDCRAPSA-N (CHEMBL1534)
 vitamina-b5,acido-pantotenico,structure,,vitamin b5 y pantothenic acid: InChIKey GHOKWGTUZJEAQD-ZETCQYMHSA-N (CHEMBL1594)

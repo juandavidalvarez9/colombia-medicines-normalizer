@@ -294,8 +294,8 @@ The chemical structures and the spelling of 81 names were read in December 2026 
 other sources of a synonym are pages that `synonyms.csv` links; nothing else is
 copied from them.
 
-20,714 of the 21,047 texts lead to one of 3,730 names. 163 of them are another
-name of an ingredient of the list, which leaves 3,567 ingredients. The 500 most
+20,714 of the 21,047 texts lead to one of 3,730 names. 223 of them are another
+name of an ingredient of the list, which leaves 3,507 ingredients. The 500 most
 used names cover 84% of the composition rows. 2,061 names come from a single text.
 
 A person who knows the regulation reviewed, on 2026-12-27, the names of the 500
@@ -360,7 +360,7 @@ registration settled it, and the text is left `unclear` when it did not.
 
 ### `synonyms.csv`
 
-163 names of the CUM that are another name of one of 128 ingredients.
+223 names of the CUM that are another name of one of 168 ingredients.
 
 | Field | Meaning |
 | --- | --- |
@@ -372,14 +372,17 @@ registration settled it, and the text is left `unclear` when it did not.
 
 The kinds of evidence, with the names that each one joins:
 
-- `structure`, 100: both names have the same InChIKey, without the salt.
+- `structure`, 113: both names have the same InChIKey, without the salt.
 - `record`, 3: ChEMBL has both names in one record.
 - `ester`, 4: the name is the ingredient with an ester, as in tenofovir disoproxil.
-- `source`, 28: a page that was read gives the two names, or the old name with the
+- `source`, 37: a page that was read gives the two names, or the old name with the
   formula of the other; the row links it.
-- `cum_text`, 19: a text of the CUM gives both names.
-- `same_words`, 3: the same words in another order.
-- `spelling`, 6: a misspelling of the other name.
+- `cum_text`, 23: a text of the CUM gives both names.
+- `product`, 4: the CUM has the same product under both names, such as WILATE.
+- `same_words`, 11: the same words in another order, or with one more or one less that
+  does not change the substance, such as "de".
+- `spelling`, 28: a misspelling of the other name. The row says what else shows it, most
+  often the ATC code of the registration.
 
 How names are joined:
 
@@ -389,14 +392,22 @@ How names are joined:
   list: tenofovir disoproxil is given in other amounts than tenofovir.
 - Vitamins A, B6, B12, D, E and K, named only by the letter, stay apart from
   retinol, piridoxina or colecalciferol, because each can be several substances.
-- Four groups that look like synonyms stay apart because nothing that was read
-  settles them: chromium chloride, hydroxyethyl starch, panthenol and dimethicone.
+- Vitamin B3 stays apart too: it can be nicotinic acid or nicotinamide.
+- Three groups that look like synonyms stay apart because nothing that was read
+  settles them: hydroxyethyl starch, panthenol and dimethicone. Chromium chloride was
+  the fourth. The texts of the CUM that give its valence say chromium (III), which is
+  what "crómico" means, so "Cloruro crómico" is joined to it.
+- Two names with the same UNII are not joined for that alone. The code says where to
+  look, and each of these joins has other evidence.
+- 40 of the 223 names are only in held-out registrations. A join does not change what
+  the rules read, and the samples below are from before these joins. A new measure of
+  the rules has to judge the `ingredient` of each text and not its `same_as`.
 - One ingredient does not mean that two medicines can replace each other.
 
-**The pairs are not reviewed.** A person went through the groups on 2026-12-29, but
+**The pairs are not reviewed.** A person went through the first 163 on 2026-12-29, but
 that reading did not pass its own control: it did not find the wrong pairs put
 there to test it. So no pair rests on it and no row is `reviewed` because of it.
-The wrong pairs are not joined.
+The wrong pairs are not joined. Nobody has reviewed the 60 joined later.
 
 ### `names.csv`
 
@@ -419,7 +430,7 @@ a good sign and not a proof. An `id` never changes, so "Tiamazol" has the `id`
 
 The FDA's code of each ingredient, its
 [UNII](https://www.fda.gov/industry/fda-data-standards-advisory-board/fdas-global-substance-registration-system):
-3,567 rows, one per ingredient that is not a synonym. 2,164 have a code, and they
+3,507 rows, one per ingredient that is not a synonym. 2,102 have a code, and they
 cover 95.9% of the composition rows of the CUM.
 
 | Field | Meaning |
@@ -442,22 +453,22 @@ by the UNII. Some pages did not open when the list was made.
 
 The kinds of evidence, from the strongest, and the rows of the CUM they cover:
 
-- `structure`, 1,323 (80.7%): the structure of the UNII gives the same InChIKey as
+- `structure`, 1,288 (80.7%): the structure of the UNII gives the same InChIKey as
   a ChEMBL substance with the name of the ingredient.
-- `fda_name`, 379 (13.3%): the FDA's page of the UNII was read and its name is the
+- `fda_name`, 353 (13.3%): the FDA's page of the UNII was read and its name is the
   ingredient's.
-- `translated_name`, 462 (1.9%): only the name matches, mostly the translated one.
+- `translated_name`, 461 (1.9%): only the name matches, mostly the translated one.
   These are the weakest.
 
-Why the other 1,403 have none:
+Why the other 1,405 have none:
 
 - `not_found`, 1,345 (2.7%): no name or structure that was tried leads to a code. Most
   are extracts, vaccines and names that say more than the substance.
-- `several`, 39 (1.3%): the name fits more than one code and nothing settles which,
-  as in vitamin B12 or chondroitin.
+- `several`, 40 (1.3%): the name fits more than one code and nothing settles which,
+  as in vitamin B12, vitamin B3 or chondroitin.
 - `not_confirmed`, 17 (0.1%): a code has a similar name, but neither its structure
   nor the FDA's page confirms it.
-- `other_substance`, 2 (0.05%): the code found is another substance's. What the source
+- `other_substance`, 3 (0.06%): the code found is another substance's. What the source
   calls diosmectite is bentonite.
 - `not_looked_up`: a new ingredient that nobody has looked up. There is none now.
 
@@ -468,20 +479,26 @@ How to read a code:
   another, is not in the file. An ingredient named by its compound, such as "Carbonato de
   calcio", has the code of that compound.
 - `parent_unii` is the relation as the source gives it, not always a base. It is the same
-  UNII in 1,919 rows. In the other 245 it can be an ion of a salt or the substance
+  UNII in 1,867 rows. In the other 235 it can be an ion of a salt or the substance
   that the body turns a prodrug into.
-- 56 codes are in more than one row, 124 rows in all. Most are misspellings and
-  names of one substance that `synonyms.csv` does not join yet, such as "Etanol"
-  and "Alcohol".
-- 175 of the codes were found by a similar spelling or another name, as in
-  "Indapamina" for indapamide, and nobody has reviewed them. Each was kept only when the structure, the FDA's page or, for the
+- Four codes are in more than one row, ten rows in all. They are not synonyms:
+  - Epoetin beta, erythropoietin alfa and erythropoietin with no form stated: the FDA
+    has one code for every epoetin, but alfa and beta are two INN, and the texts of
+    the third do not always say which one they are.
+  - Pancreatin and pancrelipase: the FDA has one code for both, and the USP asks for at
+    least 2 units of lipase per mg in one and 24 in the other.
+  - Vitamin E and alpha-tocopherol: a vitamin named only by its letter stays apart.
+  - Dimethicone, dimethylpolysiloxane and simethicone, which is explained below.
+- 132 of the codes were found by a similar spelling or another name, as in
+  "Clavulato de potasio" for potassium clavulanate, and nobody has reviewed them. Each was kept only when the structure, the FDA's page or, for the
   few whose page did not open, a public list of UNII confirmed it.
 
 Five codes are a choice, because the CUM does not say enough:
 
 - **Simethicone has the code of dimethicone**, `92RU3N3Y1O`. It is the code of its
   active component: the FDA's page lists "SIMETHICONE COMPONENT DIMETHICONE". No code of
-  simethicone itself was found. They stay two ingredients with one code.
+  simethicone itself was found. They stay apart, and so
+  does "Dimetilpolisiloxano", because the CUM writes that name for both.
 - Camphor has `5TJD82A1ET`, the synthetic one, because the FDA's page lists the plain
   name "CAMPHOR" there. The CUM does not say whether it is natural.
 - Vitamin E has the code of alpha-tocopherol, lactose the one with no form
@@ -587,10 +604,10 @@ brands are in a single registration.
 
 The list covers every registration, also the fifth of them held out to measure the
 rules. The rules still take the companies and the words of the ingredients only from
-the rest. 2,455 rows, with 2,134 brands that no other registration has, come only
+the rest. 2,444 rows, with 2,134 brands that no other registration has, come only
 from registrations held out and have `split` = `held_out`. Nobody read them to look
-for errors, except the names of the three samples below, so they come from the rules
-alone.
+for errors, except the names of the three samples below. The rules alone give the
+brand; its ingredients also follow `synonyms.csv`.
 
 A person who knows the regulation reviewed 200 rows on 2026-12-27, 190 brands: 40
 that sound like another medicine or have several sets of ingredients, and the 160
@@ -602,7 +619,7 @@ acetaminofen and another with paracetamol.
 
 ### `brands.csv`
 
-One row per brand and set of ingredients: 16,103 rows.
+One row per brand and set of ingredients: 16,090 rows.
 
 | Field | Meaning |
 | --- | --- |
@@ -644,7 +661,7 @@ review of the third sample corrected.
   as much, the one with a hyphen stays: PIRE-FEN.
 - The flags:
   - `ambiguous`: other rows have the same brand with other ingredients, so the
-    brand alone does not say what a product has. 844 brands are.
+    brand alone does not say what a product has. 831 brands are.
   - `incomplete`: an ingredient of the product could not be named, so the row
     does not have them all. 147 rows are.
 
@@ -696,12 +713,15 @@ expect from the names that a new release brings.
   one substance can have several names.
 - An isotope is part of the name: "molibdato de sodio Mo-99" is a
   radiopharmaceutical and "molibdato de sodio" a trace element.
-- Joining the synonyms took the flag `ambiguous` from 57 brands, such as DOLEX
-  NIÑOS, and 844 keep it. Some of those still have one ingredient under two names
+- Joining the synonyms took the flag `ambiguous` from 70 brands, such as DOLEX
+  NIÑOS, and 831 keep it. Some of those still have one ingredient under two names
   that are not joined, such as "vitamina-d" and "colecalciferol", or the names of a
   vaccine or a blood factor.
 - "VITAMINA A ACIDA (TRETINOINA) (ACIDO RETINOICO)" leads to vitamin A, and it is
   tretinoin.
+- "ACETATO DE ALUMINIO HIDRÓXIDO. EQUIVALENTE A ACETATO DE ALUMINIO" leads to
+  "Aluminio hidróxido", and it is an aluminium acetate. It has no UNII, and it is not
+  joined to "Hidróxido de aluminio".
 - The rules drop the numbers of a chemical name, so two substances can share a
   name. The list has "Ácido N imino diacético" for a text on mebrofenin.
 - Some brands sound like an ingredient they do not have. GABAPENTAX is

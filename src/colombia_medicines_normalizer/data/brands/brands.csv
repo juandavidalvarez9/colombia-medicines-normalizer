@@ -334,7 +334,7 @@ AGUDOL,acido-acetil-salicilico+cafeina+paracetamol,1,,held_out,,no
 AHB,aceite-de-higado-de-bacalao+colecalciferol+vitamina-a,1,,train,,no
 AHEMICOL,piperazina,1,,train,,no
 AI PROFAMILIA,estradiol+noretisterona,1,,held_out,,no
-AIMAFIX,factor-ix-de-la-coagulacion-del-plasma-humano,1,ambiguous,train,,no
+AIMAFIX,factor-ix-de-coagulacion-humano,1,ambiguous,train,,no
 AIMAFIX,factor-ix-de-la-coagulacion-del-plasma-humano-sometido-a-doble-inactivacion-viral,1,ambiguous,train,,no
 AINEDAP,naproxeno,1,,train,,no
 AINEDAP FLASH,naproxeno,1,,train,,no
@@ -587,7 +587,7 @@ ALKA-SELTZER AD,loperamida,1,,train,,no
 ALKA-SELTZER EXTREME,acido-acetil-salicilico+acido-citrico+bicarbonato-de-sodio+cafeina,1,,held_out,,no
 ALKA-SELTZER GASTRIC,hidrotalcita,1,,train,"El CUM escribe palabras pegadas, separadas o de más",no
 ALKA-SELTZER LIMA,acido-acetil-salicilico+acido-citrico+bicarbonato-de-sodio,1,,train,,no
-ALKAMENTOL,alcanfor+esencia-de-eucalipto+esencia-de-trementina+mentol+salicilato-de-metilo,1,,train,,no
+ALKAMENTOL,aceite-de-eucalipto+alcanfor+esencia-de-trementina+mentol+salicilato-de-metilo,1,,train,,no
 ALKAMINTS,carbonato-de-calcio,1,,train,,no
 ALKERAN,melfalan,2,,train,,no
 ALL FDC PLUS,acido-ascorbico+acido-folico+acido-pantotenico+alfa-tocoferol+betacaroteno+biotina+borato-de-sodio+cianocobalamina+cloruro-de-cromo+cloruro-de-potasio+colecalciferol+fitomenadiona+fosfato-dibasico-de-calcio+fumarato-ferroso+molibdato-de-sodio+nicotinamida+oxido-de-cobre+oxido-de-magnesio+oxido-de-zinc+piridoxina+retinol+riboflavina+selenato-de-sodio+sulfato-de-manganeso+tiamina+yoduro-de-potasio,1,,train,,no
@@ -1207,7 +1207,7 @@ ASPASMIL,papaverina+paracetamol,1,,train,,no
 ASPASMIL COMPOSITUM,butilbromuro-de-hioscina+paracetamol,1,,train,,no
 ASPEGIC,acido-acetil-salicilico,2,,train,,no
 ASPIRUB,acido-acetil-salicilico,1,ambiguous,train,,no
-ASPIRUB,alcanfor+oleoresina-de-capsico+salicilato-de-metilo,1,ambiguous,held_out,,no
+ASPIRUB,alcanfor+oleorresina-capsicum+salicilato-de-metilo,1,ambiguous,held_out,,no
 ASPROMIO,ipratropio,2,,train,,no
 ASTHALIN HFA,salbutamol,1,,train,,no
 ASTIGMIN,rivastigmina,3,,train,,no
@@ -1288,12 +1288,12 @@ ATROVENT HFA,ipratropio,1,,train,,no
 ATTENTHO,atomoxetina,5,,train,,no
 AUA,vitamina-a,1,,train,,no
 AUBAGIO,teriflunomida,1,,train,,no
-AUDAZ,acido-acetico-glacial+acido-lactico+acido-salicilico+resorcinol,1,,train,,no
+AUDAZ,acido-acetico+acido-lactico+acido-salicilico+resorcinol,1,,train,,no
 AUDEXA,rituximab,1,,train,,no
 AUDIFEN,acido-borico+benzocaina+fenol,1,,held_out,,no
 AUDISAN,acido-borico+benzocaina+fenol,1,ambiguous,train,,no
 AUDISAN,benzocaina,1,ambiguous,train,,no
-AUNAZ,acido-acetico-glacial+acido-lactico+acido-salicilico+resorcinol,1,,train,,no
+AUNAZ,acido-acetico+acido-lactico+acido-salicilico+resorcinol,1,,train,,no
 AURALYT,antipirina+benzocaina,2,,train,,no
 AURALYT PISCINAS,benzocaina,1,,held_out,,no
 AURASERT,sertralina,2,,train,,no
@@ -1382,7 +1382,7 @@ AZ OFTENO,azelastina,1,,train,,no
 AZACT SPAL,azacitidina,1,,train,,no
 AZACTAM,aztreonam,1,,train,,no
 AZACTICIP,azacitidina,1,,train,,no
-AZACYT,azacitadina,1,,held_out,,no
+AZACYT,azacitidina,1,,held_out,,no
 AZADUAL,azacitidina,1,,train,,no
 AZAINM,azatioprina,1,,train,,no
 AZAKEM,azatioprina,1,,train,,no
@@ -1476,8 +1476,7 @@ BACTIGRAM F,sulfametoxazol+trimetoprim,2,,train,,no
 BACTISOL,sulfametoxazol+trimetoprim,2,,train,,no
 BACTRIM,sulfametoxazol+trimetoprim,3,,train,,no
 BACTRIM F,sulfametoxazol+trimetoprim,2,,train,,no
-BACTROBAN,acido-pseudomonico,1,ambiguous,held_out,,no
-BACTROBAN,mupirocina,1,ambiguous,train,,no
+BACTROBAN,mupirocina,2,,train,,no
 BACTRODERM,clorhexidina,2,ambiguous,train,,no
 BACTRODERM,yodopovidona,3,ambiguous,train,,no
 BACTRODINE,yodopovidona,3,,train,,no
@@ -1682,7 +1681,7 @@ BERIFEN TM DISPERSIBLE,diclofenaco,1,,train,,no
 BERIGLOBINA P,inmunoglobulina-humana-normal,2,,held_out,,no
 BERINERT,inhibidor-de-la-c1-esterasahumano,1,ambiguous,held_out,,no
 BERINERT,inhibidor-de-la-estearasa-c1,1,ambiguous,held_out,,no
-BERININ P,antitrombina-iii+factor-de-coagulacion-humanoix+heparina+proteina,1,ambiguous,held_out,,no
+BERININ P,antitrombina-iii+factor-ix-de-coagulacion-humano+heparina+proteina,1,ambiguous,held_out,,no
 BERININ P,fraccion-de-plasma-humano-con-factor-ix,1,ambiguous,held_out,,no
 BERININ P,proteina,1,ambiguous,train,,no
 BERIPLAST,aprotinina+cloruro-de-calcio+factor-xiii-de-plasma-humano+fibrinogeno+trombina-humana,1,,held_out,,no
@@ -1719,7 +1718,7 @@ BETADERM T,betametasona,1,,train,,no
 BETADIP,betametasona,2,,train,,no
 BETADREN,salbutamol,2,,train,,no
 BETADUO,betametasona,2,,train,,no
-BETAFACT,factor-de-coagulacion-humana-ix,1,,train,,no
+BETAFACT,factor-ix-de-coagulacion-humano,1,,train,,no
 BETAFERON,interferon-beta-1b,1,,train,,no
 BETAFORTAN,sildenafilo,2,,train,,no
 BETAGEN,betametasona+clioquinol+gentamicina,1,,train,,no
@@ -2188,7 +2187,7 @@ BRONAS,bacilos-piocianicos+estafilococos+estreptococos+haemophilus-influenzae+mi
 BRONAX,bromfenaco,2,,train,,no
 BRONCHO VAXOM NIÑOS,lisado-bacteriano,2,,train,,no
 BRONCHO-VAXOM,lisado-bacteriano,1,,train,,no
-BRONCHODERMINE,alcanfor+esencia-de-eucalipto+guayacol+mentol,1,,train,,no
+BRONCHODERMINE,aceite-de-eucalipto+alcanfor+guayacol+mentol,1,,train,,no
 BRONCO-BINOTAL,bromhexina+guaifenesina,1,,train,,no
 BRONCOCHEM,bromhexina+guaifenesina,1,,held_out,,no
 BRONCOCHEM F,cetirizina+clenbuterol+dextrometorfano,2,,train,,no
@@ -2208,7 +2207,7 @@ BRONER,mometasona,1,,train,,no
 BRONKLAST,budesonida,4,,train,,no
 BRONQUIFENOL,bromhexina+guaifenesina,3,,train,,no
 BRONQUIOLIX,ambroxol,1,,train,,no
-BRONQUISOL,alcanfor+esencia-de-eucalipto+esencia-de-trementina+mentol+timol,1,ambiguous,train,,no
+BRONQUISOL,aceite-de-eucalipto+alcanfor+esencia-de-trementina+mentol+timol,1,ambiguous,train,,no
 BRONQUISOL,bromhexina,2,ambiguous,train,,no
 BRONQUISOL,dextrometorfano,1,ambiguous,train,,no
 BRONQUISOL FLEM,carbocisteina,2,,held_out,,no
@@ -2518,7 +2517,7 @@ CAPSIN,caspofungina,2,,train,,no
 CAPSION,yoduro-de-sodio-i-131,1,,held_out,,no
 CAPTOMED,captopril,1,,train,,no
 CAPTOPREN,captopril,2,,train,,no
-CARACOLINA,aceite-esencial-de-eucalipto+alcanfor+mentol+salicilato-de-metilo,1,,train,,no
+CARACOLINA,aceite-de-eucalipto+alcanfor+mentol+salicilato-de-metilo,1,,train,,no
 CARBAGLU,acido-carglumico,2,,train,,no
 CARBAPROF,aciclovir,2,ambiguous,train,,no
 CARBAPROF,ibuprofeno+metocarbamol,1,ambiguous,train,,no
@@ -2631,7 +2630,7 @@ CATAPRESAN,clonidina,2,,train,,no
 CATAZYM,cisaprida,1,,train,,no
 CATEVIR,entecavir,2,,train,,no
 CATHEJELL,clorhexidina+lidocaina,1,,train,,no
-CATOGEN,acido-estearico+agua-purificada+estearato-de-propilenglicol+gentamicina+miristato-de-isopropilo+polisorbato-80+propilenglicol+sorbitol,1,,train,,no
+CATOGEN,acido-estearico+agua+estearato-de-propilenglicol+gentamicina+miristato-de-isopropilo+polisorbato-80+propilenglicol+sorbitol,1,,train,,no
 CAVERJECT,alprostadil,4,,train,,no
 CAVIRTE,nintedanib,2,,train,,no
 CAXETA,capecitabina,2,,train,,no
@@ -2682,7 +2681,7 @@ CEFAXI,cefalexina,1,,train,,no
 CEFAXONA,ceftriaxona,4,,train,,no
 CEFAZIDAL-VP,cefazolina,1,,held_out,,no
 CEFAZIDELT,cefazolina,2,ambiguous,train,,no
-CEFAZIDELT,ceftazidina,1,ambiguous,held_out,,no
+CEFAZIDELT,ceftazidima,1,ambiguous,held_out,,no
 CEFDELTIME,cefepima,1,,train,,no
 CEFDIAL,cefdinir,2,,train,,no
 CEFDIN,carbidopa+entacapona+levodopa,8,,train,,yes
@@ -2830,12 +2829,11 @@ CHERAGRIP CALIENTE NOCHE,clorfenamina+fenilefrina+paracetamol,1,,train,,no
 CHERAGRIP PLUS,cafeina+cetirizina+fenilefrina+paracetamol,1,,held_out,,no
 CHIBROXIM,norfloxacina,1,,train,,no
 CHIQUIDENT,lidocaina,1,,train,,no
-CHIROCAINE,levobupicaina,1,ambiguous,held_out,,no
-CHIROCAINE,levobupivacaina,2,ambiguous,train,,no
+CHIROCAINE,levobupivacaina,3,,train,,no
 CHLOROMYCETIN,cloranfenicol,5,,train,La marca está después del principio activo,no
 CHOLBAM,acido-colico,2,,train,,no
 CHOLEBRINE,acido-iocetamico,1,,train,,no
-CHOLEDYL,alcohol+guaifenesina+oxtrifilina,1,ambiguous,held_out,,no
+CHOLEDYL,etanol+guaifenesina+oxtrifilina,1,ambiguous,held_out,,no
 CHOLEDYL,oxtrifilina,3,ambiguous,train,,no
 CHORAGON,gonadotropina-corionica-humana,1,,held_out,,no
 CHORIOMON,gonadotropina-corionica,1,,train,,no
@@ -3051,8 +3049,7 @@ CLASINA,enoxaparina,4,,train,,no
 CLAVAMOX,acido-clavulanico+amoxicilina,1,,train,,no
 CLAVIUS,acido-clavulanico+amoxicilina,1,,train,,no
 CLAVULAX,acido-clavulanico+amoxicilina,1,,held_out,,no
-CLAVULIN,acido-clavulanico+amoxicilina,6,ambiguous,train,,no
-CLAVULIN,acido-clavulanico+amoxicillin,1,ambiguous,held_out,,no
+CLAVULIN,acido-clavulanico+amoxicilina,7,,train,,no
 CLAVULIN BD,acido-clavulanico+amoxicilina,1,,train,,no
 CLAVULIN ES,acido-clavulanico+amoxicilina,1,,train,,no
 CLAVULIN JUNIOR,acido-clavulanico+amoxicilina,1,,train,,no
@@ -3245,7 +3242,7 @@ CODITUSSIL,ambroxol,2,,train,,no
 CODITUSSIL ADULTOS,bromhexina+dihidrocodeina,1,,train,,no
 CODITUSSIL PEDIATRICO,bromhexina+dihidrocodeina,1,,train,,no
 CODOX,rofecoxib,2,,train,,no
-COFAL,aceite-esencial-de-eucalipto+alcanfor+gomenol+mentol+salicilato-de-metilo,1,,held_out,,no
+COFAL,aceite-de-eucalipto+alcanfor+gomenol+mentol+salicilato-de-metilo,1,,held_out,,no
 COFAL FUERTE,mentol+salicilato-de-metilo,1,,held_out,,no
 COFALITO,alcanfor+eucalipto-aceite-esencial+gomenol+mentol,2,,train,,no
 COFINIL,bromhexina,2,,train,,no
@@ -3406,7 +3403,7 @@ CONTRAPAQUE,iohexol,1,,train,,no
 CONTRATHION,pralidoxima,1,,train,,no
 CONTROLEX,sibutramina,2,,train,,no
 CONTROLIP,atorvastatina,1,,train,,no
-CONTROLURA,agua-purificada+almidon-pregelatinizado+hipromelosa+lurasidona+manitol-pearlitol,1,ambiguous,held_out,,no
+CONTROLURA,agua+almidon-pregelatinizado+hipromelosa+lurasidona+manitol-pearlitol,1,ambiguous,held_out,,no
 CONTROLURA,lurasidona,2,ambiguous,train,,no
 CONTROVAX,apixaban,2,,train,,no
 CONTUMAX,macrogol-3350,1,,train,,no
@@ -3503,8 +3500,7 @@ COTELLIC,cobimetinib,1,,train,,no
 COUMADIN,warfarina,3,,train,,no
 COUREN,captopril,2,,train,,no
 COVERAM,amlodipino+perindopril,4,,train,,no
-COVERATRIX,amlodipino+indapamida+perindopril,4,ambiguous,train,,no
-COVERATRIX,amlodipino+indapamina+perindopril,1,ambiguous,held_out,,no
+COVERATRIX,amlodipino+indapamida+perindopril,5,,train,,no
 COVERSYL,perindopril,2,,train,,no
 COVERSYL A,perindopril,2,,train,,no
 COVID JANSSEN,adenovirus-tipo-26-que-codifica-la-proteina-sars-cov-2,1,,train,,no
@@ -3941,7 +3937,7 @@ DERMODINA,acetato-de-calcio+sulfato-de-aluminio,1,ambiguous,train,,no
 DERMODINA,burrow,1,ambiguous,train,,no
 DERMOFIX,acido-borico+clotrimazol,1,ambiguous,train,,no
 DERMOFIX,clotrimazol,1,ambiguous,train,,no
-DERMOFRESC NF,acido-acetico-glacial+sulfato-de-aluminio,1,,train,,no
+DERMOFRESC NF,acido-acetico+sulfato-de-aluminio,1,,train,,no
 DERMOPLATA,sulfadiazina-de-plata,1,,train,,no
 DERMOPROCT,crotamiton,1,,train,,no
 DERMOQUINONA,hidroquinona,1,,train,,no
@@ -4351,7 +4347,7 @@ DIZOL,sulfacetamida,1,,train,,no
 DIZPACIL,fluoxetina,2,,train,,no
 DNAF,apixaban,2,,train,,no
 DNOCLAST,denosumab,1,,train,,no
-DOBERBAC,lactobacillus-acidophillus,1,,held_out,,no
+DOBERBAC,lactobacillus-acidophilus,1,,held_out,,no
 DOBICINA,doxorubicina,1,,held_out,,no
 DOBLE,carbonato-de-calcio,1,,train,,no
 DOBRICON,azitromicina,1,,train,,no
@@ -4445,7 +4441,7 @@ DOLOCODONA,hidrocodona+ibuprofeno,1,,train,,no
 DOLOEZ,paracetamol,1,,held_out,,no
 DOLOFEN,paracetamol,4,,train,,no
 DOLOFEN A,cafeina+naproxeno+paracetamol,1,,train,,no
-DOLOFEN AT,agua-purificada+gelatina+glicerol+ketoprofeno+polietilenglicol-400+povidona,1,,train,,no
+DOLOFEN AT,agua+gelatina+glicerol+ketoprofeno+polietilenglicol-400+povidona,1,,train,,no
 DOLOFEN FORTE,cafeina+paracetamol,1,,train,,no
 DOLOFEN GRIPA,clorfenamina+fenilefrina+paracetamol,1,,train,,no
 DOLOFEN SLEEP,difenhidramina+paracetamol,1,,train,,no
@@ -5153,7 +5149,7 @@ ESCLARA,acido-salicilico+azufre,1,,train,,no
 ESCOMED,lindano,1,,train,,no
 ESCOTIN B,oxido-de-zinc,1,,train,,no
 ESCOTIN B300,trimebutina,1,,train,,no
-ESCOVAR,aceite-esencial-de-eucalipto+alcanfor+mentol+salicilato-de-metilo,1,ambiguous,train,,no
+ESCOVAR,aceite-de-eucalipto+alcanfor+mentol+salicilato-de-metilo,1,ambiguous,train,,no
 ESCOVAR,neomicina,1,ambiguous,train,,no
 ESGRINIL,pirfenidona,2,,train,,no
 ESIO,esomeprazol,2,,train,,no
@@ -5245,7 +5241,7 @@ ETIDOXINA,doxiciclina,2,,train,,no
 ETIMICOL,ezetimiba,1,,train,,no
 ETITAM,levetiracetam,2,,train,,no
 ETOART,etoricoxib,1,,train,,no
-ETOLEX,acesulfame+acido-citrico+agua-purificada+ambroxol+azul-no-1+clenbuterol+glucosa-liquida+polisorbato-20+propilenglicol+sorbato-de-potasio+sucralosa,1,ambiguous,train,,no
+ETOLEX,acesulfame+acido-citrico+agua+ambroxol+azul-no-1+clenbuterol+glucosa-liquida+polisorbato-20+propilenglicol+sorbato-de-potasio+sucralosa,1,ambiguous,train,,no
 ETOLEX,ambroxol+clenbuterol,1,ambiguous,train,,no
 ETONIC,amorolfina,1,,train,,no
 ETOPAN GI,mosaprida,2,,train,,no
@@ -5428,7 +5424,7 @@ EZOLE,esomeprazol,2,,train,,no
 EZOLIN,zopiclona,1,,train,,no
 EZOLIUM,esomeprazol,3,,train,,no
 F FERRERO,acido-ascorbico+ergocalciferol+fosfato-dibasico-de-calcio+nicotinamida+riboflavina+tiamina+vitamina-a+vitamina-b6,1,,train,,no
-F-VIT,acido-ascorbico+acido-citrico+agua-purificada+colecalciferol+nicotinamida+sacarosa+tiamina+vitamina-a+vitamina-b6,1,,train,,no
+F-VIT,acido-ascorbico+acido-citrico+agua+colecalciferol+nicotinamida+sacarosa+tiamina+vitamina-a+vitamina-b6,1,,train,,no
 FABRAZYME,agalsidasa-beta,2,,train,,no
 FACENTIN,ciproterona+etinilestradiol,1,,train,,no
 FACENTIN MINI,ciproterona+etinilestradiol,1,,train,,no
@@ -5534,8 +5530,7 @@ FELDENE FLASH,piroxicam,1,,train,,no
 FELIDIAR,furazolidona,1,,held_out,,no
 FELMODIN NP,piroxicam,1,,train,,no
 FELONEX,acido-micofenolico,2,,train,,no
-FEM,estradiol,1,ambiguous,held_out,,no
-FEM,estrdiol,1,ambiguous,held_out,,no
+FEM,estradiol,2,,held_out,,no
 FEM COMBI,estradiol+levonorgestrel,1,,train,,no
 FEMARA,letrozol,1,,train,,no
 FEMAVEN,flavonoides+fraccion-flavonoica,1,ambiguous,train,,no
@@ -5645,9 +5640,9 @@ FERROF,acido-folico+citrato-amoniacal-de-hierro,1,,train,,no
 FERROFOL,acido-ascorbico+acido-folico+sulfato-ferroso,1,ambiguous,train,,no
 FERROFOL,acido-folico+sulfato-ferroso,1,ambiguous,train,,no
 FERROFOSFAN,nicotinamida+piridoxina+riboflavina+sulfato-ferroso+tiamina,2,,train,,no
-FERROFULL,sacarato-ferrico,1,,train,,no
+FERROFULL,hierro-sacarosa,1,,train,,no
 FERROIN,dextrano+hierro,1,,train,,no
-FERROKIDS,sacarato-ferrico,1,,held_out,,no
+FERROKIDS,hierro-sacarosa,1,,held_out,,no
 FERROMED,acido-ascorbico+acido-folico+fumarato-ferroso,1,,train,,no
 FERROMEL,acido-ascorbico+nicotinamida+piridoxina+riboflavina+sulfato-ferroso+tiamina,1,,train,,no
 FERROPER,complejo-de-hierro-sorbitol-y-acido-citrico-estabilizado-con-dextrina,1,,train,,no
@@ -6141,7 +6136,7 @@ FRICSOL,mentol+salicilato-de-metilo,2,,train,,no
 FRIDALIT,hidrocortisona,1,,held_out,,no
 FRIOTAN,clorfenamina+dextrometorfano+salbutamol,1,ambiguous,train,,no
 FRIOTAN,cloruro-de-sodio,1,ambiguous,train,,no
-FRIXODOL,acido-salicilico+alcanfor+esencia-de-eucalipto+mentol+salicilato-de-metilo,1,,train,,no
+FRIXODOL,aceite-de-eucalipto+acido-salicilico+alcanfor+mentol+salicilato-de-metilo,1,,train,,no
 FROBEN,flurbiprofeno,1,ambiguous,held_out,,no
 FROBEN,meloxicam,2,ambiguous,train,,no
 FROTAGEN,betametasona+clotrimazol,2,,train,,no
@@ -6714,7 +6709,7 @@ GOGAZ,simeticona,1,,held_out,,no
 GOIBI PLUS,butoxido-de-piperonilo+permetrina,2,,train,,no
 GOJO ANTIMICROBIAL FOAM HANDWASH,clorhexidina,1,,train,El nombre sigue con palabras que describen el producto,no
 GOLDEMC PLUS,condroitina+glucosamina,1,,train,,no
-GONADIN,gonadotrofina-corionica-humana,2,,train,,no
+GONADIN,gonadotropina-corionica-humana,2,,train,,no
 GONAGAM HCG HP,gonadotropina-corionica-humana,1,,train,,no
 GONAGAM HMG,gonadotropina-menopausica-humana,1,,train,,no
 GONAGAM-FSH,urofolitropina-humana,1,,held_out,,no
@@ -6806,7 +6801,7 @@ GUAYAPROFF,guaifenesina,1,,held_out,,no
 GUAYATUSIN,guaifenesina,1,,train,,no
 GUAYDEX,dextrometorfano+guaifenesina,1,,train,,no
 GUCAROL,piperacilina+tazobactam,1,,train,,no
-GUNEVAX,virus-de-la-rubeola,1,,held_out,,no
+GUNEVAX,virus-de-rubeola,1,,held_out,,no
 GUSTO-CITO,aspartame,1,,held_out,,no
 GUSTOLAC,b-galactosidasa,1,,train,,no
 GUVEIN,hierro-sacarosa,1,,held_out,,no
@@ -6861,13 +6856,13 @@ H-PHAMONEX,pirantel,1,,train,,no
 H-VISOD,dexametasona+hipromelosa+neomicina,1,,train,,no
 HAEMACCEL,cloruro-de-calcio+cloruro-de-potasio+cloruro-de-sodio+poligelina,1,ambiguous,train,,no
 HAEMACCEL,poligelina,1,ambiguous,train,,no
-HAEMATE P,factor-de-von-willebrand-humano+factor-viii-de-coagulacion-humano,1,ambiguous,train,,no
-HAEMATE P,factor-humano-de-coagulacion-viii+factor-humano-von-willebrand,1,ambiguous,train,,no
-HAEMATE P1000,factor-de-coagulacion-humano-viii+factor-humano-von-willebrand,1,,train,,no
+HAEMATE P,factor-humano-de-coagulacion-viii+factor-von-willebrand,1,ambiguous,train,,no
+HAEMATE P,factor-viii-de-coagulacion-humano+factor-von-willebrand,1,ambiguous,train,,no
+HAEMATE P1000,factor-de-coagulacion-humano-viii+factor-von-willebrand,1,,train,,no
 HAEMOCOMPLETTAN P,fibrinogeno-humano,1,,held_out,,no
 HAEMOCTIN SDH,factor-de-coagulacion-de-sangre-humana-viii,1,ambiguous,train,,no
 HAEMOCTIN SDH,factor-viii-de-coagulacion-humano,2,ambiguous,train,,no
-HAEMONINE,factor-humano-de-coagulacion-ix,3,,train,,no
+HAEMONINE,factor-ix-de-coagulacion-humano,3,,train,,no
 HAEMOPRESSIN,terlipresina,1,,train,,no
 HAGANALL,benzalconio,2,,held_out,,no
 HAIR FORMULA,acido-folico+acido-nicotinico+acido-pantotenico+biotina+fumarato-ferroso+gluconato-de-manganeso+gluconato-de-zinc+sulfato-de-cobre+vitamina-b12+yoduro-de-potasio,1,,train,,no
@@ -6900,7 +6895,7 @@ HAVRIX,hav-antigeno-720-unidadeselisa,1,ambiguous,held_out,,no
 HAVRIX,virus-de-la-hepatitis-a,1,ambiguous,train,,no
 HAVRIX JUNIOR,antigeno-del-virus-de-la-hepatitis-a,1,,held_out,,no
 HAZMALAR,beclometasona+salbutamol,1,,train,,no
-HC,acido-citrico+acido-clorhidrico+agua-purificada+cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio,1,ambiguous,held_out,,no
+HC,acido-citrico+acido-clorhidrico+agua+cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio,1,ambiguous,held_out,,no
 HC,cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio,1,ambiguous,train,,no
 HC,cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio,2,incomplete,train,,no
 HCQS,hidroxicloroquina,2,,train,,no
@@ -6913,7 +6908,7 @@ HEBERITRO,eritropoyetina,1,,held_out,,no
 HEBERMIN,factor-de-crecimiento-epidermico-humano-recombinante-fce-hum-rec+sulfadiazina-de-plata,1,ambiguous,train,,no
 HEBERMIN,factor-de-crecimiento-epidermico-humano-recombinante-fce-rec+sulfadiazina-de-plata,1,ambiguous,train,,no
 HEBERON,interferon-alfa-2b,4,,train,,no
-HEBERPENTA,anatoxina-difterica+anatoxina-tetanica+antigeno-de-superficie-adn-recombinante-del-vhb+bordetella-pertussis-inactivada+vial-quimi-hib-prp-t-conjugado,1,,train,,no
+HEBERPENTA,anatoxina-difterica+antigeno-de-superficie-adn-recombinante-del-vhb+bordetella-pertussis-inactivada+toxoide-tetanico+vial-quimi-hib-prp-t-conjugado,1,,train,,no
 HEBERVITAL,filgrastim-factor-estimulador-de-colonias-de-granulocitos-g-csf,1,,train,,no
 HECTOROL,doxercalciferol,2,,train,,no
 HEDERTON,extracto-seco-de-hedera-helix,1,,train,,no
@@ -7147,9 +7142,9 @@ HITALKE,metocarbamol+paracetamol,1,,train,,no
 HITRAMSR,tramadol,1,,train,,no
 HIVATAX,atazanavir,3,,train,,no
 HIZENTRA,inmunoglobulina-humana-normal,3,,train,,no
-HM,acido-acetico-glacial+cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio+glucosa,1,,train,,no
+HM,acido-acetico+cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio+glucosa,1,,train,,no
 HOGEL,clopidogrel,1,,held_out,,no
-HOLIGOVIT,acido-ascorbico+acido-folico+acido-pantotenico+acido-selenioso+biotina+borato-de-sodio+cianocobalamina+cloruro-cromico+cloruro-de-potasio+colecalciferol+fumarato-ferroso+molibdato-de-amonio+nicotinamida+oxido-de-magnesio+oxido-de-zinc+piridoxina+riboflavina+sulfato-de-cobre+sulfato-de-manganeso+sulfato-dibasico-de-calcio+tiamina+vitamina-a+vitamina-e,1,ambiguous,held_out,,no
+HOLIGOVIT,acido-ascorbico+acido-folico+acido-pantotenico+acido-selenioso+biotina+borato-de-sodio+cianocobalamina+cloruro-de-cromo+cloruro-de-potasio+colecalciferol+fumarato-ferroso+molibdato-de-amonio+nicotinamida+oxido-de-magnesio+oxido-de-zinc+piridoxina+riboflavina+sulfato-de-cobre+sulfato-de-manganeso+sulfato-dibasico-de-calcio+tiamina+vitamina-a+vitamina-e,1,ambiguous,held_out,,no
 HOLIGOVIT,acido-ascorbico+acido-folico+biotina+cianocobalamina+fosfato-de-calcio+nicotinamida+piridoxina+riboflavina+sulfato-de-magnesio+sulfato-ferroso+tiamina+vitamina-a+vitamina-d+vitamina-e+yoduro-de-potasio,1,ambiguous,train,,no
 HOLMES,olmesartan,2,,held_out,,no
 HOLMES ANLO,amlodipino+olmesartan,3,,train,,no
@@ -7472,7 +7467,7 @@ INFLEDOL,cafeina+ibuprofeno,1,,held_out,,no
 INFLEXAL,virus-de-la-influenza-a+virus-de-la-influenza-a-new-jersey+virus-de-la-influenza-b,1,,train,,no
 INFLEXAL V,cadadosis,1,,held_out,,no
 INFLIX,infliximab,1,,train,,no
-INFLORAN,bifidobacterium-infantis-viv+lactobacillus-acidophilusviv,1,,held_out,,no
+INFLORAN,bifidobacterium-infantis-viv+lactobacillus-acidophilus,1,,held_out,,no
 INFLUVAC,neuraminidasa+virus-de-la-influenza-a+virus-de-la-influenza-b,1,ambiguous,train,,no
 INFLUVAC,virus-de-la-influenza-a+virus-de-la-influenza-b,1,ambiguous,train,,no
 INFLUVAC TRI,virus-de-la-influenza-a+virus-de-la-influenza-b,1,,train,,no
@@ -7528,15 +7523,14 @@ INSTACALM,nistatina+oxido-de-zinc,1,,train,,no
 INSTAMOVE,condroitina+glucosamina+metilsulfonilmetano,1,,train,,no
 INSTILLAGEL,clorhexidina+lidocaina,1,,held_out,,no
 INSUCAR,captopril,2,,train,,no
-INSUGEN,insulina-humana-recombinante,1,,held_out,,no
+INSUGEN,insulina-humana,1,,held_out,,no
 INSUGEN R,insulina-humana,1,,train,,no
 INSUGEN-N,insulina-humana,1,,held_out,,no
 INSULEX N,insulina-humana-isofana,1,,train,,no
 INSULEX R100,insulina-humana-dna-r,1,,train,,no
 INSUMAN COMB N,insulina-humana,2,,train,,no
 INSUMAN INFUSAT,insulina-humana,2,,train,,no
-INSUMAN N,insulina-humana,2,ambiguous,train,,no
-INSUMAN N,insulina-humana-recombinante,1,ambiguous,train,,no
+INSUMAN N,insulina-humana,3,,train,,no
 INSUMAN R,insulina-humana,3,,train,,no
 INSUMIN,pioglitazona,1,,train,,no
 INTAL,acido-cromoglicico,1,,train,,no
@@ -7728,7 +7722,7 @@ IVERCOVEX,ivermectina,2,,train,,no
 IVERGOT,ivermectina,2,,train,,no
 IVERNOVUM,ivermectina,1,,train,,no
 IVERTREL,ivermectina,1,,train,,no
-IVHEBEX,inmunoglobulina-humana-de-la-hepatitis-b,1,,held_out,,no
+IVHEBEX,inmunoglobulina-hepatitis-b,1,,held_out,,no
 IXEL,milnacipran,2,,train,,no
 IXEMPRA,ixabepilona,4,,train,,no
 IXIMAB,rituximab,1,,held_out,,no
@@ -7830,7 +7824,7 @@ KAMILLOSAN,extracto-seco-de-flores-de-manzanilla+levomenol,1,ambiguous,held_out,
 KANDIX-V,clindamicina+clotrimazol,1,,train,,no
 KANJINTI,trastuzumab,2,,train,,no
 KANUMA,sebelipasa-alfa,1,,held_out,,no
-KAOPECTATE,acido-citrico+acido-sorbico+agua-purificada+bentonita+caolin+esencia-de-vainilla-y-menta+metil-parabeno+pectina+sacarosa,1,ambiguous,train,,no
+KAOPECTATE,acido-citrico+acido-sorbico+agua+bentonita+caolin+esencia-de-vainilla-y-menta+metil-parabeno+pectina+sacarosa,1,ambiguous,train,,no
 KAOPECTATE,caolin+pectina,1,ambiguous,train,,no
 KAOXITURA,caolin+pectina,1,,train,,no
 KAPIROX,piroxicam,1,ambiguous,train,,no
@@ -7906,8 +7900,7 @@ KETIAN,lansoprazol,1,ambiguous,train,,no
 KETIAN,quetiapina,5,ambiguous,train,,no
 KETIAN XR,quetiapina,9,,train,,yes
 KETIMIC,ketoconazol,1,,held_out,,no
-KETOBIFAN,ketoconazol,3,ambiguous,train,,no
-KETOBIFAN,ketonazol,1,ambiguous,held_out,,no
+KETOBIFAN,ketoconazol,4,,train,,no
 KETOBRON,ketotifeno,3,,train,,no
 KETODERM,ketoconazol,1,,train,,no
 KETODROL,ketorolaco,1,,train,,no
@@ -7926,7 +7919,7 @@ KETOPICELL,minoxidil,1,,train,,no
 KETOPROL,ketoconazol,1,,held_out,,no
 KETOPROST,ketoprofeno,1,,train,,no
 KETORENAL,alfa-ceto-fenilalanina+alfa-ceto-leucina+alfa-ceto-valina+d-l-alfa-ceto-isoleucina+d-l-alfa-hidroximetionina+histidina+lisina+tirosina+treonina+triptofano,1,,train,,no
-KETOSTERIL,2-hidroxi-4-metiltio-butirato-de-calcio+2-oxo-3-fenilpropionato-de-calcico+3-metil-2-oxobutarato-de-calcio+3-metil-2-oxovalerato+4-metil-2-oxovalerato+histidina+lisina+tirosina+treonina+triptofano,1,,train,,no
+KETOSTERIL,2-hidroxi-4-metiltio-butirato-de-calcio+2-oxo-3-fenilpropionato-de-calcico+3-metil-2-oxobutirato-de-calcio+3-metil-2-oxovalerato+4-metil-2-oxovalerato+histidina+lisina+tirosina+treonina+triptofano,1,,train,,no
 KETOSYN,ketoconazol,1,,train,,no
 KETRAX,levamisol,2,,train,,no
 KETRON,ketorolaco,4,,train,,no
@@ -8003,7 +7996,7 @@ KOBIL,extracto-de-ginkgo-biloba,1,,train,,no
 KOBIL E,alfa-tocoferol+extracto-de-ginkgo-biloba,1,,train,,no
 KOBIL EMS,alfa-tocoferol+extracto-de-ginkgo-biloba+levadura-con-selenio+sulfato-de-magnesio,1,,train,,no
 KOGENATE FS,factor-antihemofilico-formulada-con-sucrosa,1,ambiguous,train,,no
-KOGENATE FS,factor-antihemofilico-recombinante,2,ambiguous,train,,no
+KOGENATE FS,factor-viii-recombinante,2,ambiguous,train,,no
 KOIDE,betametasona,1,,held_out,,no
 KOLA,acido-ascorbico+acido-folico+acido-pantotenico+calcio+cianocobalamina+colecalciferol+nicotinamida+piridoxina+riboflavina+tiamina+vitamina-a+vitamina-e,1,ambiguous,train,,no
 KOLA,acido-ascorbico+acido-folico+acido-pantotenico+cianocobalamina+citrato-de-calcio+colecalciferol+fosfato-de-hierro+nicotinamida+piridoxina+riboflavina+tiamina+vitamina-a+vitamina-e,1,ambiguous,held_out,,no
@@ -8216,7 +8209,7 @@ LASS,glicerol,3,,train,,no
 LASSAR,oxido-de-zinc,1,,train,,no
 LASSAR AVT,oxido-de-zinc,2,,train,,no
 LASSCOLON,bicarbonato-de-sodio+cloruro-de-potasio+cloruro-de-sodio+macrogol-3350,1,,train,,no
-LASSER RUB,aceite-esencial-de-eucalipto+mentol+trementina,1,ambiguous,train,,no
+LASSER RUB,aceite-de-eucalipto+mentol+trementina,1,ambiguous,train,,no
 LASSER RUB,alcanfor+mentol,1,ambiguous,train,,no
 LASSINC,oxido-de-zinc,1,,held_out,,no
 LASSPEG,macrogol-3350,1,,train,,no
@@ -8281,7 +8274,7 @@ LEGRIP DIA,fenilefrina+paracetamol,1,,train,,no
 LEGRIP NOCHE,clorfenamina+fenilefrina+paracetamol,1,,train,,no
 LEGRIP PLUS,cetirizina+fenilefrina+ibuprofeno,1,,train,,no
 LEKARNA,pemetrexed,2,,train,,no
-LEKGRAF,meglumina-diatrizoato,1,,held_out,,no
+LEKGRAF,amidotrizoato-de-meglumina,1,,held_out,,no
 LEMATIN,imatinib,4,,train,,no
 LEMBLASTINE,vinblastina,1,,train,,no
 LEMERON,interferon-alfa-2b,2,,train,,no
@@ -8454,7 +8447,7 @@ LILCARLIL,carboplatino,3,,train,,no
 LILDOCEX,docetaxel,2,,train,,no
 LILPACLI,paclitaxel,3,,train,,no
 LIMDISC,estradiol,1,,train,,no
-LIMENTOL,alcanfor+esencia-de-eucalipto+esencia-de-trementina+mentol+salicilato-de-metilo,1,,train,,no
+LIMENTOL,aceite-de-eucalipto+alcanfor+esencia-de-trementina+mentol+salicilato-de-metilo,1,,train,,no
 LIMIAR,pregabalina,2,,train,,no
 LIMICORT,hidrocortisona,3,,train,,no
 LIMIN,ibuprofeno,1,,train,,no
@@ -8522,7 +8515,7 @@ LIPOBIL,extracto-fluido-de-bilis-de-buey+extracto-fluido-de-boldo+extracto-fluid
 LIPOBIL,extracto-fluido-de-boldo+extracto-fluido-de-cascara-sagrada+extracto-fluido-de-ruibarbo+sulfato-de-magnesio,1,ambiguous,train,,no
 LIPODOX SUN,doxorubicina-liposomal-pegilada,1,,train,,no
 LIPOFUNDIN,aceite-de-soya,2,,train,,no
-LIPOFUNDIN MCT,aceite-de-soya+trigliceridos-de-cadena-media-mct,1,,held_out,,no
+LIPOFUNDIN MCT,aceite-de-soya+trigliceridos-de-cadena-media,1,,held_out,,no
 LIPOGRAS,orlistat,2,,train,,no
 LIPOMEGA,acidos-omega-3-etil-ester+atorvastatina,2,,train,,no
 LIPONTAL,acido-fenofibrico,1,,train,,no
@@ -9355,7 +9348,7 @@ MILTEX,miltefosina,1,,train,,no
 MILUNID,nistatina+oxido-de-zinc,1,,train,,no
 MILVANE,etinilestradiol+gestodeno,1,,train,,no
 MILVANE CD,etinilestradiol+gestodeno,1,,train,,no
-MILVIT,acido-ascorbico+acido-pantotenico+biotina+cloruro-cromico+cloruro-de-magnesio+cloruro-de-manganeso+colecalciferol+fluoruro-de-sodio+fosfato-dibasico-de-calcio+gluconato-de-zinc+gluconato-ferroso+lactato-de-calcio+molibdato-de-sodio+nicotinamida+riboflavina+selenato-de-sodio+sulfato-de-cobre+tiamina+vitamina-a+vitamina-b12+vitamina-b6+vitamina-e+yoduro-de-potasio,1,,train,,no
+MILVIT,acido-ascorbico+acido-pantotenico+biotina+cloruro-de-cromo+cloruro-de-magnesio+cloruro-de-manganeso+colecalciferol+fluoruro-de-sodio+fosfato-dibasico-de-calcio+gluconato-de-zinc+gluconato-ferroso+lactato-de-calcio+molibdato-de-sodio+nicotinamida+riboflavina+selenato-de-sodio+sulfato-de-cobre+tiamina+vitamina-a+vitamina-b12+vitamina-b6+vitamina-e+yoduro-de-potasio,1,,train,,no
 MIMPARA,cinacalcet,3,,train,,no
 MIMPEL,cinacalcet,3,,train,,no
 MINART,candesartan,3,,train,,no
@@ -9600,7 +9593,7 @@ MUCOFLUID,mesna,1,,train,,no
 MUCOLATOR,acetilcisteina,1,,held_out,,no
 MUCOLID,acetilcisteina,3,,train,,no
 MUCOLID F,acetilcisteina,1,,train,,no
-MUCOLISIL,l-carbocisteina,1,,held_out,,no
+MUCOLISIL,carbocisteina,1,,held_out,,no
 MUCOMED TOS,bromhexina+guaifenesina,1,,train,,no
 MUCOSINA,carbocisteina,4,,train,,no
 MUCOSOLVAN,ambroxol,8,,train,,yes
@@ -9798,7 +9791,7 @@ NASODREN,clorfenamina+fenilpropanolamina+paracetamol,1,,train,,no
 NASOFREE,fexofenadina,2,,train,,no
 NASONEX,mometasona,1,,train,,no
 NASOPHIS,cloruro-de-sodio,1,,train,,no
-NASORYL,agua-purificada+benzalconio+cloruro-de-sodio+fosfato-de-sodio+propilenglicol,1,,held_out,,no
+NASORYL,agua+benzalconio+cloruro-de-sodio+fosfato-de-sodio+propilenglicol,1,,held_out,,no
 NASTINA,lovastatina,1,,train,,no
 NASTIZOL EXPECTORANTE,bromhexina,1,,train,,no
 NAT D,colecalciferol,1,,train,,no
@@ -10090,7 +10083,7 @@ NILTIB,nilotinib,2,,train,,no
 NILVACOR,nivadipina,1,,train,,no
 NIMASBX,clotrimazol,1,,train,,no
 NIMBIUM,cisatracurio,2,,train,,no
-NIMBIUM F,cistracurio,1,,held_out,,no
+NIMBIUM F,cisatracurio,1,,held_out,,no
 NIMECIDE,nimesulida,2,,train,,no
 NIMEDON,nimesulida,2,,train,,no
 NIMEFLEX,nimesulida,2,,train,,no
@@ -10415,7 +10408,7 @@ NUEVID,colecalciferol,3,,train,,no
 NUFIL SAFE,factor-estimulante-de-colonias-de-granulocitos-rh-filgrastim,1,,train,,no
 NUGASVID,alginato-de-sodio+simeticona,1,,train,,no
 NUGEL HIDROGEL,alginato-de-sodio,1,,train,,no
-NULANZA,cloruro-cromico+cloruro-de-cobre+cloruro-de-manganeso+cloruro-de-zinc+cloruro-ferrico+fluoruro-de-sodio+molibdato-de-sodio+selenito-de-sodio+yoduro-de-potasio,1,,train,,no
+NULANZA,cloruro-de-cobre+cloruro-de-cromo+cloruro-de-manganeso+cloruro-de-zinc+cloruro-ferrico+fluoruro-de-sodio+molibdato-de-sodio+selenito-de-sodio+yoduro-de-potasio,1,,train,,no
 NULOJIX,belatacept,1,,train,,no
 NULOX SPEEDITABS,meloxicam,2,,train,,no
 NULYTELY,bicarbonato-de-sodio+cloruro-de-potasio+cloruro-de-sodio+macrogol-3350,1,,held_out,,no
@@ -10838,7 +10831,7 @@ ORANVITAL,acido-ascorbico,1,,train,,no
 ORAVAX,clorpromazina,1,,held_out,,no
 ORAXOL,sulfametoxazol+trimetoprim,1,,train,,no
 ORAZIT,azitromicina,2,,train,,no
-ORAZOLE,agua-purificada+omeprazol,1,ambiguous,train,,no
+ORAZOLE,agua+omeprazol,1,ambiguous,train,,no
 ORAZOLE,omeprazol,5,ambiguous,train,,no
 ORBALANS,orlistat,1,,train,,no
 ORBEREC,nimodipino,2,,train,,no
@@ -10930,7 +10923,7 @@ OSTEOCIS,oxidronato-de-sodio,2,,train,,no
 OSTEOCITIN,calcitonina-de-salmon,1,,train,,no
 OSTEOCITON,calcitonina-de-salmon,2,,train,,no
 OSTEOCLAX,acido-risedronico,1,ambiguous,train,,no
-OSTEOCLAX,raloxifenol,1,ambiguous,held_out,,no
+OSTEOCLAX,raloxifeno,1,ambiguous,held_out,,no
 OSTEODUR,acido-alendronico+colecalciferol,1,,train,,no
 OSTEOFLAVONA,ipriflavona,2,,train,,no
 OSTEOFOS,acido-alendronico,1,,held_out,,no
@@ -10970,8 +10963,7 @@ OTOSEC HC,ciprofloxacina+hidrocortisona,1,,train,,no
 OTOTRISOL,antipirina+benzocaina,1,,train,,no
 OTRIVINA,xilometazolina,2,,train,,no
 OTROZOL,metronidazol,1,,train,,no
-OUTDOL,aceite-de-eucalipto+alcanfor+mentol+salicilato-de-metilo,1,ambiguous,train,,no
-OUTDOL,aceite-esencial-de-eucalipto+alcanfor+mentol+salicilato-de-metilo,1,ambiguous,train,,no
+OUTDOL,aceite-de-eucalipto+alcanfor+mentol+salicilato-de-metilo,2,,train,,no
 OUTFAT Z,pectina+psyllium+quitina+salvado-de-trigo,1,,train,,no
 OUTGRIP,cafeina+cetirizina+fenilefrina+paracetamol,1,,held_out,,no
 OUTPION,permetrina,1,,held_out,,no
@@ -11290,8 +11282,7 @@ PEMGEM,pemetrexed,1,,train,,no
 PEMINTAS,pemetrexed,1,,train,,no
 PEMIREX,pemetrexed,1,,train,,no
 PEN,fenoximetilpenicilina,2,,held_out,,no
-PEN VEE K,fenoximetilpenicilina,5,ambiguous,train,,no
-PEN VEE K,fenoximetilpeniclina,1,ambiguous,held_out,,no
+PEN VEE K,fenoximetilpenicilina,6,,train,,no
 PEN-NIL,cefuroxima,1,,train,,no
 PENALGIN,nimesulida,2,,train,,no
 PENALGYN,nimesulida,1,,held_out,,no
@@ -11311,8 +11302,7 @@ PENIVACS,sulfametoxazol+trimetoprim,1,,train,,no
 PENIVACS F,sulfametoxazol+trimetoprim,1,,held_out,,no
 PENTACALCIO,fosfato-de-calcio+gluconato-de-calcio+lactato-de-calcio,1,,train,,no
 PENTACARINAT,pentamidina,1,,train,,no
-PENTACIS,pentetato-trisodico-de-calcio,1,ambiguous,train,,no
-PENTACIS,pentetato-trisodico-y-calcico,1,ambiguous,held_out,,no
+PENTACIS,pentetato-trisodico-de-calcio,2,,train,,no
 PENTAFERR,,1,incomplete,held_out,,no
 PENTAGLOBIN,inmunoglobulina+inmunoglobulina-g+inmunoglobulina-humana+inmunoglobulina-m,4,,train,,no
 PENTASA,mesalazina,6,,train,,no
@@ -11413,7 +11403,7 @@ PHARMATON VITALITY,acido-ascorbico+acido-folico+alfa-tocoferol+biotina+calcio+ci
 PHARMATON VITALITY,acido-ascorbico+acido-folico+alfa-tocoferol+biotina+cianocobalamina+colecalciferol+fosfato-dibasico-de-calcio+lecitina+nicotinamida+piridoxina+riboflavina+selenato-de-sodio+sulfato-de-cobre+sulfato-de-magnesio+sulfato-de-manganeso+sulfato-de-zinc+sulfato-ferroso+tiamina+vitamina-a,1,ambiguous,train,,no
 PHARMATON VITALITY,acido-ascorbico+acido-folico+betacaroteno+biotina+carbonato-de-calcio+cianocobalamina+colecalciferol+nicotinamida+oxido-de-magnesio+piridoxina+riboflavina+selenito-de-sodio+sulfato-de-cobre+sulfato-de-zinc+sulfato-ferroso+tiamina+vitamina-e,1,ambiguous,train,,no
 PHARMOKX,cafeina+ibuprofeno,1,ambiguous,train,,no
-PHARMOKX,calciriol,1,ambiguous,held_out,,no
+PHARMOKX,calcitriol,1,ambiguous,held_out,,no
 PHEBURANE,fenilbutirato-de-sodio,1,,train,,no
 PHELINUN,melfalan,2,,train,,no
 PHENASEN,trioxido-de-arsenico,1,,held_out,,no
@@ -11569,7 +11559,7 @@ PLITICAN,alizaprida,3,,train,,no
 PLURAVIT HOMBRE,acido-ascorbico+acido-estearico+acido-folico+acido-pantotenico+cianocobalamina+gluconato-de-cobre+nicotinamida+piridoxina+shellac+sulfato-de-zinc+tiamina+vitamina-e,1,incomplete,held_out,,no
 PLURAVIT JUNIOR,acido-ascorbico+acido-folico+acido-pantotenico+alfa-tocoferol+betacaroteno+biotina+carbonato-de-calcio+cianocobalamina+cromo-amino-acido-quelato+ergocalciferol+fosfato-de-calcio+fumarato-ferroso+gluconato-de-cobre+molibdeno-aminoacido-quelato+nicotinamida+oxido-de-magnesio+piridoxina+riboflavina+sulfato-de-manganeso+sulfato-de-zinc+tiamina+vitamina-a+vitamina-k+yoduro-de-potasio,1,,train,,no
 PLURAVIT MATERNO,acido-ascorbico+betacaroteno+carbonato-de-calcio+cianocobalamina+colecalciferol+cromo-amino-acido-quelato+fumarato-ferroso+gluconato-de-cobre+molibdeno-aminoacido-quelato+nicotinamida+oxido-de-magnesio+piridoxina+selenio-aminoacido-quelato+sulfato-de-manganeso+sulfato-de-zinc+tiamina+vitamina-a+vitamina-e+yoduro-de-potasio,1,incomplete,train,,no
-PLURAVIT MUJER,acido-ascorbico+acido-estearico+acido-folico+acido-pantotenico+agua-purificada+cianocobalamina+fumarato-ferroso+nicotinamida+piridoxina+shellac+tiamina+vitamina-e,1,incomplete,train,,no
+PLURAVIT MUJER,acido-ascorbico+acido-estearico+acido-folico+acido-pantotenico+agua+cianocobalamina+fumarato-ferroso+nicotinamida+piridoxina+shellac+tiamina+vitamina-e,1,incomplete,train,,no
 PLURIAMIN,doxilamina+piridoxina,1,,held_out,,no
 PLURIGRAM,ciprofloxacina,2,,train,,no
 PLURILIN,nistatina+oxido-de-zinc,1,,train,,no
@@ -11806,7 +11796,7 @@ PRICANEST,felipresina+prilocaina,1,ambiguous,train,,no
 PRICANEST,prilocaina,1,ambiguous,train,,no
 PRIDAM,norepinefrina,3,,train,,no
 PRIDAS,mosaprida+simeticona,2,,train,,no
-PRIDOT,itopride,1,,held_out,,no
+PRIDOT,itoprida,1,,held_out,,no
 PRIKSON,metilfenidato,4,,train,,no
 PRIKUL,levonorgestrel,1,,train,,no
 PRILEX MTK,desloratadina+montelukast,2,,train,,no
@@ -12021,7 +12011,7 @@ PULMOLITE,agregado-de-albumina+albumina-humana+cloruro-de-estano+cloruro-de-sodi
 PULMONAX,acetilcisteina,1,,train,,no
 PULMONELL,bosentan,2,,train,,no
 PULMONOX,oxido-nitrico,1,,train,,no
-PULMOTENZ,agua-purificada+almidon-pregelatinizado+behenato-de-glicerilo+bosentan+estearilfumarato-de-sodio+etanol+lauril-sulfato-de-sodio+povidona,2,,train,,no
+PULMOTENZ,agua+almidon-pregelatinizado+behenato-de-glicerilo+bosentan+estearilfumarato-de-sodio+etanol+lauril-sulfato-de-sodio+povidona,2,,train,,no
 PULMOZYME,dornasa,1,,train,,no
 PULPIR,pirfenidona,3,,train,,no
 PUMA,alcanfor+mentol+salicilato-de-metilo,1,,held_out,,no
@@ -12228,9 +12218,9 @@ RECIPROX,ciprofloxacina,1,,train,,no
 RECIT,cetirizina,1,,held_out,,no
 RECLOFEN,diclofenaco,2,,train,,no
 RECLOXALIN,dicloxacilina,1,,train,,no
-RECOMBINATE,factor-antihemofilico-recombinante,1,ambiguous,train,La regla corta la marca en una palabra que también es forma o principio activo,no
 RECOMBINATE,factor-antihemofilico-viii-recombinante,1,ambiguous,train,La regla corta la marca en una palabra que también es forma o principio activo,no
 RECOMBINATE,factor-hemofilico-recombinante,1,ambiguous,train,La regla corta la marca en una palabra que también es forma o principio activo,no
+RECOMBINATE,factor-viii-recombinante,1,ambiguous,train,La regla corta la marca en una palabra que también es forma o principio activo,no
 RECOMVAX B,antigeno-hbsag-purificado-recombinante,1,,train,,no
 RECORMON,epoetina-beta,6,ambiguous,train,,no
 RECORMON,eritropoyetina-beta-humana-recombinante,1,ambiguous,held_out,,no
@@ -12333,8 +12323,7 @@ RELIV NOW,acido-ascorbico+acido-folico+acido-pantotenico+biotina+carbohidratos+c
 RELIV ULTRIM PLUS,acido-ascorbico+acido-folico+acido-nicotinico+acido-pantotenico+biotina+calcio+cobre+cromo+fitomenadiona+fosforo+hierro+magnesio+manganeso+molibdeno+paba+riboflavina+selenio+tiamina+vitamina-a+vitamina-b12+vitamina-b6+vitamina-d+vitamina-e+yodo+zinc,1,,held_out,,no
 RELMAR,sertralina,1,,held_out,,no
 RELNEX,ibuprofeno+metocarbamol,1,,held_out,,no
-RELPAX,eletriptan,3,ambiguous,train,,no
-RELPAX,eletriptano,2,ambiguous,held_out,,no
+RELPAX,eletriptan,5,,train,,no
 RELSIS,fingolimod,1,,train,,no
 RELUKA,clofarabina,1,,train,,no
 RELVAR ELLIPTA,fluticasona+vilanterol,2,,train,,no
@@ -12803,8 +12792,7 @@ RYDAPT,midostaurina,1,,train,,no
 RYEQO,estradiol+noretisterona+relugolix,1,,train,,no
 RYNACRON,acido-cromoglicico,1,,train,,no
 RYNCONOX,beclometasona,2,,train,,no
-RYTMONORM,profafenona,1,ambiguous,held_out,,no
-RYTMONORM,propafenona,2,ambiguous,train,,no
+RYTMONORM,propafenona,3,,train,,no
 RYTUZEQ,rituximab,1,,train,,no
 RYZODEG,insulina-aspart+insulina-degludec,1,,train,,no
 S CITAP,escitalopram,1,,train,,no
@@ -12878,7 +12866,7 @@ SALVID,acido-citrico+acido-tartarico+bicarbonato-de-sodio,1,ambiguous,held_out,,
 SALVID,acido-tartarico+bicarbonato-de-sodio,1,ambiguous,train,,no
 SALYDRAT,citrato-de-sodio+cloruro-de-potasio+cloruro-de-sodio+glucosa,1,,train,,no
 SAMEXID,lisdexanfetamina,3,,train,,no
-SAMGROL,citrato-de-hierro-y-amonio+nicotinamida+riboflavina+tiamina+vitamina-b6,1,,train,"El CUM escribe palabras pegadas, separadas o de más",no
+SAMGROL,citrato-amoniacal-de-hierro+nicotinamida+riboflavina+tiamina+vitamina-b6,1,,train,"El CUM escribe palabras pegadas, separadas o de más",no
 SAMLOPHARIS,amlodipino,2,,train,,no
 SAMPEP,ranitidina,1,,held_out,,no
 SAMYR,s-adenosil-l-metionina,2,,train,,no
@@ -12908,7 +12896,7 @@ SANIDEX,sulfato-de-aluminio,3,,train,,no
 SANIDINA,cetrimida+clorhexidina,1,,held_out,,no
 SANTANIL,losartan,1,,held_out,,no
 SANTIGRASE,dolutegravir,1,,train,,no
-SANYON,citrato-de-hierro-y-amonio+nicotinamida+riboflavina+tiamina+vitamina-b6,1,,train,,no
+SANYON,citrato-amoniacal-de-hierro+nicotinamida+riboflavina+tiamina+vitamina-b6,1,,train,,no
 SAPHNELO,anifrolumab,1,,train,,no
 SAPHRIS,asenapina,2,,train,,no
 SARCLISA,isatuximab,1,,train,,no
@@ -13187,7 +13175,7 @@ SILOTRIF,silodosina,2,,train,,no
 SILTAFEL,propofol,1,,train,,no
 SILVEDERMA,sulfadiazina-de-plata,1,,train,,no
 SIMARAL F,acido-ascorbico+acido-pantotenico+cianocobalamina+nicotinamida+riboflavina+sulfato-de-zinc+tiamina+vitamina-a+vitamina-b6,1,,train,,no
-SIMBIOBACT,bifidobacterium-bifidum+bifidobacterium-longun+lactobacillus-acidophilus+lactobacillus-rhamnosus+saccharomyces-boulardii+streptococcus-thermophilus,1,,held_out,,no
+SIMBIOBACT,bifidobacterium-bifidum+bifidobacterium-longum+lactobacillus-acidophilus+lactobacillus-rhamnosus+saccharomyces-boulardii+streptococcus-thermophilus,1,,held_out,,no
 SIMBRINZA,brimonidina+brinzolamida,1,,train,,no
 SIMDOLL FEM,butilbromuro-de-hioscina+ibuprofeno,1,,train,,no
 SIMDOLL QRP,ibuprofeno,1,,train,,no
@@ -13315,7 +13303,7 @@ SKLEROL NF,lapirio,2,,train,,no
 SKUDEXA,dexketoprofeno+tramadol,2,,train,,no
 SKY,bicarbonato-de-sodio+fluoruro-de-sodio+monofluorofosfato-de-sodio,1,,train,,no
 SKYRIZI,risankizumab,2,,train,,no
-SL,acido-acetico-glacial+cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio+glucosa,1,,train,,no
+SL,acido-acetico+cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio+glucosa,1,,train,,no
 SLAIR,ambroxol,2,,train,,no
 SLEEPMAX,neomicina+nistatina+polimixina-b,1,,train,,no
 SLEEPY,melatonina,1,,train,,no
@@ -13367,12 +13355,12 @@ SOLUCLEAR,nafazolina,1,ambiguous,held_out,,no
 SOLUFOS,fosfomicina,2,,train,,no
 SOLUGEL,peroxido-de-benzoilo,2,,train,,no
 SOLUMOX,amoxicilina,4,,train,,no
-SOLUPREP,agua-purificada+alcohol-isopropilico+clorhexidina,1,ambiguous,train,,no
+SOLUPREP,agua+alcohol-isopropilico+clorhexidina,1,ambiguous,train,,no
 SOLUPREP,alcohol-isopropilico+clorhexidina,1,ambiguous,train,,no
 SOLUVEZ,albendazol,1,,train,,no
 SOLUVIDONA,yodopovidona,3,,train,,no
 SOLUVIT N,acido-ascorbico+acido-folico+acido-pantotenico+biotina+cianocobalamina+nicotinamida+piridoxina+riboflavina+tiamina,1,ambiguous,train,,no
-SOLUVIT N,acido-ascorbico+acido-folico+biotina+cianocobalamina+nicotinamida+pyridoxine+riboflavina-sodio-phosphate+sodio-pantothnate+thiamine,1,ambiguous,held_out,,no
+SOLUVIT N,acido-ascorbico+acido-folico+biotina+cianocobalamina+nicotinamida+piridoxina+riboflavina-sodio-phosphate+sodio-pantothnate+tiamina,1,ambiguous,held_out,,no
 SOLYMARY,silimarina,1,,train,,no
 SOLZEC,secnidazol,2,,train,,no
 SOMAJUSTE,somatostatina,1,,train,"El CUM escribe palabras pegadas, separadas o de más",no
@@ -13763,7 +13751,7 @@ SYVIOFTAL,dexametasona+neomicina+polimixina-b,1,,train,,no
 SYVITEARS LAGRIMAS ARTIFICIALES,alcohol-polivinilico,1,,held_out,,no
 T Q PAG,salicilato-de-trolamina,1,,held_out,,no
 T-INMUN,tacrolimus,3,,train,,no
-T-P OFTENO,agua-destilada+benzalconio+edetato-de-sodio+fenilefrina+metabisulfito-de-sodio+tropicamida,1,ambiguous,held_out,,no
+T-P OFTENO,agua+benzalconio+edetato-de-sodio+fenilefrina+metabisulfito-de-sodio+tropicamida,1,ambiguous,held_out,,no
 T-P OFTENO,fenilefrina+tropicamida,1,ambiguous,train,,no
 TABCIN,acido-acetil-salicilico+clorfenamina+efedrina,1,ambiguous,train,,no
 TABCIN,clorfenamina+paracetamol+pseudoefedrina,1,ambiguous,train,,no
@@ -14128,7 +14116,7 @@ TETRABEX,tetrabenazina,1,,held_out,,no
 TETRABRONCOL S,clorfenamina+paracetamol+pseudoefedrina,5,,train,,no
 TETRABRONCOL SINUS,ibuprofeno+pseudoefedrina,2,,train,,no
 TETRACEF,cefepima,1,,train,,no
-TETRACOQ,anatoxina-difterica+anatoxina-tetanica+bordetella-pertussis-inactivada+virus-de-la-poliomielitis-tipo-1-inactivado-con-formaldehido+virus-de-la-poliomielitis-tipo-2-inactivado-con-formaldehido+virus-de-la-poliomielitis-tipo-3-inactivado-con-formaldehido,1,,train,,no
+TETRACOQ,anatoxina-difterica+bordetella-pertussis-inactivada+toxoide-tetanico+virus-de-la-poliomielitis-tipo-1-inactivado-con-formaldehido+virus-de-la-poliomielitis-tipo-2-inactivado-con-formaldehido+virus-de-la-poliomielitis-tipo-3-inactivado-con-formaldehido,1,,train,,no
 TETRALYSAL,limeciclina,2,,train,,no
 TETRAMUNE,oligosacaridos-de-haemophilus-influenza-tipo-b+proteina-difteria-crm127+toxoide-difterico+toxoide-tetanico+vacuna-adsorbida-de-tos-ferinano-mas-de-mpu,1,,train,,no
 TETRASPAN,acetato-de-sodio+acido-malico+almidon-hidroxietilado+cloruro-de-calcio+cloruro-de-magnesio+cloruro-de-potasio+cloruro-de-sodio,2,,train,,no
@@ -14400,7 +14388,7 @@ TOXBOX,complejo-de-hemaglutinina-de-toxina-de-tipo-a-de-clostridium-botulinum,1,
 TOXHALLER PEDIATRICO,zipeprol,1,,train,,no
 TOXICARB,carbon-activado,1,,train,,no
 TOXTREX,tolterodina,2,,train,,no
-TRABIS,agua-purificada+almidon-de-maiz+hipromelosa+lactosa+oxido-de-hiero-amarillo+polietilenglicol+solifenacina+talco,1,ambiguous,held_out,,no
+TRABIS,agua+almidon-de-maiz+hipromelosa+lactosa+oxido-de-hierro-amarillo+polietilenglicol+solifenacina+talco,1,ambiguous,held_out,,no
 TRABIS,solifenacina,1,ambiguous,train,,no
 TRACEDOL,paracetamol+tramadol,1,,train,,no
 TRACEGOT,tramadol,1,,train,,no
@@ -14453,7 +14441,7 @@ TRAUSAN,citicolina,1,,train,,no
 TRAVAD,fosfato-dibasico-de-sodio+fosfato-monobasico-de-sodio,2,,train,,no
 TRAVAD COLONPEG,bicarbonato-de-sodio+cloruro-de-potasio+cloruro-de-sodio+macrogol-3350,1,,train,,no
 TRAVAD PIK,acido-citrico+oxido-de-magnesio+picosulfato-de-sodio,1,,train,,no
-TRAVASOL,acetato-de-sodio+acido-acetico-glacial+alanina+arginina+cloruro-de-magnesio+cloruro-de-sodio+fenilalanina+fosfato-dibasico-de-potasio+glicina+histidina+isoleucina+leucina+lisina+metionina+prolina+serina+tirosina+treonina+triptofano+valina,1,ambiguous,train,,no
+TRAVASOL,acetato-de-sodio+acido-acetico+alanina+arginina+cloruro-de-magnesio+cloruro-de-sodio+fenilalanina+fosfato-dibasico-de-potasio+glicina+histidina+isoleucina+leucina+lisina+metionina+prolina+serina+tirosina+treonina+triptofano+valina,1,ambiguous,train,,no
 TRAVASOL,acetato-de-sodio+alanina+arginina+cloruro-de-magnesio+cloruro-de-sodio+fenilalanina+fosfato-dibasico-de-potasio+glicina+histidina+isoleucina+leucina+lisina+metionina+prolina+serina+tirosina+treonina+triptofano+valina,2,ambiguous,train,,no
 TRAVASOL,acetato-de-sodio+alanina+arginina+cloruro-de-magnesio+cloruro-de-sodio+fenilalanina+fosfato-dibasico-de-potasio+glicina+histidina+isoleucina+leucina+lisina+metionina+prolina+tirosina+treonina+triptofano+valina,3,ambiguous,train,,no
 TRAVASOL,alanina+arginina+fenilalanina+glicina+histidina+isoleucina+leucina+lisina+metionina+prolina+serina+tirosina+treonina+triptofano+valina,1,ambiguous,train,,no
@@ -14550,7 +14538,7 @@ TRICLOBEN,clotrimazol+fosfato-de-sodio+neomicina,1,ambiguous,train,,no
 TRICLOBEN-D,clotrimazol+dexametasona+neomicina,1,,held_out,,no
 TRICLOGENTA,betametasona+clotrimazol+gentamicina,2,,train,,no
 TRICLOMIFAR,clotrimazol+dexametasona+neomicina,1,,train,,no
-TRICOAMEB,acido-citrico+agua-purificada+carboximetilcelulosa+esencia-de-frambuesa-soluble+esencia-de-menta-soluble+glicerol+polisorbato-80+sacarina+sacarosa+tinidazol,1,,train,,no
+TRICOAMEB,acido-citrico+agua+carboximetilcelulosa+esencia-de-frambuesa-soluble+esencia-de-menta-soluble+glicerol+polisorbato-80+sacarina+sacarosa+tinidazol,1,,train,,no
 TRICOCIDA,metronidazol,1,,train,,no
 TRICODERM,clotrimazol+dexametasona+neomicina,1,,train,,no
 TRICOLFINA,amorolfina,1,,held_out,,no
@@ -14714,7 +14702,7 @@ TRUXIMA,rituximab,1,,train,,no
 TRVIT,nicotinamida+riboflavina+sulfato-ferroso+tiamina+vitamina-b6,1,,held_out,,no
 TRYANNTUS,betametasona+clotrimazol+neomicina,1,,held_out,,no
 TRYLINAR,amitriptilina,1,,train,,no
-TRYPTANOL,amitriptalina,1,,held_out,,no
+TRYPTANOL,amitriptilina,1,,held_out,,no
 TUBIP,nitrendipino,1,,held_out,,no
 TUCURIN,tubocurarina,1,,train,,no
 TUDERMIFAR,betametasona,1,,train,,no
@@ -14733,7 +14721,7 @@ TUROS,rokitamicina,3,,train,,no
 TUSAURO,dutasterida,1,,train,,no
 TUSBRON,clorfenamina+dextrometorfano,1,,train,,no
 TUSBRON M,bromhexina+guaifenesina,1,,train,,no
-TUSBRON-A,agua-purificada+alcohol-extrapuro+clorfenamina+esencia-de-melocoton+propilenglicol+sacarina+sacarosa+teofilina,1,ambiguous,train,,no
+TUSBRON-A,agua+alcohol-extrapuro+clorfenamina+esencia-de-melocoton+propilenglicol+sacarina+sacarosa+teofilina,1,ambiguous,train,,no
 TUSBRON-A,clorfenamina+teofilina,1,ambiguous,train,,no
 TUSBRON-EX,guaifenesina,1,,train,,no
 TUSICAP,dextrometorfano+guaifenesina+pseudoefedrina,1,,train,,no
@@ -14935,7 +14923,7 @@ UROMIRON,iodamida+meglumina,1,ambiguous,train,,no
 UROMITEXAN,mesna,3,,train,,no
 UROMUNE FTU,cosecha-de-bacterias-inactivadas-de-mv140,1,,train,,no
 UROPIRIDINA,fenazopiridina,1,,train,,no
-UROPIRIN,fenazopirina,1,ambiguous,held_out,,no
+UROPIRIN,fenazopiridina,1,ambiguous,held_out,,no
 UROPIRIN,moxifloxacina,1,ambiguous,train,,no
 UROPLEX,dapoxetina,2,,train,,no
 UROPRAN,oxibutinina,2,,train,,no
@@ -14947,7 +14935,7 @@ UROT,acido-pipemidico,1,,train,,no
 UROTRIN,norfloxacina,1,,train,,no
 UROVEGRON,mirabegron,1,,train,,no
 UROXACID,fenazopiridina,1,,train,,no
-UROXACIN,fenilazopiridina,1,,held_out,,no
+UROXACIN,fenazopiridina,1,,held_out,,no
 URSACOL,acido-ursodesoxicolico,2,,train,,no
 URSO,acido-ursodesoxicolico,1,,train,,no
 URSOBIL,acido-ursodesoxicolico,2,,train,,no
@@ -15054,8 +15042,8 @@ VANTAX,acetilsulfisoxazol+eritromicina,1,,train,,no
 VAPOLATUM,bromhexina,1,,held_out,,no
 VAPOMENTOL FORTE,alcanfor+eucaliptol+mentol,1,,train,,no
 VAPOR LIPTORE,alcanfor+mentol,1,,train,,no
-VAPORINDIO,aceite-esencial-de-eucalipto+alcanfor+mentol+trementina,1,ambiguous,train,,no
-VAPORINDIO,alcanfor+esencia-de-eucalipto+esencia-de-hojas-de-cedro+esencia-de-nuez-moscada+esencia-de-trementina+mentol+timol,1,ambiguous,train,,no
+VAPORINDIO,aceite-de-eucalipto+alcanfor+esencia-de-hojas-de-cedro+esencia-de-nuez-moscada+esencia-de-trementina+mentol+timol,1,ambiguous,train,,no
+VAPORINDIO,aceite-de-eucalipto+alcanfor+mentol+trementina,1,ambiguous,train,,no
 VAQTA,virus-de-hepatitis-a-purificado-e-inactivado,1,ambiguous,train,,no
 VAQTA,virus-de-la-hepatitis-a-purificado-e-inactivado,1,ambiguous,train,,no
 VARCOR,valsartan,2,,train,,no
@@ -15554,8 +15542,8 @@ VOMEZAL,omeprazol,2,,train,,no
 VON GEL,hidroxido-de-aluminio+hidroxido-de-magnesio+simeticona,1,,train,La regla corta la marca en una palabra que también es forma o principio activo,no
 VONAMOCYLIN,amoxicilina,4,,train,,no
 VONAU FLASH,ondansetron,2,,held_out,,no
-VONCENTO,factor-de-von-willebrand-humano+factor-viii-de-coagulacion-humano,2,ambiguous,train,,no
 VONCENTO,factor-viii+factor-von-willebrand,2,ambiguous,train,,no
+VONCENTO,factor-viii-de-coagulacion-humano+factor-von-willebrand,2,ambiguous,train,,no
 VONDAS,ondansetron,2,,train,,no
 VONDAZOL,tinidazol,1,,train,,no
 VONDRANYL,propofol,1,,held_out,,no
@@ -15629,11 +15617,10 @@ WESCOHEX CARE,clorhexidina,1,,train,La marca está después del principio activo
 WESCOHEX RUB,clorhexidina,1,,train,,no
 WEYZOL,clotrimazol+metronidazol,1,,held_out,,no
 WICPERIL,piperazina,1,,train,,no
-WILATE,factor-de-von-willebrand-humano+factor-viii-de-coagulacion-humano+proteina,1,ambiguous,held_out,,no
 WILATE,factor-viii-de-coagulacion-humano+factor-von-willebrand,1,ambiguous,train,,no
+WILATE,factor-viii-de-coagulacion-humano+factor-von-willebrand+proteina,1,ambiguous,held_out,,no
 WILATE,factor-viii-humano+factor-von-willebrand,2,ambiguous,train,,no
-WILFACTIN,factor-humano-von-willebrand,2,ambiguous,train,,no
-WILFACTIN,factor-humano-vonwillebrand-roc,1,ambiguous,held_out,,no
+WILFACTIN,factor-von-willebrand,3,,train,,no
 WILLBUPRON XR,bupropion,2,,train,,no
 WILLMOX,moxifloxacina,1,,held_out,,no
 WILLOBANT,icatibant,1,,held_out,,no
@@ -15662,7 +15649,7 @@ WOMAINGELS,clotrimazol+metronidazol,1,,train,,no
 WORVIT,acido-ascorbico+acido-folico+alfa-tocoferol+nicotinamida+piridoxina+riboflavina+sulfato-de-zinc+sulfato-ferroso+tiamina+vitamina-a,1,ambiguous,held_out,,no
 WORVIT,acido-ascorbico+acido-folico+gluconato-ferroso+nicotinamida+piridoxina+riboflavina+tiamina+vitamina-a+vitamina-e,1,ambiguous,held_out,,no
 WOSULIN N,insulina-humana,1,,train,,no
-WOSULIN R,insulina-humana-recombinante,1,,train,,no
+WOSULIN R,insulina-humana,1,,train,,no
 X RAY,diclofenaco,2,,train,,no
 X RAY DOL,cafeina+naproxeno+paracetamol,1,,train,,no
 X RAY DOL MIGRA,cafeina+ibuprofeno+paracetamol,1,,held_out,,no
@@ -15882,7 +15869,7 @@ ZELMAC,tegaserod,1,,train,,no
 ZELTA,olanzapina,3,,train,,no
 ZEMAIRA,inhibidor-de-alpha-1-proteinas-a-humana,1,,train,,no
 ZEMIB,ezetimiba,1,,train,,no
-ZEMIGLO,gemigliptin,1,,train,,no
+ZEMIGLO,gemigliptina,1,,train,,no
 ZEMIMET,gemigliptina+metformina,1,,held_out,,no
 ZEMPLAR,paricalcitol,4,,train,,no
 ZEMUROC,rocuronio,1,,train,,no
