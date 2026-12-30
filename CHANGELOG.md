@@ -59,6 +59,15 @@ and versions follow [Semantic Versioning](https://semver.org/).
   the labels in two separate readings, with a written guide, and they were checked against
   the CUM. No person has reviewed them one by one. `label_evidence.csv` has where each
   datum comes from, and `colnorm labelling` draws the descriptions again.
+- `colnorm normalize` reads the description of a medicine and gives its active
+  ingredients, strengths and dosage form, from a text or from a column of a CSV
+  file. Each ingredient says whether the text names it or only its brand does, and
+  each datum that is missing says why. It uses rules and the lists, and guesses
+  nothing.
+- `colnorm evaluate` measures it against the 300 labelled descriptions, next to three
+  simpler methods. `docs/evaluation.md` says how, written before the rules, and has the
+  result: precision of 0.94 for the substances that a name says, 0.96 for the strengths
+  and 0.99 for the forms, and of 0.86 for the substances of the raw materials.
 
 ### Changed
 

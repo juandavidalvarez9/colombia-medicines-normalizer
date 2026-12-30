@@ -13,7 +13,64 @@ for units and 111 for dosage forms. Prices and purchases cannot be compared,
 and sources cannot be joined, until each description is reduced to its
 active ingredient, strength and dosage form.
 
-This project is being built. It does not normalize descriptions yet.
+This project is being built. It reads descriptions, and says [how often it is
+right](#how-good-it-is). It has no published version yet.
+
+```console
+$ uv run colnorm normalize "ACETAMINOFEN 500 MG + CAFEINA 65 MG TABLETAS RECUBIERTAS" "NORVAS 10 MG" "ACTRON 400 MG CAPSULAS"
+ACETAMINOFEN 500 MG + CAFEINA 65 MG TABLETAS RECUBIERTAS
+  Paracetamol: 500 mg
+  Cafeína: 65 mg
+  Form: Tableta recubierta
+NORVAS 10 MG
+  Amlodipino (through the brand NORVAS): 10 mg
+  No form: not_written
+ACTRON 400 MG CAPSULAS
+  (no ingredient): 400 mg
+  Form: Cápsula
+  No ingredient: ambiguous_brand
+```
+
+It uses rules and lists, not a trained model, and it does not guess. What the text
+does not say, or can be read in two ways, stays empty with the reason: ACTRON is
+ibuprofen in some registrations and acetaminophen in others. An ingredient that the
+text names is marked apart from one that only its brand says.
+
+## How good it is
+
+Measured once against 300 descriptions that stayed closed while the rules were
+written. Between parentheses, the interval of 95%:
+
+| | Precision | Recall |
+| --- | --- | --- |
+| **200 names of products** | | |
+| Substance, when the name says it | 0.94 (0.85 to 0.98) | 0.91 (0.82 to 0.96) |
+| Strength with its unit | 0.96 (0.92 to 0.98) | 0.99 (0.96 to 1.00) |
+| Dosage form | 0.99 (0.95 to 1.00) | 0.93 (0.88 to 0.97) |
+| **100 texts of raw materials** | | |
+| Substance | 0.86 (0.78 to 0.91) | 0.86 (0.78 to 0.91) |
+| Strength with its unit | 0.99 (0.93 to 1.00) | 0.94 (0.86 to 0.97) |
+
+The three fields are right in 92% of the names, and the two of a raw material in 83%.
+An empty field is right when the text does not say it.
+
+- **The labels were made by a language model that also helped to write the
+  normalizer**, and no person has reviewed them one by one. So the numbers may look
+  better than they are.
+- **Only 61 of the 200 names say their substance.** Most of the others have a brand. With
+  brands of registrations never seen, the normalizer gives 43% of the ingredients
+  that the CUM registers, and 94% of what it gives is right.
+- **The numbers leave out of the lists what only the registrations held out have.** With
+  the whole lists that 43% would be 80%, but the lists were made with those same
+  products.
+- **It is not better at everything.** In the raw materials, copying the substance of the
+  most similar text of the CUM is right as often (0.87).
+- The errors have been looked at and not corrected. The next version needs other
+  descriptions to be measured in the same way.
+
+[How it is measured](docs/evaluation.md) was written before the rules, and has the
+other methods it is compared with, the errors and a second measure with 6,918 names.
+`uv run colnorm evaluate` gives these numbers again.
 
 ## Data
 
@@ -113,7 +170,7 @@ reviewer, found 12 errors among them, and the reviewer agreed. The number is fro
 before the errors were corrected. The [data card](docs/data-card.md) has the
 other samples.
 
-The normalizer will be measured against 300 descriptions drawn at random from the
+The normalizer is measured against 300 descriptions drawn at random from the
 registrations held out: 200 names of products and 100 long texts of the composition. Each has
 a label with what it says, by a written [guide](docs/labelling-guide.md).
 
@@ -124,7 +181,6 @@ a label with what it says, by a written [guide](docs/labelling-guide.md).
   form of each product. Where the readings or the CUM did not agree, the evidence is written
   down. But the lists of this package are made from the CUM too, so agreeing with it is partly
   agreeing with oneself.
-- There is no measure yet, because the normalizer does not read descriptions yet.
 
 The [data card](docs/data-card.md#how-they-were-labelled) has the method, the counts and the
 limits.
@@ -156,8 +212,18 @@ Windows with Python 3.12, 3.13 and 3.14.
 
 <!-- What this product does not do, and where it can be wrong. -->
 
-- It does not normalize descriptions yet.
-- The 300 labels to measure it come from a language model and not from a person.
+- It reads the names of products and the texts of raw materials as the CUM writes them.
+  It has not been measured with descriptions from anywhere else, such as a purchase.
+- The 300 labels that measure it come from a language model and not from a person.
+- A brand that is not in the list, or that has several compositions, gives no ingredient.
+  With several ingredients known only through the brand, it does not say which strength
+  is whose.
+- "Gotas", a kit and other forms that are not in the list stay empty. A number in a name,
+  such as the 19 of COVID-19, can be read as a strength.
+- In a raw material with two different names, it can give the one that is not the
+  medicine's.
+- It does not convert units, and it does not say whether two medicines can replace each
+  other.
 - The source lists keep each source as published, errors included.
 - The form each text leads to is reviewed, but no relation to the FDA and no
   code of the circular is reviewed yet.
