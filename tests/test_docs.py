@@ -21,6 +21,7 @@ from colombia_medicines_normalizer import (
     brands,
     forms,
     ingredients,
+    labelling,
     sources,
     units,
 )
@@ -181,6 +182,7 @@ FILES: dict[str, type] = {
     **ingredients.FILES,
     **brands.FILES,
     **atc.FILES,
+    **labelling.FILES,
 }
 
 

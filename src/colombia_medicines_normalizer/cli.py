@@ -5,7 +5,14 @@ import os
 from collections.abc import Sequence
 from pathlib import Path
 
-from colombia_medicines_normalizer import __version__, atc, brands, ingredients, sources
+from colombia_medicines_normalizer import (
+    __version__,
+    atc,
+    brands,
+    ingredients,
+    labelling,
+    sources,
+)
 
 PROG = "colnorm"
 DESCRIPTION = (
@@ -93,7 +100,32 @@ def build_parser() -> argparse.ArgumentParser:
         help="folder with the list of ingredients, atc_checks.csv and "
         "atc_retired.csv, for the list (default: the package's own)",
     )
+    _add_labelling(
+        commands.add_parser(
+            "labelling", help="draw again the descriptions that measure the normalizer"
+        )
+    )
     return parser
+
+
+def _add_labelling(parser: argparse.ArgumentParser) -> None:
+    parser.description = (
+        "Draw the 300 descriptions that measure the normalizer from the registrations "
+        "held out, always the same for one release."
+    )
+    parser.add_argument(
+        "--release",
+        type=Path,
+        required=True,
+        help="a release folder of colombia-medicines-catalog",
+    )
+    parser.add_argument(
+        "--dest",
+        type=Path,
+        default=labelling.DEFAULT_DIR,
+        help="folder with read_texts.csv, for the descriptions "
+        "(default: the package's own)",
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -114,6 +146,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _brands(args.dest)
     if args.command == "atc":
         return _atc(args.dest)
+    if args.command == "labelling":
+        return _labelling(args.dest, args.release)
     return _sources(args.dest, args.release, check=args.check)
 
 
@@ -187,4 +221,14 @@ def _atc(dest: Path) -> int:
         print(f"The ATC codes could not be written: {error}")
         return 1
     print(f"Wrote {rows} {'row' if rows == 1 else 'rows'} to {dest / atc.ATC}")
+    return 0
+
+
+def _labelling(dest: Path, release: Path) -> int:
+    try:
+        rows = labelling.write(release, dest)
+    except (labelling.LabellingError, OSError) as error:
+        print(f"The descriptions could not be written: {error}")
+        return 1
+    print(f"Wrote {rows} rows to {dest / labelling.DESCRIPTIONS}")
     return 0
