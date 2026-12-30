@@ -68,6 +68,13 @@ synonyms, is not reviewed. Two samples say how good it is:
   did. This sample was read while building the list, not by the reviewer. It is
   what to expect from a text of a new release.
 
+2,164 of the 3,567 ingredients have the FDA's code for the substance, its UNII. They
+cover 95.9% of the rows of the composition. Each row says what the code rests on: the
+same chemical structure as in ChEMBL (80.7% of the rows), the name on the FDA's
+page (13.3%) or only a matching name (1.9%). When no code is sure, the row has none
+and says why. A person reviewed 86 of the codes; in a sample of 100 drawn at random,
+99 were right.
+
 The CUM has no field for the brand: it writes "NORVAS® 10 MG TABLETAS" in one
 text. Rules read the brand in the names of the products, and leave out the
 strength, the form and the company. Seven in ten names have a brand; the others
@@ -130,7 +137,10 @@ Windows with Python 3.12, 3.13 and 3.14.
   quality that the rules did not know.
 - The synonyms were looked for among the names the CUM uses, so some are still
   apart, above all of vaccines, blood products and biological medicines. No
-  person has confirmed the pairs. There is no UNII or ATC code yet.
+  person has confirmed the pairs.
+- 86 UNII are reviewed, and 1,403 ingredients have none: each says why. The
+  codes are of the base, not of the salt. Simethicone has the code of dimethicone,
+  its active component. There is no ATC code yet.
 - 81 names were checked against ChEMBL. The rest are the ones the CUM uses, and
   they are not always the international name (INN).
 - 2,455 of the 16,103 rows of the list of brands come only from registrations

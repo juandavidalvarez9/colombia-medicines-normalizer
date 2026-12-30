@@ -1,7 +1,7 @@
 """One list of active ingredients, built from the texts of the CUM.
 
 The CUM writes the ingredient, its salt, the amount and what the amount is
-equivalent to in one text, and spells each in many ways. Five files:
+equivalent to in one text, and spells each in many ways. Six files:
 
 - `ingredients.csv` has one row per ingredient, named without its salt. A name
   that is a synonym of another one says which in `same_as`.
@@ -13,8 +13,10 @@ equivalent to in one text, and spells each in many ways. Five files:
   evidence that they are the same.
 - `names.csv` is written by hand: the names to show that are not just what the
   CUM writes most, or whose source is another one.
+- `ingredient_codes.csv` has the FDA's code of each ingredient, its UNII, or
+  why it has none. It was matched outside this package.
 
-`generate` makes the first two from the CUM and the other three, and keeps the
+`generate` makes the first two from the CUM and the files by hand, and keeps the
 rows a person has reviewed. `check` lists every rule the files break.
 """
 
@@ -44,6 +46,7 @@ VARIANTS = "ingredient_variants.csv"
 OVERRIDES = "overrides.csv"
 SYNONYMS = "synonyms.csv"
 NAMES = "names.csv"
+CODES = "ingredient_codes.csv"
 METHODS = ("rule", "manual")
 FLAGS = ("", "typo", "groups", "not_active", "contradiction", "unclear")
 # What a text with one of these flags says is not one ingredient.
@@ -63,7 +66,18 @@ BASES = (
     "same_words",
     "spelling",
 )
+# What says that a UNII is the ingredient's, from the strongest to the weakest.
+CODE_BASES = ("structure", "fda_name", "translated_name")
+# Why an ingredient has no UNII.
+CODE_REASONS = (
+    "not_found",
+    "not_confirmed",
+    "several",
+    "other_substance",
+    "not_looked_up",
+)
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+UNII = re.compile(r"[0-9A-Z]{10}")
 
 
 class IngredientsError(Exception):
@@ -155,12 +169,31 @@ class Name:
     note: str
 
 
+@dataclass(frozen=True)
+class Code:
+    """The FDA's code of the ingredient `id`, its UNII, or the reason for none.
+
+    `parent_unii` is the substance that the source relates it to: itself, an ion
+    or what the body turns it into. `basis` is the kind of evidence and `evidence`
+    the evidence itself.
+    """
+
+    id: str
+    unii: str
+    parent_unii: str
+    basis: str
+    evidence: str
+    reason: str
+    reviewed: str
+
+
 FILES: dict[str, type] = {
     INGREDIENTS: Ingredient,
     VARIANTS: Variant,
     OVERRIDES: Override,
     SYNONYMS: Synonym,
     NAMES: Name,
+    CODES: Code,
 }
 
 
@@ -178,6 +211,11 @@ def read(
 def read_synonyms(folder: Path = DEFAULT_DIR) -> tuple[list[Synonym], list[Name]]:
     """Read the synonyms and the names. Raises `IngredientsError`."""
     return _read(folder, SYNONYMS, Synonym), _read(folder, NAMES, Name)
+
+
+def read_codes(folder: Path = DEFAULT_DIR) -> list[Code]:
+    """Read the codes of the ingredients. Raises `IngredientsError`."""
+    return _read(folder, CODES, Code)
 
 
 def current(ingredients: Iterable[Ingredient]) -> dict[str, str]:
@@ -273,6 +311,28 @@ def generate(
         variants.append(_variant(row, split, found, method))
     rows = _named(ingredients.values(), synonyms, names)
     return sorted(rows, key=lambda row: row.id), variants
+
+
+def with_every_ingredient(
+    codes: Iterable[Code], ingredients: Iterable[Ingredient]
+) -> list[Code]:
+    """One row per ingredient that is not a synonym, in alphabetical order.
+
+    A new ingredient gets a row that says that nobody has looked for its UNII.
+    """
+    known = {row.id: row for row in codes}
+    ids = sorted(row.id for row in ingredients if not row.same_as)
+    return [
+        known.get(each) or Code(each, "", "", "", "", "not_looked_up", "no")
+        for each in ids
+    ]
+
+
+def unii_is_well_formed(unii: str) -> bool:
+    """Whether the last character is the one that the first nine give."""
+    if not UNII.fullmatch(unii):
+        return False
+    return sum(int(each, 36) for each in unii[:9]) % 36 == int(unii[9], 36)
 
 
 def _with_salt(salt: str, synonym: Synonym) -> str:
@@ -449,6 +509,7 @@ def check(
         *_check_overrides(overrides, ingredients, texts),
         *_check_synonyms(synonyms, ingredients),
         *_check_names(names, synonyms, ingredients),
+        *_check_codes(read_codes(folder), ingredients),
     ]
     if not problems:
         made = generate(texts, overrides, (ingredients, variants), synonyms, names)
@@ -483,11 +544,13 @@ def write(
 ) -> dict[str, int]:
     """Make the two lists again from the CUM and the files by hand in `folder`.
 
-    Returns the number of rows of each one.
+    The file of codes gets a row for each new ingredient. Returns the number of
+    rows of the two lists.
     """
     texts: list[CumIngredient] = sources.read_list(source_dir, "cum_ingredients.csv")
     overrides: list[Override] = _read(folder, OVERRIDES, Override)
     synonyms, names = read_synonyms(folder)
+    codes = read_codes(folder) if (folder / CODES).exists() else []
     kept: tuple[list[Ingredient], list[Variant]] = ([], [])
     if (folder / INGREDIENTS).exists() and (folder / VARIANTS).exists():
         kept = (
@@ -496,7 +559,11 @@ def write(
         )
     made = generate(texts, overrides, kept, synonyms, names)
     lists: tuple[tuple[str, Iterable[Any]], ...]
-    lists = ((INGREDIENTS, made[0]), (VARIANTS, made[1]))
+    lists = (
+        (INGREDIENTS, made[0]),
+        (VARIANTS, made[1]),
+        (CODES, with_every_ingredient(codes, made[0])),
+    )
     for name, rows in lists:
         (folder / name).write_text(
             to_csv(rows, FILES[name]), encoding="utf-8", newline=""
@@ -659,4 +726,40 @@ def _check_names(
             problems.append(f"{row.id}: is a synonym, so its name is the CUM's")
         if row.source not in NAME_SOURCES:
             problems.append(f"{row.id}: unknown source {row.source!r}")
+    return problems
+
+
+def _check_codes(codes: list[Code], ingredients: list[Ingredient]) -> list[str]:
+    problems: list[str] = []
+    wanted = {row.id for row in ingredients if not row.same_as}
+    count = Counter(row.id for row in codes)
+    problems.extend(
+        f"{each}: has {count[each]} rows of codes, not one"
+        for each in sorted(wanted)
+        if count[each] != 1
+    )
+    for row in codes:
+        if row.id not in wanted:
+            problems.append(f"{row.id!r}: has a code but is not a current ingredient")
+        if row.reviewed not in REVIEWED:
+            problems.append(f"{row.id}: the review of the code should be yes or no")
+        if not row.unii:
+            if row.reason not in CODE_REASONS:
+                problems.append(f"{row.id}: unknown reason {row.reason!r} for no UNII")
+            if row.parent_unii or row.basis or row.evidence:
+                problems.append(
+                    f"{row.id}: says things of a UNII that it does not have"
+                )
+            continue
+        for unii in filter(None, (row.unii, row.parent_unii)):
+            if not unii_is_well_formed(unii):
+                problems.append(f"{row.id}: {unii!r} is not a UNII")
+        if row.reason:
+            problems.append(f"{row.id}: has a UNII and a reason for none")
+        if row.basis not in CODE_BASES:
+            problems.append(f"{row.id}: unknown basis {row.basis!r} of the code")
+        if bool(row.evidence) == (row.basis == "translated_name"):
+            problems.append(
+                f"{row.id}: the evidence does not fit the basis of the code"
+            )
     return problems

@@ -43,6 +43,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - `names.csv` has the names to show for 126 ingredients. 81 are in ChEMBL with
   that spelling, such as "Tiamazol" for metimazol; the other 45 are the CUM's, not
   confirmed as the INN.
+- `ingredient_codes.csv` has the FDA's UNII of 2,164 of the 3,567 ingredients, the
+  substance that the FDA relates each to and what the code rests on. The other
+  1,403 say why they have none. 86 codes are reviewed.
 
 ### Changed
 
