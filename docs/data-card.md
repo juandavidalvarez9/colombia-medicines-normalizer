@@ -1,10 +1,10 @@
 # Data card
 
-The package carries eight source lists, each read from a public source by
+The package carries nine source lists, each read from a public source by
 `colnorm sources`: four of dosage forms, two of units, one of active
-ingredients and one of products. Next to them, `sources.json` records the
+ingredients, one of products and one of ATC codes. Next to them, `sources.json` records the
 address, time, size and SHA-256 of each download, and the CUM release the forms,
-units, ingredients and products were counted in. The
+units, ingredients, products and codes were counted in. The
 source lists are in `src/colombia_medicines_normalizer/data/sources/`. The
 list of forms joined from them is in
 `src/colombia_medicines_normalizer/data/forms/`, and the list of units, with
@@ -21,7 +21,7 @@ list of brands in `src/colombia_medicines_normalizer/data/brands/`.
 | `fda_dosage_forms.csv` | The [NCI file of FDA terms](https://evs.nci.nih.gov/ftp1/FDA/SPL/FDA-SPL_NCIt_Subsets.txt), subset C54456, and the FDA's [Dosage Forms page](https://www.fda.gov/industry/structured-product-labeling-resources/dosage-forms) | Works of the US government; the NCI asks to be credited as the source | The NCI file monthly; the FDA page says it is current as of 2022-02-03 |
 | `cum_dosage_forms.csv` | The newest release of [colombia-medicines-catalog](https://github.com/juandavidalvarez9/colombia-medicines-catalog), made from the CUM of INVIMA | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
 | `fda_units.csv` | The same NCI file of FDA terms, subset C168632 | Works of the US government; the NCI asks to be credited as the source | Monthly |
-| `cum_units.csv`, `cum_ingredients.csv`, `cum_products.csv` | The same release of colombia-medicines-catalog | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
+| `cum_units.csv`, `cum_ingredients.csv`, `cum_products.csv`, `cum_atc.csv` | The same release of colombia-medicines-catalog | CC BY-SA 4.0, like the CUM | When INVIMA publishes a new version |
 
 ## Lists
 
@@ -112,6 +112,22 @@ most used first.
 | `ingredients` | The texts of its active ingredients, in alphabetical order, separated by `; `; a semicolon inside a text is written `\;` |
 | `registrations` | Registrations with that name and those ingredients |
 | `held_out_registrations` | How many of those registrations are set apart to measure the rules |
+
+### `cum_atc.csv`
+
+The ATC codes that the products of the CUM declare, each with their ingredients: 18,626
+rows and 2,519 codes. 247 rows are products without a code.
+
+| Field | Meaning |
+| --- | --- |
+| `ingredients` | The texts of the active ingredients, as in `cum_products.csv` |
+| `atc` | The code, as the CUM declares it; empty when the product has none |
+| `named` | Which of those texts the CUM's own name for the code names; empty when it names none |
+| `registrations` | Registrations with those ingredients and that code |
+| `held_out_registrations` | How many of those registrations are set apart to measure the rules |
+
+The CUM's name for the code is not copied, because the names of the ATC belong to the
+WHO Collaborating Centre.
 
 ## The list of forms
 
@@ -286,7 +302,8 @@ Two files lead each text of the CUM to an active ingredient, named without
 its salt. Rules make them from the CUM and from three files written by hand:
 `overrides.csv` holds the exceptions, `synonyms.csv` the names of one substance
 and `names.csv` the names to show. A sixth file, `ingredient_codes.csv`, has the
-FDA's code of each ingredient. The list is CC BY-SA 4.0, like the CUM it
+FDA's code of each ingredient, and `ingredient_atc.csv` the ATC codes that the CUM
+declares, with two files written by hand of its own. The list is CC BY-SA 4.0, like the CUM it
 comes from.
 
 The chemical structures and the spelling of 81 names were read in December 2026 in
@@ -516,6 +533,149 @@ links, and in the other 8 both substances were wrong, to test the review:
 - In none of the 8 did the answer say that both were wrong: three took a wrong
   substance and five said "I do not know". So the 86 do not rest on the answers alone.
   Each was also checked against its structure, the FDA's page or, for tinzaparin, a public list.
+
+### `ingredient_atc.csv`
+
+The ATC codes that the CUM declares for each ingredient: 2,753 rows, one per
+ingredient and code. The ATC is the classification of medicines of the World Health
+Organization (WHO).
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The `id` of the ingredient |
+| `atc` | The code, as the CUM declares it |
+| `registrations` | Registrations that declare the code for a product with this ingredient alone |
+| `warning` | Why the code may not be the ingredient's, one of the list below; empty when something confirms that it is |
+| `other` | With `other_ingredient`, the `id` of the ingredient that the code names; empty when the list does not have it |
+| `basis` | What confirms the code, one of the list below, or what the warning rests on when it was looked up by hand; empty for the other warnings |
+| `retired` | `yes` when the ATC no longer uses the code for the substance, `no` for the rest |
+| `split` | `held_out` when only registrations set apart to measure the rules declare the pair, `train` for the rest |
+| `note` | The evidence of `atc_checks.csv`, in Spanish; empty when nobody looked the pair up |
+| `reviewed` | `yes` when a person has reviewed the row, `no` until then. There is none now |
+
+**What the list has.** 2,188 of the 3,507 ingredients have a code: 1,826 have one and
+362 several. They cover 87.3% of the rows of the composition. 1,809 have at least one
+code without a warning (84.2% of the rows). Of the other 1,319, 1,277 are only in
+combinations and 42 are alone in products without a code. Nothing is filled in for
+them.
+
+**Only products with one ingredient count.** The code of "Losartan with
+hydrochlorothiazide" is of the pair, so it says nothing about either one. Excipients do
+not count as an ingredient. A registration that writes the ingredient in two ways, in
+two presentations, is counted twice: that adds between 1 and 3 registrations to 12
+rows.
+
+**A code is not corrected.** It is published as declared, also when it is wrong, and
+the warning says so. An ATC code never joins two ingredients or changes the ingredient
+of a text.
+
+2,070 rows, with 27,615 declarations, have no warning: something confirms that the code
+is the ingredient's. The other 683 have one of these, with 1,031 declarations:
+
+- `other_ingredient`, 389 rows and 552 declarations: the code names another
+  ingredient, which `other` has.
+- `unconfirmed`, 195 and 304: nothing says which of the ingredients of the list the
+  code names.
+- `combination`, 94 and 135: the CUM uses the code mostly for combinations.
+- `malformed`, 5 and 40: the code does not have the shape of an ATC code of a substance,
+  such as `V07ABX1`.
+
+116 of the 389 are one code, `V08AA05`. It is of a contrast agent, and the CUM declares
+it for products as different as cilostazol, aspartame and coal tar.
+
+What confirms a code, or gives a warning by hand:
+
+- `cum_name`, 1,881 rows: the CUM has a name for each code, and that name is in the
+  text of the ingredient. The name is only compared: it is not in this repository.
+- `synonym`, 59: the code has another name of the ingredient.
+- `group`, 49: the code is of a group that the ingredient belongs to, such as artificial
+  tears or factor VIII.
+- `who`, 56: the ATC index gives the code to the ingredient, or another code when there is
+  a warning.
+- `chembl`, 23: ChEMBL gives the code to the substance or to one of its salts.
+- `misspelled`, 9: the CUM writes the name of the code or of the ingredient wrong.
+
+**How the rule reads a code.** Every word of the CUM's name for the code has to be in the
+text of the product, without its ending, so "GABAPENTIN" is "GABAPENTINA". From 7
+letters, one missing letter or two that changed places are allowed. When a text has
+the names of two ingredients, as in "ESZOPICLONA (ISOMERO DE LA ZOPICLONA)", the code is
+of the one that the CUM uses it for most, and the other has a warning. Two ingredients
+that share a word that is not a salt, as in "Insulina" and "Insulina humana", do not.
+
+**How good the warnings are.** Every pair was read while building the list, not by the
+reviewer, and compared with the ATC index of the WHO and with ChEMBL:
+
+| Measure | Result |
+| --- | --- |
+| The rule alone, on the 142 pairs without a warning that only held-out registrations declare | 1 had the code of another substance |
+| The 2,070 pairs without a warning, against ChEMBL, which has codes for 990 of them | 913 agree, 63 are codes that the ATC has retired, and the other 14 were looked up: none is of another substance |
+| 100 pairs without a warning, drawn at random from the whole list | None had the code of another substance; 3 had a code that is not in the index |
+| 100 pairs with a warning, drawn at random | 67 were right to warn, 29 had a code that is good for the ingredient, and 4 could not be settled |
+
+- With none in 100, the real share can still be up to about 4%.
+- The rule alone let 7 wrong codes through, all found with these measures. The CUM
+  calls the code of propanol, an antiseptic, "PROPANOL", and writes propranolol
+  "PROPANOLOL". It calls a code "NORETISTERONA" that is of allylestrenol. All 7 have a
+  warning now, so the numbers of the rule alone are from before.
+- `other_ingredient` is the most reliable warning: 45 of 58 were right. `unconfirmed` was
+  right in 12 of 28 and `combination` in 10 of 14. So a warning means that nobody has
+  confirmed the code, and not that the code is wrong. Many false ones are vaccines, blood
+  products and radiopharmaceuticals, which each text names in its own words.
+- 1,080 of the pairs without a warning are of substances that ChEMBL has no code for
+  or that have no link to it. Only the sample says how good those are.
+
+**What a code without a warning does not say:**
+
+- That it is the code for the route or the use of a product. The CUM gives simple
+  mistakes of route too, and the list does not look at the route.
+- That it is still in the ATC. `retired` has the codes that the WHO's list of changes
+  from 2005 to 2027 gives as replaced. 35 more rows without a warning have a code
+  that ends in 90 or above. The four that were looked up are not in the index.
+- That it is the code of the exact salt or ester. "Metilprednisolona" also has the code
+  of its aceponate, because the list joins them.
+
+The errors of the list of ingredients reach this one. "VITAMINA A ACIDA (TRETINOINA)" leads
+to vitamin A, so vitamin A has the code of tretinoin, with a warning.
+
+**Terms of use of the ATC.** The codes come from the CUM, which is CC BY-SA 4.0. The ATC
+index belongs to the [WHO Collaborating Centre for Drug Statistics
+Methodology](https://atcddd.fhi.no/copyright_disclaimer/), which asks to be cited, does
+not allow the index to be copied or distributed for commercial purposes, and does not allow it
+to be changed. So only codes that the CUM declares are here. The names, the defined daily
+doses and the texts of the index are not, the whole index is not, and a retired code does
+not say which one replaced it. The Centre has not been asked for permission yet: that is
+planned before version 1.0.0. The official source of a code is the index.
+
+### `atc_checks.csv`
+
+The pairs looked up by hand: 196 rows. 189 take a warning away and 7 give one that the
+rule did not.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The `id` of the ingredient |
+| `atc` | The code |
+| `warning` | The warning that the pair should have; empty when the code is the ingredient's |
+| `other` | With `other_ingredient`, the `id` of the ingredient that the code names |
+| `basis` | What it rests on: `synonym`, `misspelled`, `group`, `chembl` or `who` |
+| `evidence` | The evidence, in Spanish |
+
+The index was read page by page in December 2026, from copies that a reading service had
+saved between October and December. The codes of ChEMBL were read in the same month, and
+ChEMBL is CC BY-SA 3.0. Only the codes that the CUM also declares were used from it, to
+confirm them. One of the pairs, "Ranitidina bismuto", is held out: it is the error that the
+measure of the rule found.
+
+### `atc_retired.csv`
+
+The codes that the CUM declares and the ATC has replaced: 121 rows.
+
+| Field | Meaning |
+| --- | --- |
+| `atc` | The code |
+
+They come from the WHO's list of changes, read on 2026-12-30. A code that still
+exists for part of what it had is not here, such as `N02BE51`.
 
 ### How the rules read a text
 
@@ -754,6 +914,11 @@ they are, and the tests fail if a new rule would lead them somewhere else.
 `ingredient_codes.csv` is not made again by any command, because the copy of the
 GSRS is not here. `uv run colnorm ingredients` keeps its rows, adds one with
 `not_looked_up` for each new ingredient and drops the ones that become synonyms.
+
+`uv run colnorm atc` makes `ingredient_atc.csv` again from `cum_atc.csv`, the list of
+active ingredients, `atc_checks.csv` and `atc_retired.csv`. A new pair has a warning
+until something confirms it. The tests fail when the list is not what those files give,
+and when a pair has neither a warning nor what confirms it.
 
 `uv run colnorm brands` makes the list of brands again from `cum_products.csv`,
 the list of active ingredients and `brand_overrides.csv`. It stops, and the

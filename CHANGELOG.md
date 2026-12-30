@@ -47,6 +47,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
   substance that the FDA relates each to and what the code rests on. The other
   1,405 say why they have none. 86 codes are reviewed.
 
+- `colnorm sources` also writes the ATC codes that the products of the CUM declare,
+  with their ingredients and which of them the CUM's own name for the code names.
+- `ingredient_atc.csv` has the 2,753 pairs of ingredient and ATC code that the CUM
+  declares for products with one ingredient. `colnorm atc` makes it. 683 pairs have
+  a warning because nothing confirms that the code is the ingredient's, and 140 have
+  a code that the ATC has retired. `atc_checks.csv` has the evidence of the 196 pairs
+  looked up by hand. No row is reviewed.
+
 ### Changed
 
 - The list of brands uses the current name of each ingredient, so 831 brands are
