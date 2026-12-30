@@ -54,6 +54,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
   a warning because nothing confirms that the code is the ingredient's, and 140 have
   a code that the ATC has retired. `atc_checks.csv` has the evidence of the 196 pairs
   looked up by hand. No row is reviewed.
+- 300 descriptions with labels, to measure the normalizer: 200 names of products and 100
+  texts of the composition, drawn from the registrations held out. A language model made
+  the labels in two separate readings, with a written guide, and they were checked against
+  the CUM. No person has reviewed them one by one. `label_evidence.csv` has where each
+  datum comes from, and `colnorm labelling` draws the descriptions again.
 
 ### Changed
 

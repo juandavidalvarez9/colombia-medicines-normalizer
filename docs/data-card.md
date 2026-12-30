@@ -11,7 +11,8 @@ list of forms joined from them is in
 each unit of the CUM written as a UCUM code, is in
 `src/colombia_medicines_normalizer/data/units/`. The list of active
 ingredients is in `src/colombia_medicines_normalizer/data/ingredients/`, and the
-list of brands in `src/colombia_medicines_normalizer/data/brands/`.
+list of brands in `src/colombia_medicines_normalizer/data/brands/`. The labelled
+descriptions are in `src/colombia_medicines_normalizer/data/labelling/`.
 
 ## Sources
 
@@ -849,6 +850,177 @@ registrations held out, 78 of the 139 names of the second sample with a brand ha
 one that was in the list, and 68 also had the same ingredients there. It is what to
 expect from the names that a new release brings.
 
+## The labelled descriptions
+
+300 descriptions of the CUM with a label that says what each one says, to measure the
+normalizer. They are CC BY-SA 4.0, like the CUM.
+
+**The labels were made by a language model that also helped to write the normalizer. They
+were checked against the CUM, and no person has reviewed them one by one.** They are not a
+reference made by an expert, and a measure with them has to say so.
+
+A label says what the text says and no more, by a [written guide](labelling-guide.md). So a
+name with only a brand is labelled without its substance: 139 of the 200 names are. What the
+CUM registers for each product is in another field, `registered`, and what the normalizer
+finds through a brand has to be compared with it and reported apart.
+
+The normalizer does not read descriptions yet, so there is no measure of it here.
+
+### How they were labelled
+
+1. **Two readings.** Each text was read twice with version 0.4 of the guide, in separate
+   sessions that had the texts, the guide and the names of the forms, and nothing of the CUM,
+   of the other lists or of the normalizer's rules.
+   The two readings were saved, with their SHA-256, before the CUM was opened.
+2. **The CUM.** Each label was compared with what the CUM registers for the same product or
+   raw material: the substances, the amounts and the form. 115 of the 300 texts were looked
+   at one by one with that in view, because the readings differed, one of them had a doubt
+   or the CUM did not say the same.
+3. **The open cases.** The readers said what the guide did not settle. Rules R1 to R12 were
+   written then, knowing the cases, and applied to all the labels.
+4. **A review.** Another session went through the 300 with 11 mistakes put there on purpose.
+   It found the 11, and one case more that the guide left open. The mistakes were plain ones,
+   such as g for mg, so this says little of the subtle ones. Three labels changed after it, to
+   follow the CUM where the list of forms has no form for the whole text, or to keep the more
+   exact name.
+
+In how many texts the two readings said the same, before anything was settled:
+
+| Datum | Names of products | Raw materials |
+| --- | --- | --- |
+| Substances | 198 of 200 | 99 of 100 |
+| Amounts | 199 of 200 | 100 of 100 |
+| Form | 195 of 200 | not asked |
+
+**The two readings are of the same model, so this says that it is steady, not that it is
+right.** 786 of the 800 data follow both readings, 9 follow only one and 5 follow neither.
+
+What the CUM says next to the final labels:
+
+| Datum | `agrees` | `other_side` | `less_exact` | `differs` | `silent` | `not_written` | `same_text` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Substances, names | 61 | 0 | 0 | 0 | 0 | 139 | 0 |
+| Amounts, names | 117 | 6 | 0 | 4 | 0 | 73 | 0 |
+| Form, names | 71 | 0 | 47 | 2 | 2 | 78 | 0 |
+| Substances, raw materials | 0 | 0 | 0 | 0 | 0 | 0 | 100 |
+| Amounts, raw materials | 17 | 50 | 0 | 4 | 0 | 29 | 0 |
+
+- `agrees`: it says the same, with another spelling, another unit or by another volume.
+- `other_side`: the text has the amount of the salt and the CUM the one of the base, or the
+  reverse, or the CUM has the parts of a total, and the two amounts are credible together.
+- `less_exact`: the form of the text says less, such as TABLETA for a coated tablet.
+- `differs`: it says something else. Some are errors of the CUM, such as 800 UI for 800.000.
+- `silent`: it has nothing to compare with.
+- `not_written`: the text does not say it.
+- `same_text`: the text to label is itself the CUM's field for the ingredient, so it cannot
+  confirm the name.
+
+3 labels have a doubt: N185, C007, C034. The text can be read in another way, and `note` says
+which.
+
+**The limits:**
+
+- The same model read the texts, settled them and helped to write the normalizer. A mistake
+  that it makes every time is in the labels and in the normalizer, and makes the normalizer
+  look better than it is.
+- The CUM is not an independent judge. The lists of ingredients and brands are made from it,
+  so agreeing with it is partly agreeing with oneself, and it has errors of its own.
+- The sessions had some notes of this project in view, though none with an answer.
+- 75 texts of the first reading were read again from scratch before comparing, because the
+  files of two readers had crossed. The discarded answers differed from the new ones in 4.
+- The rules must not be changed by looking at these 300. The model that writes them has seen
+  the texts while labelling, and nothing here can prove that it had no effect.
+- Labelling by hand was tried first with a part of the texts. It did not reach the agreement
+  that had been fixed before comparing, so it was left, and those answers are not in the
+  labels.
+
+### `descriptions.csv`
+
+300 rows: 200 names of products and 100 long texts of the composition.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | `N001` to `N200` for the names and `C001` to `C100` for the composition |
+| `group` | `product` or `composition` |
+| `text` | The text, as the CUM writes it |
+| `registration` | The number of a registration that has it |
+| `known` | `yes` when a registration that is not held out has the same text, `no` for the rest |
+
+How they were drawn, from the release of 2026-12-16 and with no one reading them:
+
+- **The names** come from 200 registrations drawn at random among the ones held out, one
+  from each. 28 of the 200 are also the name of a registration that is not held out,
+  because a new release repeats names too. `known` marks them, to report them apart.
+- **The composition texts** were drawn at random among the 657 that say "equivalente",
+  have 60 characters or more, are only in registrations held out and had not been read.
+- The order of the draw is a SHA-256 of a fixed word and the number or the text, so
+  `colnorm labelling` gives the same descriptions on any computer.
+- A registration with a name that was read while building the lists does not enter. That
+  leaves out 607 of the 7,323, all with names that only registrations held out have, so
+  the 200 have slightly fewer new names than the CUM: 88.4% of the registrations drawn
+  from have a new name, and it was 89.2% before.
+
+The lists also have rows that come only from registrations held out, with `split` =
+`held_out`. A measure with these descriptions has to leave those rows out.
+
+### `labels.csv`
+
+One row for each description.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The description |
+| `form` | The form that the text says, an `id` of `dosage_forms.csv`. Empty when it says none, and in the composition |
+| `other_form` | The words of the text, when no form of the list is close |
+| `registered` | The active ingredients that the CUM registers for the product, as it writes them, joined with "; ". It is not in the text. Empty in the composition |
+| `doubt` | `yes` when the text can be read in another way |
+| `note` | What the other way is |
+
+### `label_components.csv`
+
+One row for each substance that the text names, and for each amount without its substance.
+A text with neither has no row.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The description |
+| `position` | The order in the text, from 1 |
+| `name` | The substance, in Spanish and without the salt. Empty when the text does not name it |
+| `amount` | The amount, with a point for the decimals. In the composition, the one before "equivalente a" |
+| `unit` | Its unit, in UCUM. Empty when the text has none |
+| `per_amount` | In a name, what the amount comes in: the 5 of 30 MG/5 ML |
+| `per_unit` | The unit of `per_amount` |
+| `reference_amount` | In the composition, the amount after "equivalente a" |
+| `reference_unit` | The unit of `reference_amount` |
+
+### `label_evidence.csv`
+
+One row for each datum: the substances, the amounts and, in the names, the form.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The description |
+| `field` | `names`, `amounts` or `form` |
+| `first` | What the first reading said. In the amounts, "=" is between the two sides of an equivalence |
+| `second` | What the second reading said |
+| `source` | Which one the label follows: `both`, `first`, `second` or `neither` |
+| `cum` | What the CUM says next to the label, with the values of the table above |
+| `note` | How it was settled and with what evidence, for the ones looked at one by one |
+
+### `read_texts.csv`
+
+The texts of registrations held out that were read while building the lists: 1,683. None of
+them can be drawn.
+
+| Field | Meaning |
+| --- | --- |
+| `group` | `product` or `composition` |
+| `text` | The text, as the CUM writes it |
+| `sample` | `rules-1` to `rules-4` for the samples that measured the rules, `list` for the ones drawn from a whole list, `other` for the rest |
+
+The ones read in passing, to check one synonym or one code, were not written down, so a few
+may be missing.
+
 ## Known problems
 
 - The circular is from 2006 and coarser than current use: 34 codes against
@@ -923,6 +1095,11 @@ and when a pair has neither a warning nor what confirms it.
 `uv run colnorm brands` makes the list of brands again from `cum_products.csv`,
 the list of active ingredients and `brand_overrides.csv`. It stops, and the
 tests fail, when a row that a person has reviewed would disappear.
+
+`uv run colnorm labelling --release FOLDER` draws the descriptions again from a release. The
+labels are not made by any command. The tests fail when a label breaks a rule that can be
+checked, such as an amount that is not in the text, or when the counts of this page are not
+the ones of `label_evidence.csv`.
 
 The lists of forms and units are written by hand. When a source list gains
 or loses a text, the tests fail until `dosage_form_variants.csv` or

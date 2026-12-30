@@ -113,6 +113,22 @@ reviewer, found 12 errors among them, and the reviewer agreed. The number is fro
 before the errors were corrected. The [data card](docs/data-card.md) has the
 other samples.
 
+The normalizer will be measured against 300 descriptions drawn at random from the
+registrations held out: 200 names of products and 100 long texts of the composition. Each has
+a label with what it says, by a written [guide](docs/labelling-guide.md).
+
+- **The labels were made by a language model that also helped to write the normalizer.** It
+  read each text twice, in separate sessions, before the CUM was opened. No person has
+  reviewed them one by one, so they are not a reference made by an expert.
+- **They were checked against the CUM**, which registers the substances, the amounts and the
+  form of each product. Where the readings or the CUM did not agree, the evidence is written
+  down. But the lists of this package are made from the CUM too, so agreeing with it is partly
+  agreeing with oneself.
+- There is no measure yet, because the normalizer does not read descriptions yet.
+
+The [data card](docs/data-card.md#how-they-were-labelled) has the method, the counts and the
+limits.
+
 ## Quick start
 
 You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 or newer
@@ -141,6 +157,7 @@ Windows with Python 3.12, 3.13 and 3.14.
 <!-- What this product does not do, and where it can be wrong. -->
 
 - It does not normalize descriptions yet.
+- The 300 labels to measure it come from a language model and not from a person.
 - The source lists keep each source as published, errors included.
 - The form each text leads to is reviewed, but no relation to the FDA and no
   code of the circular is reviewed yet.
