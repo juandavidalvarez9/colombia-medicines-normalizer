@@ -50,8 +50,8 @@ its name, its salt, what it is equivalent to and the amounts written in it.
 20,714 texts lead to one of 3,730 names. The other 333 name several
 ingredients, an excipient or nothing that can be read, and say why.
 
-163 of the names are another name of an ingredient of the list: "Dipirona" says
-in `same_as` that it is "Metamizol". That leaves 3,567 ingredients. Two names are
+223 of the names are another name of an ingredient of the list: "Dipirona" says
+in `same_as` that it is "Metamizol". That leaves 3,507 ingredients. Two names are
 joined when something shows that they are one substance, most often the same
 chemical structure, and each one carries its evidence. An isomer, an isotope or a
 prodrug is another ingredient. So is a vitamin named only by its letter, such as
@@ -68,7 +68,7 @@ synonyms, is not reviewed. Two samples say how good it is:
   did. This sample was read while building the list, not by the reviewer. It is
   what to expect from a text of a new release.
 
-2,164 of the 3,567 ingredients have the FDA's code for the substance, its UNII. They
+2,102 of the 3,507 ingredients have the FDA's code for the substance, its UNII. They
 cover 95.9% of the rows of the composition. Each row says what the code rests on: the
 same chemical structure as in ChEMBL (80.7% of the rows), the name on the FDA's
 page (13.3%) or only a matching name (1.9%). When no code is sure, the row has none
@@ -83,13 +83,13 @@ active ingredients it is registered with.
 
 A brand is not enough to know what a medicine has:
 
-- 844 brands have products with different ingredients, and are flagged
+- 831 brands have products with different ingredients, and are flagged
   `ambiguous`. ACTRON is ibuprofen in some registrations and acetaminophen in
   others.
 - Some names sound like another medicine. GABAPENTAX is thiopental, not
   gabapentin, and CLOTRICAP is itraconazole, not clotrimazole.
 
-A person reviewed 199 of the 16,103 rows of the list: the most used brands, and some that
+A person reviewed 199 of the 16,090 rows of the list: the most used brands, and some that
 sound like another medicine or have several sets of ingredients. The rest is not
 reviewed.
 
@@ -138,14 +138,15 @@ Windows with Python 3.12, 3.13 and 3.14.
 - The synonyms were looked for among the names the CUM uses, so some are still
   apart, above all of vaccines, blood products and biological medicines. No
   person has confirmed the pairs.
-- 86 UNII are reviewed, and 1,403 ingredients have none: each says why. The
+- 86 UNII are reviewed, and 1,405 ingredients have none: each says why. The
   codes are of the base, not of the salt. Simethicone has the code of dimethicone,
-  its active component. There is no ATC code yet.
+  its active component, and three more codes are in more than one ingredient. There
+  is no ATC code yet.
 - 81 names were checked against ChEMBL. The rest are the ones the CUM uses, and
   they are not always the international name (INN).
-- 2,455 of the 16,103 rows of the list of brands come only from registrations
-  held out to measure the rules, and have `split` = `held_out`. They come from the
-  rules alone: except for the samples, nobody looked for errors in them.
+- 2,444 of the 16,090 rows of the list of brands come only from registrations
+  held out to measure the rules, and have `split` = `held_out`. Except for
+  the samples and the names joined by their code, nobody looked for errors in them.
 - 17 units of the CUM have two readings or none, such as KIU, and lead to
   no UCUM code.
 - The definitions of the circular are not copied: the page carries a

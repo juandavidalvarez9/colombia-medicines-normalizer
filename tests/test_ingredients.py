@@ -521,6 +521,14 @@ def test_texts_that_differ_only_in_accents_spaces_or_signs_agree(
         ("dipirona", "metamizol"),
         # An ester stays with its base.
         ("tenofovir-disoproxilo", "tenofovir"),
+        # Found because they shared a UNII.
+        ("alcohol", "etanol"),
+        ("agua-destilada", "agua"),
+        ("cloruro-cromico", "cloruro-de-cromo"),
+        ("factor-antihemofilico-recombinante", "factor-viii-recombinante"),
+        ("factor-humano-vonwillebrand-roc", "factor-von-willebrand"),
+        ("indapamina", "indapamida"),
+        ("thiamine", "tiamina"),
     ],
 )
 def test_names_of_one_substance_are_joined(
@@ -555,6 +563,16 @@ def test_names_of_one_substance_are_joined(
         ("vitamina-d", "colecalciferol", "ergocalciferol"),
         ("vitamina-e", "alfa-tocoferol"),
         ("vitamina-k", "fitomenadiona"),
+        ("vitamina-b3", "acido-nicotinico", "nicotinamida"),
+        # One UNII for all the epoetins, and one for the two enzyme mixtures.
+        (
+            "epoetina-beta",
+            "eritropoyetina",
+            "eritropoyetina-alfa-humana-recombinante",
+        ),
+        ("pancreatina", "pancrelipasa"),
+        # The CUM writes "ACETATO DE ALUMINIO HIDRÓXIDO".
+        ("aluminio-hidroxido", "hidroxido-de-aluminio"),
         # Nothing read says that they are the same.
         ("dimeticona", "simeticona", "dimetilpolisiloxano"),
     ],
@@ -637,6 +655,10 @@ def test_different_substances_have_different_codes(
         ("diosmectita", ""),
         # The acid, not the sodium salt that the source also has.
         ("mifamurtida", "EQD2NNX741"),
+        # Its texts say nicotinamide, and the name can also be nicotinic acid.
+        ("vitamina-b3", ""),
+        # An aluminium acetate, not aluminium hydroxide.
+        ("aluminio-hidroxido", ""),
         # The CUM does not say enough, and a person chose.
         ("alcanfor", "5TJD82A1ET"),
         ("carbonato-de-magnesio", "0E53J927NA"),
@@ -658,6 +680,28 @@ def test_simethicone_has_the_code_of_its_active_component(
     The FDA's page of this code lists "SIMETHICONE COMPONENT DIMETHICONE".
     """
     assert codes["simeticona"].unii == codes["dimeticona"].unii == "92RU3N3Y1O"
+
+
+def test_only_known_ingredients_share_a_code(codes: dict[str, Code]) -> None:
+    """Two names with one code are synonyms to join, a wrong code or one of these.
+
+    The data card says why each group stays apart.
+    """
+    rows: dict[str, set[str]] = {}
+    for row in codes.values():
+        if row.unii:
+            rows.setdefault(row.unii, set()).add(row.id)
+
+    assert {unii: ids for unii, ids in rows.items() if len(ids) > 1} == {
+        "64FS3BFH5W": {
+            "epoetina-beta",
+            "eritropoyetina",
+            "eritropoyetina-alfa-humana-recombinante",
+        },
+        "92RU3N3Y1O": {"dimeticona", "dimetilpolisiloxano", "simeticona"},
+        "FQ3DRG0N5K": {"pancreatina", "pancrelipasa"},
+        "H4N855PNZ1": {"alfa-tocoferol", "vitamina-e"},
+    }
 
 
 def test_the_package_has_no_cas_numbers() -> None:
