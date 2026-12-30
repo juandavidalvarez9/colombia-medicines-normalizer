@@ -9,8 +9,11 @@ from colombia_medicines_normalizer import (
     __version__,
     atc,
     brands,
+    evaluation,
     ingredients,
     labelling,
+    normalizer,
+    output,
     sources,
 )
 
@@ -25,6 +28,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog=PROG, description=DESCRIPTION)
     parser.add_argument("--version", action="version", version=f"{PROG} {__version__}")
     commands = parser.add_subparsers(dest="command", title="commands")
+    _add_normalize(
+        commands.add_parser("normalize", help="read the descriptions of medicines")
+    )
+    _add_evaluate(
+        commands.add_parser(
+            "evaluate", help="measure the normalizer against the labelled descriptions"
+        )
+    )
     sources_parser = commands.add_parser(
         "sources",
         help="download the lists that the others are made from and write them",
@@ -108,6 +119,37 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _add_normalize(parser: argparse.ArgumentParser) -> None:
+    parser.description = (
+        "Say the active ingredients, the strengths and the dosage form of each "
+        "description. What the text does not say, or can be read in two ways, stays "
+        "empty with the reason."
+    )
+    parser.add_argument("text", nargs="*", help="a description, in quotes")
+    parser.add_argument(
+        "--input", type=Path, help="a CSV file in UTF-8 with descriptions, instead"
+    )
+    parser.add_argument("--column", help="the column of the file with the descriptions")
+    parser.add_argument("--output", type=Path, help="the CSV file to write")
+
+
+def _add_evaluate(parser: argparse.ArgumentParser) -> None:
+    parser.description = (
+        "Compare what the normalizer reads in the 300 labelled descriptions with their "
+        "labels, as docs/evaluation.md says, using the lists without what only the "
+        "registrations held out have."
+    )
+    parser.add_argument(
+        "--release",
+        type=Path,
+        help="a release folder of colombia-medicines-catalog, to measure also two "
+        "baselines that copy the CUM and the names of the registrations held out",
+    )
+    parser.add_argument(
+        "--details", type=Path, help="a CSV file to write with every datum compared"
+    )
+
+
 def _add_labelling(parser: argparse.ArgumentParser) -> None:
     parser.description = (
         "Draw the 300 descriptions that measure the normalizer from the registrations "
@@ -140,6 +182,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command is None:
         parser.print_help()
         return 0
+    if args.command == "normalize":
+        file = (args.input, args.column, args.output)
+        if bool(args.text) == any(file) or (any(file) and not all(file)):
+            parser.error(
+                "normalize needs a text, or --input, --column and --output together"
+            )
+        return _normalize_file(*file) if any(file) else _normalize(args.text)
+    if args.command == "evaluate":
+        return _evaluate(args.release, args.details)
     if args.command == "ingredients":
         return _ingredients(args.dest)
     if args.command == "brands":
@@ -149,6 +200,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "labelling":
         return _labelling(args.dest, args.release)
     return _sources(args.dest, args.release, check=args.check)
+
+
+def _normalize(texts: Sequence[str]) -> int:
+    print("\n".join(output.show(normalizer.normalize(text)) for text in texts))
+    return 0
+
+
+def _normalize_file(source: Path, column: str, dest: Path) -> int:
+    try:
+        read, written = output.write(source, column, dest, normalizer.normalize)
+    except (output.InputError, OSError, UnicodeDecodeError) as error:
+        print(f"The descriptions could not be read: {error}")
+        return 1
+    print(f"Read {read} descriptions and wrote {written} rows to {dest}")
+    return 0
+
+
+def _evaluate(release: Path | None, details: Path | None) -> int:
+    try:
+        print(evaluation.report(release, details))
+    except (sources.SourceError, OSError) as error:
+        print(f"The normalizer could not be measured: {error}")
+        return 1
+    return 0
 
 
 def _sources(dest: Path, release: Path | None, *, check: bool) -> int:

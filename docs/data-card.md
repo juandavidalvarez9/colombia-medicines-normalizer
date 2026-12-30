@@ -864,7 +864,8 @@ name with only a brand is labelled without its substance: 139 of the 200 names a
 CUM registers for each product is in another field, `registered`, and what the normalizer
 finds through a brand has to be compared with it and reported apart.
 
-The normalizer does not read descriptions yet, so there is no measure of it here.
+[How the normalizer is measured](evaluation.md) has the result with these labels. Its errors
+have been looked at since, so these 300 are no longer new for whoever changes the rules.
 
 ### How they were labelled
 
