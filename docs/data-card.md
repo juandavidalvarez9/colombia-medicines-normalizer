@@ -285,7 +285,8 @@ counts as a derived work.
 Two files lead each text of the CUM to an active ingredient, named without
 its salt. Rules make them from the CUM and from three files written by hand:
 `overrides.csv` holds the exceptions, `synonyms.csv` the names of one substance
-and `names.csv` the names to show. The list is CC BY-SA 4.0, like the CUM it
+and `names.csv` the names to show. A sixth file, `ingredient_codes.csv`, has the
+FDA's code of each ingredient. The list is CC BY-SA 4.0, like the CUM it
 comes from.
 
 The chemical structures and the spelling of 81 names were read in December 2026 in
@@ -413,6 +414,91 @@ could not be confirmed and keep the CUM's name. ChEMBL lists the names of a
 substance without their language and without saying which is the INN, so `chembl` is
 a good sign and not a proof. An `id` never changes, so "Tiamazol" has the `id`
 `metimazol`.
+
+### `ingredient_codes.csv`
+
+The FDA's code of each ingredient, its
+[UNII](https://www.fda.gov/industry/fda-data-standards-advisory-board/fdas-global-substance-registration-system):
+3,567 rows, one per ingredient that is not a synonym. 2,164 have a code, and they
+cover 95.9% of the composition rows of the CUM.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The `id` of the ingredient |
+| `unii` | The UNII of the ingredient; empty when no code is sure |
+| `parent_unii` | The substance that the source relates the UNII to; empty when `unii` is |
+| `basis` | The kind of evidence, one of the list below; empty when `unii` is |
+| `evidence` | The ChEMBL ID with the same structure, or the FDA's name for the UNII; empty for `translated_name` |
+| `reason` | Why there is no UNII, one of the list below; empty when there is one |
+| `reviewed` | `yes` when a person has reviewed the row, `no` until then |
+
+The codes and the relation come from a copy of the FDA's Global Substance
+Registration System (GSRS), made for another project. The date of that copy is not
+known. It has the names translated into Spanish and is not in this repository:
+only the UNII and the relation were taken from it.
+
+The FDA's page of a code is `https://precision.fda.gov/uniisearch/srs/unii/` followed
+by the UNII. Some pages did not open when the list was made.
+
+The kinds of evidence, from the strongest, and the rows of the CUM they cover:
+
+- `structure`, 1,323 (80.7%): the structure of the UNII gives the same InChIKey as
+  a ChEMBL substance with the name of the ingredient.
+- `fda_name`, 379 (13.3%): the FDA's page of the UNII was read and its name is the
+  ingredient's.
+- `translated_name`, 462 (1.9%): only the name matches, mostly the translated one.
+  These are the weakest.
+
+Why the other 1,403 have none:
+
+- `not_found`, 1,345 (2.7%): no name or structure that was tried leads to a code. Most
+  are extracts, vaccines and names that say more than the substance.
+- `several`, 39 (1.3%): the name fits more than one code and nothing settles which,
+  as in vitamin B12 or chondroitin.
+- `not_confirmed`, 17 (0.1%): a code has a similar name, but neither its structure
+  nor the FDA's page confirms it.
+- `other_substance`, 2 (0.05%): the code found is another substance's. What the source
+  calls diosmectite is bentonite.
+- `not_looked_up`: a new ingredient that nobody has looked up. There is none now.
+
+How to read a code:
+
+- **The UNII is the one of the base**, without water and without the salt that a
+  product declares. Losartan has one code here, and losartan potassium, which has
+  another, is not in the file. An ingredient named by its compound, such as "Carbonato de
+  calcio", has the code of that compound.
+- `parent_unii` is the relation as the source gives it, not always a base. It is the same
+  UNII in 1,919 rows. In the other 245 it can be an ion of a salt or the substance
+  that the body turns a prodrug into.
+- 56 codes are in more than one row, 124 rows in all. Most are misspellings and
+  names of one substance that `synonyms.csv` does not join yet, such as "Etanol"
+  and "Alcohol".
+- 175 of the codes were found by a similar spelling or another name, as in
+  "Indapamina" for indapamide, and nobody has reviewed them. Each was kept only when the structure, the FDA's page or, for the
+  few whose page did not open, a public list of UNII confirmed it.
+
+Five codes are a choice, because the CUM does not say enough:
+
+- **Simethicone has the code of dimethicone**, `92RU3N3Y1O`. It is the code of its
+  active component: the FDA's page lists "SIMETHICONE COMPONENT DIMETHICONE". No code of
+  simethicone itself was found. They stay two ingredients with one code.
+- Camphor has `5TJD82A1ET`, the synthetic one, because the FDA's page lists the plain
+  name "CAMPHOR" there. The CUM does not say whether it is natural.
+- Vitamin E has the code of alpha-tocopherol, lactose the one with no form
+  stated, and magnesium carbonate the one with water, which is the one that the FDA
+  calls by that name.
+
+**86 codes are reviewed.** A person who knows the regulation chose, on 2026-12-29,
+between two substances for 108 ingredients. 100 were drawn at random from the
+links, and in the other 8 both substances were wrong, to test the review:
+
+- Of the 100, 87 answers were the code of this list. 12 were the salt or the hydrate instead of the
+  base, and one was another substance. Those 13 codes stay as they were, not reviewed.
+- One of the 87, mifamurtide, had the code of its sodium salt. It was found afterwards,
+  is corrected and is not reviewed. So 99 of the 100 codes drawn were right.
+- In none of the 8 did the answer say that both were wrong: three took a wrong
+  substance and five said "I do not know". So the 86 do not rest on the answers alone.
+  Each was also checked against its structure, the FDA's page or, for tinzaparin, a public list.
 
 ### How the rules read a text
 
@@ -644,6 +730,10 @@ for every pull request that changes how the sources are read.
 `cum_ingredients.csv`, `overrides.csv`, `synonyms.csv` and `names.csv`. The tests
 fail when the list is not what the rules and those files give. Rows that a person has reviewed stay as
 they are, and the tests fail if a new rule would lead them somewhere else.
+
+`ingredient_codes.csv` is not made again by any command, because the copy of the
+GSRS is not here. `uv run colnorm ingredients` keeps its rows, adds one with
+`not_looked_up` for each new ingredient and drops the ones that become synonyms.
 
 `uv run colnorm brands` makes the list of brands again from `cum_products.csv`,
 the list of active ingredients and `brand_overrides.csv`. It stops, and the

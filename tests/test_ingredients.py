@@ -6,6 +6,7 @@ tests check the list the package carries.
 """
 
 import dataclasses
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,7 @@ from colombia_medicines_normalizer import ingredients, sources
 from colombia_medicines_normalizer.cli import main
 from colombia_medicines_normalizer.ingredient_rules import squash
 from colombia_medicines_normalizer.ingredients import (
+    Code,
     Ingredient,
     IngredientsError,
     Name,
@@ -44,6 +46,10 @@ OVERRIDES = [
 ]
 SYNONYMS = [Synonym("folacina", "acido-folico", "structure", "", "La misma")]
 NAMES = [Name("losartan", "Losartán", "chembl", "")]
+CODES = [
+    Code("acido-folico", "935E97BOY8", "935E97BOY8", "structure", "X1", "", "no"),
+    Code("losartan", "JMS50MPO89", "", "translated_name", "", "", "no"),
+]
 
 
 def write(path: Path, kind: type, items: list[Any]) -> None:
@@ -60,10 +66,12 @@ def folders(tmp_path: Path) -> tuple[Path, Path]:
     write(folder / ingredients.OVERRIDES, Override, OVERRIDES)
     write(folder / ingredients.SYNONYMS, Synonym, SYNONYMS)
     write(folder / ingredients.NAMES, Name, NAMES)
+    write(folder / ingredients.CODES, Code, CODES)
     ingredients.write(folder, source_dir)
     return folder, source_dir
 
 
+CODE_FILE = ingredients.CODES
 Change = Callable[..., list[str]]
 
 
@@ -82,6 +90,7 @@ def check_with(folders: tuple[Path, Path]) -> Change:
             ingredients.OVERRIDES: overrides,
             ingredients.SYNONYMS: synonyms,
             ingredients.NAMES: names,
+            ingredients.CODES: ingredients.read_codes(folder),
         }
         rows = lists[file]
         changed = [
@@ -372,6 +381,15 @@ def test_two_rows_for_one_id_are_reported(folders: tuple[Path, Path]) -> None:
     assert "losartan: has more than one name" in problems
 
 
+def test_a_new_ingredient_waits_for_its_code(folders: tuple[Path, Path]) -> None:
+    codes = {row.id: row for row in ingredients.read_codes(folders[0])}
+
+    # "folacina" is a synonym, so it has no row.
+    assert list(codes) == ["acido-folico", "ibuprofeno", "losartan"]
+    assert codes["losartan"] == CODES[1]
+    assert codes["ibuprofeno"].reason == "not_looked_up"
+
+
 # The rules of the list ----------------------------------------------------------
 
 
@@ -416,7 +434,8 @@ def test_a_list_that_follows_every_rule_has_no_problems(
         ("overrides.csv", "LOZARTAN", {"flag": "odd"}, "unknown flag"),
         ("overrides.csv", "LOZARTAN", {"ingredient": ""}, "an ingredient or a flag"),
         ("overrides.csv", "LOZARTAN", {"ingredient": "x"}, "unknown ingredient 'x'"),
-        ("ingredients.csv", "folacina", {"same_as": ""}, "the files by hand give"),
+        ("ingredients.csv", "folacina", {"same_as": ""}, "0 rows of codes, not one"),
+        ("names.csv", "losartan", {"name": "Losartano"}, "the files by hand give"),
         ("synonyms.csv", "folacina", {"id": "x"}, "x: unknown ingredient 'x'"),
         ("synonyms.csv", "folacina", {"same_as": "x"}, "unknown ingredient 'x'"),
         ("synonyms.csv", "folacina", {"same_as": "folacina"}, "another synonym"),
@@ -425,6 +444,19 @@ def test_a_list_that_follows_every_rule_has_no_problems(
         ("names.csv", "losartan", {"id": "x"}, "unknown ingredient 'x'"),
         ("names.csv", "losartan", {"id": "folacina"}, "is a synonym"),
         ("names.csv", "losartan", {"source": "who"}, "unknown source"),
+        (CODE_FILE, "losartan", {"id": "x"}, "'x': has a code but is not a current"),
+        (CODE_FILE, "losartan", {"id": "x"}, "losartan: has 0 rows of codes"),
+        (CODE_FILE, "losartan", {"id": "folacina"}, "is not a current ingredient"),
+        (CODE_FILE, "losartan", {"unii": "JMS50MPO98"}, "is not a UNII"),
+        (CODE_FILE, "losartan", {"unii": "JMS50MPO8"}, "is not a UNII"),
+        (CODE_FILE, "losartan", {"parent_unii": "X"}, "'X' is not a UNII"),
+        (CODE_FILE, "losartan", {"reason": "several"}, "and a reason for none"),
+        (CODE_FILE, "losartan", {"basis": "odd"}, "unknown basis 'odd'"),
+        (CODE_FILE, "losartan", {"evidence": "X"}, "does not fit the basis"),
+        (CODE_FILE, "losartan", {"basis": "fda_name"}, "does not fit the basis"),
+        (CODE_FILE, "losartan", {"reviewed": ""}, "the review of the code"),
+        (CODE_FILE, "ibuprofeno", {"reason": ""}, "unknown reason ''"),
+        (CODE_FILE, "ibuprofeno", {"basis": "structure"}, "that it does not have"),
     ],
 )
 def test_a_broken_rule_is_reported(
@@ -563,3 +595,80 @@ def test_cli_ingredients_needs_the_overrides(
 
     assert code == 1
     assert "could not be written" in capsys.readouterr().out
+
+
+# The codes the package carries --------------------------------------------------
+
+CAS_NUMBER = re.compile(r"\b(\d{2,7})-(\d{2})-(\d)\b")
+
+
+@pytest.fixture(scope="module")
+def codes() -> dict[str, Code]:
+    return {row.id: row for row in ingredients.read_codes()}
+
+
+@pytest.mark.parametrize(
+    ("one", "other"),
+    [
+        ("omeprazol", "esomeprazol"),
+        ("salbutamol", "levosalbutamol"),
+        ("aciclovir", "valaciclovir"),
+        ("doxorubicina", "epirubicina"),
+        ("medroxiprogesterona", "didrogesterona"),
+        ("fenofibrato", "acido-fenofibrico"),
+    ],
+)
+def test_different_substances_have_different_codes(
+    codes: dict[str, Code], one: str, other: str
+) -> None:
+    assert codes[one].unii != codes[other].unii
+
+
+@pytest.mark.parametrize(
+    ("ingredient", "unii"),
+    [
+        # The base, not the salt or the hydrate that the source also has.
+        ("clindamicina", "3U02EL437C"),
+        ("metamizol", "934T64RMNJ"),
+        ("tenofovir", "W4HFE001U5"),
+        # The source calls other substances by these names.
+        ("policarbofilo", "W25LM17A4W"),
+        ("didrogesterona", "90I02KLE8K"),
+        ("diosmectita", ""),
+        # The acid, not the sodium salt that the source also has.
+        ("mifamurtida", "EQD2NNX741"),
+        # The CUM does not say enough, and a person chose.
+        ("alcanfor", "5TJD82A1ET"),
+        ("carbonato-de-magnesio", "0E53J927NA"),
+        ("lactosa", "J2B2A4N98G"),
+        ("vitamina-e", "H4N855PNZ1"),
+    ],
+)
+def test_the_code_is_of_the_ingredient(
+    codes: dict[str, Code], ingredient: str, unii: str
+) -> None:
+    assert codes[ingredient].unii == unii
+
+
+def test_simethicone_has_the_code_of_its_active_component(
+    codes: dict[str, Code],
+) -> None:
+    """The one exception: no code of simethicone itself was found.
+
+    The FDA's page of this code lists "SIMETHICONE COMPONENT DIMETHICONE".
+    """
+    assert codes["simeticona"].unii == codes["dimeticona"].unii == "92RU3N3Y1O"
+
+
+def test_the_package_has_no_cas_numbers() -> None:
+    """CAS numbers need a license to be published, so none may slip in."""
+
+    def is_one(first: str, second: str, last: str) -> bool:
+        digits = [int(each) for each in reversed(first + second)]
+        return sum(n * d for n, d in enumerate(digits, 1)) % 10 == int(last)
+
+    assert is_one("7732", "18", "5")  # water: the test can tell one
+    folder = Path(ingredients.__file__).parent
+    for path in [*folder.rglob("*.csv"), *folder.rglob("*.json")]:
+        found = CAS_NUMBER.findall(path.read_text(encoding="utf-8"))
+        assert not [each for each in found if is_one(*each)], path.name
