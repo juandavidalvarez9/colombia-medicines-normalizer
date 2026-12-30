@@ -27,7 +27,8 @@
     "sha256": {
       "registros.parquet": "b6033cfe732a64634dc77ff68772936270653bec8aa877aa4bf0cdf94d8f1f8b",
       "presentaciones.parquet": "9b974b36f2ffcc69fe18051c36e61dd49ad67999ce6c6f25de42a58290d9481c",
-      "composicion.parquet": "9d26e984c4cda7aa5021ca796dc1b6091b0de14d3ddbaf95f71c9f268e7f7b95"
+      "composicion.parquet": "9d26e984c4cda7aa5021ca796dc1b6091b0de14d3ddbaf95f71c9f268e7f7b95",
+      "atc.parquet": "ff1e61d30207ecfbedfa6c9fd258d328187463273fcfc91a5865a3bdb4c4dc7e"
     },
     "registrations_without_form": 156,
     "components_without_unit": 7,
@@ -42,6 +43,7 @@
     "fda_units.csv": 61,
     "cum_units.csv": 194,
     "cum_ingredients.csv": 21047,
-    "cum_products.csv": 35120
+    "cum_products.csv": 35120,
+    "cum_atc.csv": 18626
   }
 }

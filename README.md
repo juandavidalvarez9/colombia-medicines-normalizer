@@ -17,12 +17,12 @@ This project is being built. It does not normalize descriptions yet.
 
 ## Data
 
-The package carries eight source lists. Four are of dosage forms: the
+The package carries nine source lists. Four are of dosage forms: the
 vocabulary and the codes of INVIMA's Circular 420 of 2006, the FDA's dosage
 form terms, and the forms written in the CUM. Two are of units: the UCUM
-codes the FDA accepts and the units written in the CUM. The last two have the
-texts of the CUM that name an active ingredient, and the names of its products
-with the ingredients of each one. Each list says where
+codes the FDA accepts and the units written in the CUM. The last three have the
+texts of the CUM that name an active ingredient, the names of its products with
+the ingredients of each one, and the ATC codes that those products declare. Each list says where
 it came from, and `sources.json` records the address, time and SHA-256 of
 each download. The
 [data card](docs/data-card.md) describes each list and its terms of use.
@@ -74,6 +74,20 @@ same chemical structure as in ChEMBL (80.7% of the rows), the name on the FDA's
 page (13.3%) or only a matching name (1.9%). When no code is sure, the row has none
 and says why. A person reviewed 86 of the codes; in a sample of 100 drawn at random,
 99 were right.
+
+The CUM declares ATC codes, the World Health Organization's classification of
+medicines, for products with only one of 2,188 ingredients. 362 of them have several
+codes, often because the ATC gives one for each use: metronidazole has five, for the
+mouth, the skin, the vagina, bacteria and protozoa. The package has each code as the CUM
+declares it, with a warning when nothing confirms that it is the ingredient's: 683 of
+the 2,753 pairs of ingredient and code, which are 3.6% of the declarations.
+
+- A code of another substance is not corrected, it is flagged. The CUM gives
+  roxadustat, for anemia, the code of abiraterone, for cancer.
+- A warning says "not confirmed", not "wrong". Of 100 drawn at random, 67 were right to
+  warn, 29 were on a good code and 4 could not be settled.
+- Of 100 codes without a warning drawn at random, none was another substance's, and 3
+  were not in the ATC index. With 100, up to 4% could still be.
 
 The CUM has no field for the brand: it writes "NORVAS® 10 MG TABLETAS" in one
 text. Rules read the brand in the names of the products, and leave out the
@@ -140,8 +154,15 @@ Windows with Python 3.12, 3.13 and 3.14.
   person has confirmed the pairs.
 - 86 UNII are reviewed, and 1,405 ingredients have none: each says why. The
   codes are of the base, not of the salt. Simethicone has the code of dimethicone,
-  its active component, and three more codes are in more than one ingredient. There
-  is no ATC code yet.
+  its active component, and three more codes are in more than one ingredient.
+- The ATC codes are the ones the CUM declares, not a classification made here. 1,319
+  ingredients have none: 1,277 are only in combinations, whose code is not of each
+  ingredient, and 42 are in products without a code. No code is reviewed. The names
+  and the doses of the ATC are not copied, because its index cannot be.
+- A code without a warning belongs to the ingredient, but it may not be the one for the
+  route or the use of a product. 140 rows have a code that the ATC has retired, and
+  say so. 35 more have a code that ends in 90 or above, and the ones looked up are
+  not in the index.
 - 81 names were checked against ChEMBL. The rest are the ones the CUM uses, and
   they are not always the international name (INN).
 - 2,444 of the 16,090 rows of the list of brands come only from registrations

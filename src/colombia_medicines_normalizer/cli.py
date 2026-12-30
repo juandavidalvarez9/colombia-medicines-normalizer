@@ -5,7 +5,7 @@ import os
 from collections.abc import Sequence
 from pathlib import Path
 
-from colombia_medicines_normalizer import __version__, brands, ingredients, sources
+from colombia_medicines_normalizer import __version__, atc, brands, ingredients, sources
 
 PROG = "colnorm"
 DESCRIPTION = (
@@ -77,6 +77,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="folder with brand_overrides.csv, for the list "
         "(default: the package's own)",
     )
+    atc_parser = commands.add_parser(
+        "atc",
+        help="make the list of ATC codes again from the CUM's products",
+        description=(
+            "Write the ATC codes that the CUM declares for the products with one "
+            "active ingredient, with a warning when a code may be another "
+            "substance's. A reviewed row stays reviewed."
+        ),
+    )
+    atc_parser.add_argument(
+        "--dest",
+        type=Path,
+        default=atc.DEFAULT_DIR,
+        help="folder with the list of ingredients, atc_checks.csv and "
+        "atc_retired.csv, for the list (default: the package's own)",
+    )
     return parser
 
 
@@ -96,6 +112,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _ingredients(args.dest)
     if args.command == "brands":
         return _brands(args.dest)
+    if args.command == "atc":
+        return _atc(args.dest)
     return _sources(args.dest, args.release, check=args.check)
 
 
@@ -154,4 +172,19 @@ def _brands(dest: Path) -> int:
         print(f"The brands could not be written: {error}")
         return 1
     print(f"Wrote {rows} {'row' if rows == 1 else 'rows'} to {dest / brands.BRANDS}")
+    return 0
+
+
+def _atc(dest: Path) -> int:
+    try:
+        rows = atc.write(dest)
+    except (
+        atc.AtcError,
+        ingredients.IngredientsError,
+        sources.SourceError,
+        OSError,
+    ) as error:
+        print(f"The ATC codes could not be written: {error}")
+        return 1
+    print(f"Wrote {rows} {'row' if rows == 1 else 'rows'} to {dest / atc.ATC}")
     return 0

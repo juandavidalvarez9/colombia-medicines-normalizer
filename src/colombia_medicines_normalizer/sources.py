@@ -16,8 +16,13 @@ For units, the same NCI file has the UCUM codes the FDA accepts in its
 labels, and the CUM shows each unit as it is written, with how much uses it.
 
 For active ingredients, the CUM is the only source: each text as written, with
-how much uses it. The names and codes of the WHO and the FDA come later. The
-brands are read in the names of the products, each with its ingredients.
+how much uses it. The brands are read in the names of the products, each with its
+ingredients.
+
+The CUM also gives the ATC code that each registration declares, and a name for
+each code. That name says which ingredient the code is for. It is compared with
+the ingredients of the product here and is not written in any list: the names of
+the ATC belong to the WHO Collaborating Centre, whose index cannot be copied.
 
 `build` downloads them and writes one CSV file per list, plus sources.json
 with the address, time, size and SHA-256 of each download. `check` builds
@@ -44,6 +49,14 @@ import duckdb
 from colombia_medicines_catalog.sql import quote_text
 
 from colombia_medicines_normalizer import __version__
+from colombia_medicines_normalizer.ingredient_rules import (
+    CATIONS,
+    METAL_ADJECTIVES,
+    METAL_OF,
+    METALS,
+    SALTS,
+    plain,
+)
 
 INVIMA_URL = (
     "https://normograma.invima.gov.co/normograma/compilacion/docs/"
@@ -75,7 +88,8 @@ TIMEOUT_SECONDS = 60.0
 FORM_TABLES = ("registros.parquet", "presentaciones.parquet")
 UNIT_TABLES = ("composicion.parquet",)
 PRODUCT_TABLES = ("presentaciones.parquet", "composicion.parquet")
-CUM_TABLES = (*FORM_TABLES, *UNIT_TABLES)
+ATC_TABLES = ("composicion.parquet", "atc.parquet")
+CUM_TABLES = (*FORM_TABLES, *UNIT_TABLES, "atc.parquet")
 DEFAULT_DEST = Path(__file__).parent / "data" / "sources"
 MANIFEST = "sources.json"
 
@@ -168,6 +182,22 @@ class CumProduct:
 
     product: str
     ingredients: str
+    registrations: int
+    held_out_registrations: int
+
+
+@dataclass(frozen=True)
+class CumAtc:
+    """An ATC code that the CUM declares for products with these ingredients.
+
+    `ingredients` joins the texts as in `CumProduct`. `named` joins, of those
+    texts, the ones that the CUM's own name for the code names; it is empty when
+    that name is another one. `atc` is empty when the product has no code.
+    """
+
+    ingredients: str
+    atc: str
+    named: str
     registrations: int
     held_out_registrations: int
 
@@ -489,6 +519,132 @@ def cum_products(release: Path) -> tuple[list[CumProduct], int]:
     return products, len(set_apart)
 
 
+def cum_atc(release: Path) -> list[CumAtc]:
+    """Each code with the ingredients of the products that declare it."""
+    _need(release, ATC_TABLES)
+    composicion = quote_text((release / "composicion.parquet").as_posix())
+    atc = quote_text((release / "atc.parquet").as_posix())
+    with duckdb.connect() as connection:
+        rows = connection.execute(
+            "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
+            "list_sort(list(DISTINCT principioactivo)) AS texts "
+            f"FROM read_parquet({composicion}) "
+            "WHERE principioactivo IS NOT NULL GROUP BY ALL), "
+            "a AS (SELECT source_dataset, expediente, consecutivocum, atc, "
+            "list_sort(list(DISTINCT descripcionatc)) AS names "
+            f"FROM read_parquet({atc}) GROUP BY ALL) "
+            "SELECT texts, atc, names, list(DISTINCT (source_dataset, expediente)) "
+            "FROM c LEFT JOIN a USING (source_dataset, expediente, consecutivocum) "
+            "GROUP BY ALL"
+        ).fetchall()
+    found: dict[tuple[str, str], tuple[set[str], set[tuple[str, str]]]] = {}
+    for texts, code, names, numbers in rows:
+        ordered = sorted(map(str, texts))
+        named, registrations = found.setdefault(
+            (join_texts(ordered), str(code or "")), (set(), set())
+        )
+        registrations.update(numbers)
+        named.update(
+            text
+            for text in ordered
+            if any(names_text(str(name), text) for name in names or ())
+        )
+    lists = [
+        CumAtc(
+            ingredients=joined,
+            atc=code,
+            named=join_texts(sorted(named)),
+            registrations=len(numbers),
+            held_out_registrations=sum(held_out(str(number)) for _, number in numbers),
+        )
+        for (joined, code), (named, numbers) in found.items()
+    ]
+    return sorted(lists, key=lambda row: (row.ingredients, row.atc))
+
+
+# Words of the name of a code that do not say which substance it is.
+LINKS = frozenset(
+    {"DE", "DEL", "LA", "EL", "LOS", "LAS", "EN", "PARA", "POR"}
+    | {"ACIDO", "ACID", "BASE", "COAGULACION"}
+)
+# What the name of a code adds to a substance that is already named.
+ASIDE = re.compile(r"\( ?(?:VIT [A-Z]\d*|LEVOROTATORIA|99MTC) ?\)")
+SALT_WORDS = (
+    SALTS
+    | CATIONS
+    | METALS
+    | METAL_ADJECTIVES
+    | {"MEDOXIMIL", "MONOHIDRATO", "SULFONATO"}
+)
+# Letters that Spanish, English and misspelled names change for one another.
+SOUNDS = (
+    ("PH", "F"), ("TH", "T"), ("CH", "C"), ("QU", "C"), ("SC", "C"),
+    ("Y", "I"), ("Z", "C"), ("K", "C"), ("S", "C"),
+)  # fmt: skip
+ENDING = re.compile(r"(?:ICO|ICA|ATO|INA|INO|INE|IN|IDO|IDA|IDE|UM|O|A|E)$")
+# A shorter word tells substances apart with one letter.
+LONG = 7
+
+
+def names_text(name: str, text: str) -> bool:
+    """Whether the CUM's name of an ATC code names the substance of a text.
+
+    Every word of the name has to be in the text, without its ending: "GABAPENTIN"
+    names "GABAPENTINA". So the name of a group or of a combination names no text.
+    A salt counts only when the name has nothing else, as in "SODIO CLORURO".
+    """
+    wanted = _name_words(ASIDE.sub(" ", plain(name)))
+    wanted = [word for word in wanted if word not in SALT_WORDS] or wanted
+    words = _name_words(plain(text))
+    stems = {_stem(word) for word in words}
+    # "ACETIL COLINA" and "CLORHEXIDINAGLUCONATO" are written without care.
+    glued = [_stem("".join(words[start : start + 2])) for start in range(len(words))]
+
+    def there(word: str) -> bool:
+        stem = _stem(word)
+        if stem in stems:
+            return True
+        return len(stem) >= LONG and (
+            any(each.startswith(stem) for each in glued)
+            or any(len(each) >= LONG and _slip(stem, each) for each in stems)
+        )
+
+    return bool(wanted) and all(there(word) for word in wanted)
+
+
+def _name_words(text: str) -> list[str]:
+    found = re.findall(r"[A-Z]+|\d+[A-Z]?", text)
+    return [word for word in found if word not in LINKS]
+
+
+def _stem(word: str) -> str:
+    """The word without its ending, with one letter for each sound."""
+    word = METAL_OF.get(word, word)
+    if len(word) < 4 or not word.isalpha():
+        return word
+    word = re.sub(r"(?<=[A-Z]{4}[AEIO])S$", "", word)
+    for letters, one in SOUNDS:
+        word = word.replace(letters, one)
+    word = re.sub(r"(.)\1", r"\1", word)
+    short = ENDING.sub("", word)
+    return short if len(short) >= 4 else word
+
+
+def _slip(one: str, other: str) -> bool:
+    """Whether a letter is missing or two letters are in each other's place."""
+    short, long = sorted((one, other), key=len)
+    if len(long) == len(short) + 1:
+        return any(long[:at] + long[at + 1 :] == short for at in range(len(long)))
+    apart = [at for at in range(len(short)) if short[at] != long[at]]
+    return (
+        len(short) == len(long)
+        and len(apart) == 2
+        and apart[1] == apart[0] + 1
+        and short[apart[0]] == long[apart[1]]
+        and short[apart[1]] == long[apart[0]]
+    )
+
+
 def join_texts(texts: Sequence[str]) -> str:
     """Several texts in one field; a semicolon of a text is written "\\;"."""
     return "; ".join(text.replace(";", "\\;") for text in texts)
@@ -582,6 +738,7 @@ LISTS: dict[str, type] = {
     "cum_units.csv": CumUnit,
     "cum_ingredients.csv": CumIngredient,
     "cum_products.csv": CumProduct,
+    "cum_atc.csv": CumAtc,
 }
 
 
@@ -647,6 +804,11 @@ def build(dest: Path, release: Path) -> Report:
         products, products_held_out = cum_products(release)
     except SourceError as error:
         problems.extend(f"CUM: {problem}" for problem in error.problems)
+    atc: list[CumAtc] = []
+    try:
+        atc = cum_atc(release)
+    except SourceError as error:
+        problems.extend(f"CUM: {problem}" for problem in error.problems)
     if problems:
         raise SourceError(problems)
 
@@ -659,6 +821,7 @@ def build(dest: Path, release: Path) -> Report:
         "cum_units.csv": units,
         "cum_ingredients.csv": ingredients,
         "cum_products.csv": products,
+        "cum_atc.csv": atc,
     }
     manifest: dict[str, Any] = {
         key: {

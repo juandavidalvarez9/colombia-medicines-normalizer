@@ -21,6 +21,7 @@ from colombia_medicines_catalog.sql import quote_text
 from colombia_medicines_normalizer import sources
 from colombia_medicines_normalizer.cli import main
 from colombia_medicines_normalizer.sources import (
+    CumAtc,
     CumForm,
     CumIngredient,
     CumProduct,
@@ -264,6 +265,16 @@ def make_release(folder: Path) -> Path:
             "principioactivo)) "
             f"TO {quote_text((folder / 'composicion.parquet').as_posix())}"
         )
+        connection.execute(
+            "COPY (SELECT * FROM (VALUES "
+            "('ds1', '1', '1', 'M01AE01', 'IBUPROFENO'), "
+            "('ds1', '1', '2', 'M01AE01', 'IBUPROFENO'), "
+            "('ds1', '2', '1', 'M01AE01', 'IBUPROFENO'), "
+            "('ds2', '1', '1', 'V08AA05', 'OTRO ACIDO')) "
+            "AS t(source_dataset, expediente, consecutivocum, atc, "
+            "descripcionatc)) "
+            f"TO {quote_text((folder / 'atc.parquet').as_posix())}"
+        )
     (folder / "manifest.json").write_text(
         json.dumps({"snapshot": "2026-11-16"}), encoding="utf-8"
     )
@@ -356,6 +367,67 @@ def test_cum_products_need_the_composition_table(tmp_path: Path) -> None:
 
     with pytest.raises(SourceError, match=r"composicion\.parquet"):
         sources.cum_products(release)
+
+
+def test_cum_atc_says_which_texts_the_name_of_the_code_names(tmp_path: Path) -> None:
+    rows = sources.cum_atc(make_release(tmp_path / "release"))
+
+    assert sources.held_out("1")
+    assert rows == [
+        CumAtc("EXCESO 6.0%", "", "", 1, int(sources.held_out("3"))),
+        CumAtc("IBUPROFENO", "M01AE01", "IBUPROFENO", 1, 1),
+        CumAtc("IBUPROFENO", "V08AA05", "", 1, 1),
+        CumAtc("Ibuprofeno", "M01AE01", "Ibuprofeno", 1, 0),
+    ]
+
+
+def test_cum_atc_needs_the_table_of_codes(tmp_path: Path) -> None:
+    release = make_release(tmp_path / "release")
+    (release / "atc.parquet").unlink()
+
+    with pytest.raises(SourceError, match=r"atc\.parquet"):
+        sources.cum_atc(release)
+
+
+@pytest.mark.parametrize(
+    ("name", "text"),
+    [
+        ("GABAPENTIN", "GABAPENTINA 300 MG"),
+        ("SODIO CLORURO", "CLORURO DE SODIO"),
+        ("TRIHEXIFENIDIL", "TRIHEXIFENIDILO CLORHIDRATO"),
+        # The salt of the name does not have to be in the text.
+        ("MIDAZOLAM MALEATO", "MIDAZOLAM"),
+        # Words written together, a letter that is missing and two swapped.
+        ("CLORHEXIDINA", "CLORHEXIDINAGLUCONATO"),
+        ("ACETILCISTEINA", "ACETIL CISTEINA"),
+        ("METOCLOPRAMIDA", "METOCLORPAMIDA HCL METOCLOPAMIDA"),
+        ("ALPRAZOLAM", "ALPARZOLAM"),
+        ("TOCOFEROL (VIT E)", "ALFA TOCOFEROL"),
+    ],
+)
+def test_the_name_of_a_code_names_its_substance(name: str, text: str) -> None:
+    assert sources.names_text(name, text)
+
+
+@pytest.mark.parametrize(
+    ("name", "text"),
+    [
+        # A group and a combination name no substance.
+        ("OTRAS VACUNAS VIRALES", "VACUNA"),
+        ("AMLODIPINO Y DIURETICOS", "AMLODIPINO"),
+        # A shared salt or word is not enough.
+        ("POTASIO CLORURO", "CLORURO DE SODIO"),
+        ("CEFALEXINA", "CEFADROXILO"),
+        ("INSULINA GLARGINA", "INSULINA HUMANA"),
+        # Short names are not corrected.
+        ("TACRINA", "TAURINA"),
+        ("", "IBUPROFENO"),
+    ],
+)
+def test_the_name_of_a_code_does_not_name_another_substance(
+    name: str, text: str
+) -> None:
+    assert not sources.names_text(name, text)
 
 
 @pytest.mark.parametrize(
@@ -540,6 +612,7 @@ def test_build_writes_each_list_and_where_it_came_from(
         "cum_units.csv": 3,
         "cum_ingredients.csv": 3,
         "cum_products.csv": 2,
+        "cum_atc.csv": 4,
     }
     assert read_csv(out / "invima_circular_420_codes.csv")[0] == {
         "name": "GASES",
@@ -565,6 +638,7 @@ def test_build_writes_each_list_and_where_it_came_from(
             "registros.parquet": "aa",
             "presentaciones.parquet": "bb",
             "composicion.parquet": "dd",
+            "atc.parquet": "cc",
         },
         "registrations_without_form": 1,
         "components_without_unit": 1,
@@ -622,6 +696,7 @@ def test_build_reports_every_source_it_cannot_read(
         "INVIMA",
         "FDA",
         "NCI",
+        "CUM",
         "CUM",
         "CUM",
         "CUM",
@@ -760,6 +835,7 @@ def test_cli_sources_writes_the_lists(
         "  cum_units.csv                       3 rows",
         "  cum_ingredients.csv                 3 rows",
         "  cum_products.csv                    2 rows",
+        "  cum_atc.csv                         4 rows",
     ]
 
 
