@@ -1,0 +1,96 @@
+name: Test page
+
+# Builds the test page, opens it in headless Chrome, compares it with
+# `colnorm normalize` and publishes it on GitHub Pages. If a test fails, nothing
+# is published and the old page stays. Pull requests do the same but do not
+# publish; they keep pictures of the page to look at.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/demo.yml"
+      - "src/**"
+      - "tests/test_demo.py"
+      - "tests/test_demo_browser.py"
+      - "uv.lock"
+  # Run it by hand from the Actions tab.
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/demo.yml"
+      - "src/**"
+      - "tests/test_demo.py"
+      - "tests/test_demo_browser.py"
+      - "uv.lock"
+
+permissions:
+  contents: read
+
+# One deployment at a time, and never one cancelled halfway.
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build and test the page
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Install the pinned dependencies
+        run: uv sync --locked
+
+      - name: Open the page in headless Chrome
+        env:
+          DEMO_SHOTS: ${{ github.workspace }}/out/pictures
+        run: |
+          mkdir -p "$DEMO_SHOTS"
+          uv run poe test-browser
+
+      - name: Keep the pictures of the page
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: out/pictures
+          retention-days: 14
+
+      - name: Build the page
+        run: uv run colnorm demo --dest out/site
+
+      - name: Save the page for the deployment
+        if: >-
+          github.event_name != 'pull_request'
+          && github.ref_name == github.event.repository.default_branch
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: out/site
+
+  deploy:
+    name: publish the page on GitHub Pages
+    needs: build
+    if: >-
+      github.event_name != 'pull_request'
+      && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write # deploy to GitHub Pages
+      id-token: write # prove to Pages that the deployment comes from here
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the page
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
