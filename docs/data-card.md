@@ -1197,7 +1197,15 @@ prescription are not here because none changes.
 `uv run colnorm sources` downloads the sources and writes the lists, and
 `uv run colnorm sources --check` says which lists differ from the sources
 today. The "Sources" workflow runs the check on GitHub's servers
-for every pull request that changes how the sources are read.
+for every pull request that changes how the sources are read. A new release of the CUM
+always changes the counts, so from that day the check fails until the lists are written again.
+
+`uv run colnorm news` says only what somebody has to look at: the dosage forms, units and
+active ingredients that the CUM did not have, and any change in the FDA's terms, in its units
+and in Circular 420. It reads the new texts of the CUM with the rules, and gives apart the ones
+that only write a known ingredient in another way. The same workflow runs it every week and
+[tells what is new in an issue](decisions/0006-weekly-look.md), which is closed when the lists have it. It
+does not look at the products, the brands or the ATC codes, nor at what the CUM no longer has.
 
 `uv run colnorm ingredients` makes the list of active ingredients again from
 `cum_ingredients.csv`, `overrides.csv`, `synonyms.csv` and `names.csv`. The tests

@@ -3,7 +3,7 @@
 `colnorm serve` starts it. `POST /normalize` takes a list of descriptions and gives,
 for each one and in the same order, what `normalize` gives, so the library, the command
 and the API say the same. The documentation is made from this code: `/openapi.json` for
-a program and `/docs` for a person.
+a program and `/docs` for a person, where `/` leads too.
 
 It needs FastAPI and uvicorn, which come with `colombia-medicines-normalizer[api]`. Only
 this file imports them.
@@ -17,7 +17,7 @@ from typing import Annotated, Any
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field, StringConstraints
 
 from colombia_medicines_normalizer import __version__, sources
@@ -143,6 +143,12 @@ def get_health() -> Health:
         version=__version__,
         cum_release=manifest["cum"]["release"].removeprefix("data-"),
     )
+
+
+# Not in the documentation: it is only for a person who opens the address in a browser.
+@app.get("/", include_in_schema=False)
+def get_root() -> RedirectResponse:
+    return RedirectResponse("/docs")
 
 
 def serve(host: str, port: int) -> None:

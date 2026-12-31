@@ -201,6 +201,17 @@ def test_the_page_of_the_documentation_opens(client: TestClient) -> None:
     assert "/openapi.json" in client.get("/docs").text
 
 
+def test_the_root_leads_to_the_documentation(
+    client: TestClient, openapi: dict[str, Any]
+) -> None:
+    """It is the address that `colnorm serve` prints, and what a person opens first."""
+    answer = client.get("/", follow_redirects=False)
+
+    assert (answer.status_code, answer.headers["location"]) == (307, "/docs")
+    assert client.get("/").text == client.get("/docs").text
+    assert "/" not in openapi["paths"]
+
+
 # The command -----------------------------------------------------------------------
 
 

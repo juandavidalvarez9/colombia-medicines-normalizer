@@ -97,9 +97,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - The "Publish to PyPI" workflow publishes the package when a release named `v<version>` is published on GitHub. It stops
   when the version of the code is another one or a candidate, such as `1.0.0rc1`.
 - `LICENSE-DATA.md`, inside the package too: the lists are CC BY-SA 4.0 and not MIT, and it says who to credit.
+- `colnorm news` says which dosage forms, units and active ingredients of the CUM are new, and what changed in the terms
+  of the FDA and in Circular 420. The "Sources" workflow runs it every week and tells it once, in an issue. A source that
+  cannot be read goes in another issue, because it is not a change. No list is changed.
 - An API, for other programs. `colnorm serve` starts it, and `POST /normalize` takes up to 1,000 descriptions and gives
   the same as the library and the command, with what could not be read and why. Its OpenAPI documentation is made from
-  the code. Its packages are in the extra `[api]`, so the rest does not need them. A `Dockerfile` builds an image of it,
+  the code, and `/` leads to it. Its packages are in the extra `[api]`, so the rest does not need them. A `Dockerfile` builds an image of it,
   and the "Image" workflow builds it, runs it and compares it with the package.
 
 ### Changed
