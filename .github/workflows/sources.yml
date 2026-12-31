@@ -1,15 +1,30 @@
 name: Sources
 
-# Downloads the sources of dosage forms and units from GitHub's servers and checks that the
-# lists in the package are what the sources say today. It is separate from
-# CI: when a source is down, only this workflow fails.
+# Two looks at the sources of the lists, from GitHub's servers. They are separate from CI:
+# when a source is down, only this workflow says so.
+#
+# - Every week, "look for something new" says which dosage forms, units and active
+#   ingredients of the CUM are new, and what changed in the FDA's terms and in Circular
+#   420. "tell it in an issue" opens an issue with what was not told before. A source that
+#   is down goes in another issue, and the run is not a failure. No list is changed.
+# - On pull requests that change how the sources are read or the lists, "check the lists
+#   against the sources" fails if a list is not what the sources say today, counts
+#   included. The other look runs too, and tells nobody.
+#
+# GitHub stops the weekly run when nothing happens in the repository for 60 days. To start
+# it again: Actions, Sources, Enable workflow.
 on:
-  # Run it by hand from the Actions tab.
+  schedule:
+    # Wednesdays at 12:43 UTC (07:43 in Bogotá). The catalog looks for a new CUM on
+    # Mondays, and GitHub has started it up to a day late.
+    - cron: "43 12 * * 3"
+  # Run it by hand from the Actions tab. On the main branch, it tells what it finds.
   workflow_dispatch:
-  # Run it on pull requests that change how the sources are read or the lists.
   pull_request:
     paths:
       - ".github/workflows/sources.yml"
+      - "scripts/tell_news.py"
+      - "src/colombia_medicines_normalizer/news.py"
       - "src/colombia_medicines_normalizer/sources.py"
       - "src/colombia_medicines_normalizer/data/sources/**"
       - "uv.lock"
@@ -20,6 +35,8 @@ permissions:
 jobs:
   check:
     name: check the lists against the sources
+    # The counts change with every CUM, so every week it would fail with nothing to do.
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,3 +58,70 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: uv run colnorm sources --check
+
+  look:
+    name: look for something new
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install the pinned dependencies
+        run: uv sync --locked
+
+      - name: Compare the sources with the lists
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          uv run colnorm news --json news.json | tee report.txt
+          { echo '``````text'; cat report.txt; echo '``````'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save what was found
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: news
+          path: news.json
+          if-no-files-found: error
+          retention-days: 14
+
+  tell:
+    name: tell it in an issue
+    needs: look
+    # The weekly run is always on the main branch. By hand, it can be on another one.
+    if: >-
+      github.event_name == 'schedule'
+      || (github.event_name == 'workflow_dispatch'
+      && github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # read the script
+      issues: write # open, comment and close its own issues
+    # Two at once could both open the same issue.
+    concurrency:
+      group: tell-news
+      cancel-in-progress: false
+    steps:
+      - name: Check out the script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get what was found
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: news
+          path: found
+
+      # Nothing is installed in the job that can write.
+      - name: Tell what was not told before
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/tell_news.py found/news.json
