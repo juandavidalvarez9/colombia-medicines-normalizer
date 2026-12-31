@@ -80,7 +80,7 @@
     </header>
 
     <main class="wrap">
-      <p class="message" id="status" role="status" aria-live="polite">Loading…</p>
+      <p class="message" id="status" role="status" aria-live="polite" tabindex="-1">Loading…</p>
 
       <section id="result" aria-label="Result" hidden>
         <div class="result-head">
@@ -94,6 +94,9 @@
         <div id="data"></div>
       </section>
       <noscript><p class="message bad">This page needs JavaScript.</p></noscript>
+
+      <!-- Cards and charts, drawn by overview.js. -->
+      <section id="overview"></section>
 
       <section class="limits">
         <h2>What to expect</h2>

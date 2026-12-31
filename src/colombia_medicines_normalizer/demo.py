@@ -7,6 +7,7 @@
   depend on what the server compresses.
 - normalizer.zip: the code of this package and the lists that `normalize` reads.
 - meta.json: the versions and the weight of the first visit, which the page shows.
+- overview.json: the numbers of its cards and charts. See `overview.py`.
 
 The page runs the same code as `colnorm normalize`, so both give the same. DuckDB is
 not needed: it only reads the releases that the lists are made from.
@@ -25,11 +26,13 @@ from importlib.resources import files
 from pathlib import Path
 
 from colombia_medicines_normalizer import __version__, sources
+from colombia_medicines_normalizer.overview import overview
 
 DEFAULT_DEST = Path("out") / "site"
 PAGE = (
     "index.html",
     "app.js",
+    "overview.js",
     "worker.js",
     "style.css",
     # The style that the pages of the products share, copied from the repository
@@ -40,6 +43,7 @@ PAGE = (
     "atkinson-license.txt",
 )
 META = "meta.json"
+OVERVIEW = "overview.json"
 PACKAGE = "normalizer.zip"
 
 PYODIDE = "314.0.8"
@@ -116,6 +120,9 @@ def build_site(dest: Path, pyodide: bytes) -> DemoReport:
     for name, data in runtime.items():
         (work / "pyodide" / name).write_bytes(data)
     (work / PACKAGE).write_bytes(package_zip())
+    (work / OVERVIEW).write_text(
+        json.dumps(overview(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
     # Servers compress text, so what is downloaded is about the compressed size.
     weight = sum(

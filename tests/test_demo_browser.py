@@ -197,6 +197,29 @@ def test_the_examples_and_the_clear_button(page: Page, address: str) -> None:
     assert page.is_hidden("#result")
 
 
+def test_the_charts_change_and_read_what_is_selected(page: Page, address: str) -> None:
+    page.goto(address)
+    chart = page.locator("[data-chart=ingredients]")
+    chart.locator("[data-key=texts]").click()  # It does not wait for the normalizer.
+    assert chart.locator("[data-key=texts]").get_attribute("aria-pressed") == "true"
+    chart.locator(".pair button.bar").nth(1).click()
+    name = chart.locator(".pair button.bar .bar-name").nth(1).inner_text()
+    assert chart.locator(".detail h4").inner_text() == name
+
+    text = chart.locator(".try").first.inner_text()
+    chart.locator(".try").first.click()
+    wait_for(page, text)
+    assert page.input_value("#text") == text
+    assert name in page.locator(".datum.ingredient .name").all_inner_texts()
+    top = "Math.abs(document.getElementById('read').getBoundingClientRect().top)"
+    assert page.evaluate(f"{top} < innerHeight")
+    assert page.evaluate("document.activeElement.id") == "status"
+
+    for view in ("recall", "simple", "precision"):
+        page.click(f"[data-chart=accuracy] [data-key={view}]")
+        assert page.locator(".dot-row").count() == 5
+
+
 def test_the_page_asks_nothing_of_another_site(page: Page, address: str) -> None:
     asked: list[str] = []
     page.context.on("request", lambda request: asked.append(request.url))
@@ -228,12 +251,18 @@ def test_the_page_fits_the_screen(page: Page, address: str, name: str) -> None:
     wait_ready(page)
     read(page, EXAMPLES[0])
     page.click("#open-all")
+    page.click("[data-chart=ingredients] [data-key=texts]")
+    page.click(".part summary")
+    for table in page.locator(".as-table > summary").all():
+        table.click()
     assert page.locator(".datum[open]").count() == page.locator(".datum").count() == 3
 
     wide = page.evaluate("document.documentElement.scrollWidth - innerWidth")
     page.click("#examples > button")
     panel = page.locator("#examples .panel").bounding_box()
     page.click("#examples > button")
+    for table in page.locator(".as-table > summary").all():
+        table.click()  # The pictures have the charts, without the long tables.
     if shots := os.environ.get("DEMO_SHOTS"):
         page.screenshot(path=Path(shots) / f"{name}.png", full_page=True)
     assert wide <= 0

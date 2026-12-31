@@ -4,6 +4,7 @@
 // row for each ingredient or amount and one for the form, that open to say which words
 // each was read from. What is missing is always shown, with the reason.
 
+import { draw } from "./overview.js";
 import { copy, dropdown } from "./portfolio.js";
 
 const form = document.getElementById("read");
@@ -321,6 +322,22 @@ document.getElementById("clear").addEventListener("click", () => {
   run("");
   input.focus();
 });
+
+// The texts and brands of the numbers are links that read them here. The browser
+// follows them itself when they are opened in another tab.
+const overview = document.getElementById("overview");
+overview.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href^='?q=']");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) {
+    return;
+  }
+  event.preventDefault();
+  input.value = link.textContent;
+  run(input.value);
+  status.focus({ preventScroll: true });
+  form.scrollIntoView();
+});
+draw(overview);
 
 openAll.addEventListener("click", () => {
   const open = openAll.getAttribute("aria-pressed") !== "true";
