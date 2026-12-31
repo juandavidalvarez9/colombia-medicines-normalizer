@@ -1,0 +1,54 @@
+name: Image
+
+# Builds the Docker image of the API, runs it and compares what it answers with the
+# package. It publishes nothing.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/image.yml"
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "src/**"
+      - "tests/test_image.py"
+      - "uv.lock"
+  # Run it by hand from the Actions tab.
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/image.yml"
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "src/**"
+      - "tests/test_image.py"
+      - "uv.lock"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: build and test the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a full commit. Dependabot keeps them up to date.
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Install the pinned dependencies
+        run: uv sync --locked
+
+      - name: Build the image, run it and compare it with the package
+        run: uv run poe test-image
