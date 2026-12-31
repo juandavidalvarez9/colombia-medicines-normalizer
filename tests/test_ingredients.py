@@ -492,6 +492,18 @@ def test_the_package_list_follows_every_rule_and_is_what_the_rules_give() -> Non
     assert ingredients.check() == []
 
 
+def test_the_texts_that_led_to_another_substance(
+    package: tuple[list[Ingredient], list[Variant], list[Override]],
+) -> None:
+    listed, variants, _overrides = package
+    leads = {row.text: row.ingredient for row in variants}
+    acid = "VITAMINA A ACIDA (TRETINOINA) (ACIDO RETINOICO)"
+    acetate = "ACETATO DE ALUMINIO HIDRÓXIDO. EQUIVALENTE A ACETATO DE ALUMINIO"
+    assert leads[acid] == "tretinoina"
+    assert leads[acetate] == "acetato-basico-de-aluminio"
+    assert ingredients.current(listed)["alcohol-antiseptico"] == "etanol"
+
+
 def test_every_text_of_the_cum_has_one_row(
     package: tuple[list[Ingredient], list[Variant], list[Override]],
 ) -> None:
@@ -571,8 +583,8 @@ def test_names_of_one_substance_are_joined(
             "eritropoyetina-alfa-humana-recombinante",
         ),
         ("pancreatina", "pancrelipasa"),
-        # The CUM writes "ACETATO DE ALUMINIO HIDRÓXIDO".
-        ("aluminio-hidroxido", "hidroxido-de-aluminio"),
+        # The CUM writes "ACETATO DE ALUMINIO HIDRÓXIDO", which is the first one.
+        ("acetato-basico-de-aluminio", "acetato-de-aluminio", "hidroxido-de-aluminio"),
         # Nothing read says that they are the same.
         ("dimeticona", "simeticona", "dimetilpolisiloxano"),
     ],
@@ -657,8 +669,6 @@ def test_different_substances_have_different_codes(
         ("mifamurtida", "EQD2NNX741"),
         # Its texts say nicotinamide, and the name can also be nicotinic acid.
         ("vitamina-b3", ""),
-        # An aluminium acetate, not aluminium hydroxide.
-        ("aluminio-hidroxido", ""),
         # The CUM does not say enough, and a person chose.
         ("alcanfor", "5TJD82A1ET"),
         ("carbonato-de-magnesio", "0E53J927NA"),

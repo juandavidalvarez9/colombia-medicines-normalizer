@@ -256,7 +256,7 @@ alcanfor-sintetico,Alcanfor sintético,cum,,,no
 alclometasona,Alclometasona,cum,,,no
 alcohol,Alcohol,cum,etanol,,no
 alcohol-absoluto,Alcohol absoluto,cum,etanol,,no
-alcohol-antiseptico,Alcohol antiséptico,cum,,,no
+alcohol-antiseptico,Alcohol antiséptico,cum,etanol,,no
 alcohol-bencilico,Alcohol bencílico,cum,,,no
 alcohol-cetoestearilico,Alcohol cetoestearílico,cum,,,no
 alcohol-desnaturalizado,Alcohol desnaturalizado,cum,,,no
@@ -312,7 +312,6 @@ alumbre,Alumbre,cum,,,no
 aluminio,Aluminio,cum,,,no
 aluminio-acetato-calcio,Aluminio acetato calcio,cum,,,no
 aluminio-coloidal,Aluminio coloidal,cum,,,no
-aluminio-hidroxido,Aluminio hidróxido,cum,,,no
 aluminio-los-dos-principios-activos,Aluminio los dos principios activos,cum,,,no
 alverina,Alverina,cum,,,no
 amantadina,Amantadina,cum,,,no

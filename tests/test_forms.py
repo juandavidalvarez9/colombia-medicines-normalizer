@@ -236,6 +236,21 @@ def test_the_name_comes_from_a_source_that_lists_the_form(check: Check) -> None:
     ) in problems
 
 
+def test_a_form_of_the_names_of_products_says_where_it_is_written(
+    check: Check,
+) -> None:
+    drops = Form(
+        "gotas", "Gotas", "cum_names", "cum_names", "", "C42986", "SOLUTION",
+        "fda_narrower", "Lo dicen 300 nombres de productos del CUM", "yes",
+    )  # fmt: skip
+
+    assert check(forms_list=[*FORMS, drops]) == []
+    without = dataclasses.replace(drops, note="")
+    assert "gotas: a form that only the names of products say needs a note" in check(
+        forms_list=[*FORMS, without]
+    )
+
+
 def test_a_form_that_no_source_lists_is_refused(check: Check) -> None:
     lost = changed(FORMS, 2, fda_relation="fda_broader", sources="", name_source="fda")
     no_text = [v for v in VARIANTS if v.form != "solucion-oftalmica"]

@@ -82,8 +82,10 @@ NAMED = re.compile(
     r"\b(?:NO\.?|N\.?|NRO\.?|NUM\.?|NUMERO|OMEGA|TIPO|VITAMINA(?: [A-Z])?|"
     r"FACTOR|ALFA|BETA|GAMMA|"
     r"INTERLEUCINA|PEG|MACROGOL|POLISORBATO|IODO|YODO|TECNECIO|TC|MO|SM|LU|GA|TL|F|SR|XE|I|"
-    r"SERIE|COD|COD:|LOTE|REF|FPS|SPF|CI|EXPEDIENTE|FORMULA|VPH|CA|ACIDO) ?-?$"
+    r"SERIE|COD|COD:|COVID|LOTE|REF|FPS|SPF|CI|EXPEDIENTE|FORMULA|VPH|CA|ACIDO) ?-?$"
 )
+# A long number after the letter of a vitamin is how much: "VITAMINA C 1000".
+VITAMIN = re.compile(r"\bVITAMINA [A-Z] ?$")
 SMALL = frozenset({"mg", "g", "ug", "ng", "kg"})
 # The units that share what they come in with the next amount.
 MASSES = SMALL | {"[iU]", "[arb'U]", "meq", "mmol"}
@@ -135,7 +137,7 @@ def spaced(text: str) -> str:
     text = re.sub(r"(?<=\d)[.,] ?(?=(?:MG|MCG|G|UI|UG|ML|%)(?![A-Z]))", " ", text)
     text = re.sub(
         r"(?<=\d)( ?)(MG|MCG|UG|ML|UI|G)(?=(?:TAB|CAP|COMP|GRAG|POLVO|SOL|SUSP|CREMA|"
-        r"JARABE|INY|LIOF|GEL\b|VIAL|AMP|FRASC|OVUL|GRAN|EQUIV|CON\b|POR\b|"
+        r"JARABE|INY|LIOF|GEL\b|VIAL|AMP|FRASC|OVUL|GRAN|EQUIV|COMO|CON\b|POR\b|"
         r"DE\b|DE [A-Z]|"
         r"UNG|LOC|SUPO|PARCH|RETARD|INHAL|GOTAS|EMUL|SPRAY|AEROS|X\b|X\d))",
         r" \2 ",
@@ -253,7 +255,7 @@ def _first_of_two(text: str, match: re.Match[str]) -> Strength | None:
 
 def last_number(text: str) -> Strength | None:
     """The number that ends a text, without a unit: "EQUIVALENTE A LORAZEPAM 2"."""
-    match = re.search(r"(?<=[A-Z]{4} )(?<!TABLETA )(\d+(?:[.,]\d+)?)[ .]*$", text)
+    match = re.search(r"(?<=[A-Z]{4} )(?<!TABLETA )(\d+(?:[.,]\d+)?)[ .)]*$", text)
     if not match or not match[1].strip("0.,"):
         return None
     amount = number(match[1], "", raw=True)
@@ -277,9 +279,14 @@ def _held(before: str, unit: str, found: list[Strength]) -> bool:
 def _bare(text: str, match: re.Match[str]) -> Strength | None:
     """The amount without a unit of "MARCA 400 TABLETAS", if it can be nothing else."""
     before, after = text[: match.start()], text[match.end(1) :]
+    named = NAMED.search(before) and not (
+        re.match(r" ?/ ?\d", after)
+        or (VITAMIN.search(before) and re.match(r"\d{3}", match[1]))
+    )
     if (
         ONLY_X.search(before)
-        or NAMED.search(before)
+        or named
+        or (match[1] == "131" and re.match(r" ?I\b", after))
         or COUNTED.match(after)
         or re.match(r"[A-Z]|-[A-Z]| ?EN 1\b| ?%", after)
         or (re.search(r"[A-Z]-$", before) and not re.search(r"[A-Z]{4}-$", before))
@@ -360,6 +367,7 @@ def _same_twice(text: str, found: list[Strength]) -> list[Strength]:
     masses = [each for each in left if each.unit != "%"]
     if len(masses) == 1 and len(left) == 2 and "(" in text[left[0].start : left[1].end]:
         return masses
+    # "5 MG (5 MG/ML)": one amount, with what it comes in.
     # "5.3 MG (16 UI)": the first of the two units.
     # "12 MG (8 MG/ML)": how much there is, and not how concentrated.
     if len(left) == 2 and (
@@ -368,7 +376,9 @@ def _same_twice(text: str, found: list[Strength]) -> list[Strength]:
         between = text[left[0].end : left[1].start]
         closes = text[left[1].end :].lstrip().startswith(")")
         if re.fullmatch(r" ?\(=? ?", between) and closes:
-            return left[:1]
+            first, second = left
+            equal = (first.amount, first.unit) == (second.amount, second.unit)
+            return [second if equal else first]
     return left
 
 

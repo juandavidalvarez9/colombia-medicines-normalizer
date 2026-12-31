@@ -12,6 +12,10 @@ A label says what the text of a description says, by the guide in
 - `read_texts.csv` has the texts that were read while the lists were built. None of
   them can be drawn.
 
+There are two sets with the same files. The first one, in that folder, measured the
+first version of the rules, and its errors were read to correct them. The second one, in
+`second`, was drawn before that and measures them again.
+
 `draw` picks the descriptions, always the same for one release of the CUM. No code makes
 the labels, and `check` says every rule that they break. They come from a language
 model, not from a person: the data card has how, and what that means for a measure.
@@ -32,6 +36,7 @@ from colombia_medicines_normalizer import forms, sources, units
 from colombia_medicines_normalizer.ingredient_rules import plain
 
 DEFAULT_DIR = Path(__file__).parent / "data" / "labelling"
+SECOND_DIR = DEFAULT_DIR / "second"
 DESCRIPTIONS = "descriptions.csv"
 LABELS = "labels.csv"
 COMPONENTS = "label_components.csv"
@@ -40,7 +45,12 @@ READ_TEXTS = "read_texts.csv"
 GROUPS = ("product", "composition")
 YES_NO = ("yes", "no")
 
-SEED = "labelled-set-1"
+# Each set by its name, with its folder and the word that decides its order.
+SETS = {
+    "first": (DEFAULT_DIR, "labelled-set-1"),
+    "second": (SECOND_DIR, "labelled-set-2"),
+}
+SEED = SETS["first"][1]
 PRODUCTS = 200
 COMPOSITIONS = 100
 # A long text: of the texts with an equivalence, about half are this long.
@@ -156,7 +166,9 @@ FILES: dict[str, type] = {
 # Drawing the descriptions -------------------------------------------------------
 
 
-def draw(release: Path, read_texts: Iterable[ReadText]) -> list[Description]:
+def draw(
+    release: Path, read_texts: Iterable[ReadText], seed: str = SEED
+) -> list[Description]:
     """The descriptions to label, always the same for one release.
 
     The names come from registrations drawn at random among the held out, one from
@@ -167,8 +179,8 @@ def draw(release: Path, read_texts: Iterable[ReadText]) -> list[Description]:
     read: dict[str, set[str]] = {group: set() for group in GROUPS}
     for row in read_texts:
         read[row.group].add(plain(row.text))
-    products = _products(release, read["product"])
-    compositions = _compositions(release, read["composition"])
+    products = _products(release, read["product"], seed)
+    compositions = _compositions(release, read["composition"], seed)
     problems = [
         f"the release has {len(found)} texts of {group} to draw from, not {wanted}"
         for group, found, wanted in (
@@ -198,7 +210,9 @@ def draw(release: Path, read_texts: Iterable[ReadText]) -> list[Description]:
     return drawn
 
 
-def _products(release: Path, read: Collection[str]) -> list[tuple[str, str, bool]]:
+def _products(
+    release: Path, read: Collection[str], seed: str
+) -> list[tuple[str, str, bool]]:
     names: dict[str, set[str]] = {}
     known = set()
     for number, text in _texts(release, "presentaciones", "producto"):
@@ -208,13 +222,13 @@ def _products(release: Path, read: Collection[str]) -> list[tuple[str, str, bool
             known.add(plain(text))
     found: list[tuple[str, str, bool]] = []
     taken: set[str] = set()
-    for number in sorted(names, key=lambda number: _rank("product", number)):
+    for number in sorted(names, key=lambda number: _rank(seed, "product", number)):
         texts = {plain(text): text for text in sorted(names[number], reverse=True)}
         if any(key in read for key in texts):
             continue
         free = [key for key in texts if key not in taken]
         if free:
-            key = min(free, key=lambda key: _rank("product", number, key))
+            key = min(free, key=lambda key: _rank(seed, "product", number, key))
             taken.add(key)
             found.append((texts[key], number, key in known))
         if len(found) == PRODUCTS:
@@ -222,7 +236,9 @@ def _products(release: Path, read: Collection[str]) -> list[tuple[str, str, bool
     return found
 
 
-def _compositions(release: Path, read: Collection[str]) -> list[tuple[str, str, bool]]:
+def _compositions(
+    release: Path, read: Collection[str], seed: str
+) -> list[tuple[str, str, bool]]:
     numbers: dict[str, set[str]] = {}
     for number, text in _texts(release, "composicion", "principioactivo"):
         numbers.setdefault(text, set()).add(number)
@@ -238,7 +254,7 @@ def _compositions(release: Path, read: Collection[str]) -> list[tuple[str, str, 
     }
     drawn = sorted(
         (key for key in pool if key not in known and key not in read),
-        key=lambda key: _rank("composition", key),
+        key=lambda key: _rank(seed, "composition", key),
     )
     return [(pool[key], min(numbers[pool[key]]), False) for key in drawn[:COMPOSITIONS]]
 
@@ -258,7 +274,7 @@ def _texts(release: Path, table: str, column: str) -> list[tuple[str, str]]:
 
 def _rank(*parts: str) -> str:
     # A hash gives the same order in every version of Python; `random` may not.
-    return hashlib.sha256("\n".join((SEED, *parts)).encode()).hexdigest()
+    return hashlib.sha256("\n".join(parts).encode()).hexdigest()
 
 
 # The files ----------------------------------------------------------------------
@@ -277,9 +293,9 @@ def read(name: str, folder: Path = DEFAULT_DIR) -> list[Any]:
         return [kind(*row) for row in rows]
 
 
-def write(release: Path, folder: Path = DEFAULT_DIR) -> int:
+def write(release: Path, folder: Path = DEFAULT_DIR, seed: str = SEED) -> int:
     """Draw the descriptions of a release into `folder` and return how many."""
-    drawn = draw(release, read(READ_TEXTS, folder))
+    drawn = draw(release, read(READ_TEXTS, folder), seed)
     with (folder / DESCRIPTIONS).open("w", encoding="utf-8", newline="") as file:
         rows = csv.writer(file, lineterminator="\n")
         rows.writerow(field.name for field in fields(Description))

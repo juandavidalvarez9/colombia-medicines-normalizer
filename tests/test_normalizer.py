@@ -1,4 +1,4 @@
-"""Tests of the normalizer. The texts are not of the labelled set."""
+"""Tests of the normalizer. The texts are of neither labelled set."""
 
 import pytest
 
@@ -47,6 +47,39 @@ def read(text: str) -> list[str]:
         # What a medicine is mixed in or tastes of is not its ingredient.
         ("LORATADINA JARABE SABOR A MENTA", ["loratadina written"]),
         ("DOPAMINA EN DEXTROSA 5 %", ["dopamina written"]),
+        ("DEXTROSA EN AGUA DESTILADA 10%", ["glucosa written 10 %"]),
+        (
+            "METOCLOPRAMIDA 10 MG / 100 ML DE SODIO CLORURO AL 0.9 %",
+            ["metoclopramida written 10 mg"],
+        ),
+        (
+            "CLORURO DE POTASIO EN DEXTROSA 5% 40 MEQ/L",
+            ["cloruro-de-potasio written 40 meq"],
+        ),
+        # Misspelled or in English, when it is one letter away from one name.
+        ("PIROXICAN 20 MG", ["piroxicam written 20 mg"]),
+        ("ESPIRONALACTONA 25 MG", ["espironolactona written 25 mg"]),
+        ("METHYLPREDNISOLONE 500 MG", ["metilprednisolona written 500 mg"]),
+        ("HALOTHANE", ["halotano written"]),
+        ("STREPTOMICINA 1 G", ["estreptomicina written 1 g"]),
+        # Not a misspelling: it has the sign of a brand, or is short.
+        ("PIROXICAN® 20 MG", ["20 mg"]),
+        ("CLORITO 20 MG", ["20 mg"]),
+        # Glued to what goes before.
+        ("RN-ACETILCISTEINA 100 MG", ["acetilcisteina written 100 mg"]),
+        # The first word is the ingredient, though elsewhere it is a salt.
+        ("PROCAINA AL 1%", ["procaina written 1 %"]),
+        ("PENICILINA G PROCAINA", ["bencilpenicilina written"]),
+        ("MARCA TOXINA BOTULINICA TIPO A", ["toxina-botulinica-tipo-a written"]),
+        (
+            "HIDROXIDO DE ALUMINIO MAS MAGNESIO",
+            ["hidroxido-de-aluminio written", "hidroxido-de-magnesio written"],
+        ),
+        # Several phosphates are not potassium.
+        ("FOSFATOS DE POTASIO", []),
+        # An isotope is another ingredient.
+        ("YODURO DE SODIO NA131I SOLUCION", ["yoduro-de-sodio-i-131 written"]),
+        ("YODURO DE SODIO I-131", ["yoduro-de-sodio-i-131 written"]),
     ],
 )
 def test_the_ingredients_that_a_name_says(text: str, expected: list[str]) -> None:
@@ -68,6 +101,25 @@ def test_a_brand_says_its_ingredient_and_that_it_is_the_brand() -> None:
         "NORVAS",
     )
     assert found.missing == {}
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("ZITROMAXPOLVO PARA SUSPENSION", ("ZITROMAX", "polvo-para-suspension")),
+        ("DIFAST FTABLETAS", ("DIFAST F", "tableta")),
+        ("DIFAST F-TABLETAS", ("DIFAST F", "tableta")),
+        ("INTRATECT ® X 100 ML", ("INTRATECT", "")),
+        ("GAVISCON ® LIQUIDO", ("GAVISCON", "liquido")),
+        ("PISACAINA AL 2%", ("PISACAINA", "")),
+        ("SIN-ATEROL 20 MG", ("SIN-ATEROL", "")),
+    ],
+)
+def test_the_brand_ends_where_it_says_no_more(
+    text: str, expected: tuple[str, str]
+) -> None:
+    found = normalize(text)
+    assert (found.brand, found.form) == expected
 
 
 def test_a_brand_with_several_compositions_is_not_guessed() -> None:
@@ -99,7 +151,7 @@ def test_a_brand_does_not_say_which_amount_is_whose() -> None:
             },
         ),
         ("", dict.fromkeys(("ingredient", "strength", "form"), "not_written")),
-        ("LORATADINA GOTAS 1 MG/ML", {"form": "not_in_list"}),
+        ("LORATADINA PARA INFUSION 1 MG/ML", {"form": "not_in_list"}),
     ],
 )
 def test_what_is_missing_has_a_reason(text: str, missing: dict[str, str]) -> None:
@@ -126,6 +178,37 @@ def test_what_is_missing_has_a_reason(text: str, missing: dict[str, str]) -> Non
 )
 def test_a_raw_material_has_two_sides(text: str, expected: list[str]) -> None:
     assert read(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # The name is the one after it, which is how the medicine is known.
+        ("ACETATO DE DL-ALFATOCOFERILO EQUIVALENTE A VITAMINA E", "vitamina-e"),
+        ("ALFATOCOFEROL EQUIVALENTE A VITAMINA E", "vitamina-e"),
+        ("GRANULADO XYZ 300 MG EQUIVALENTE A 100 MG DE ACETAMINOFEN", "paracetamol"),
+        ("GEL PRENSADO EQUIVALENTE A HIDROXIDO DE MAGNESIO", "hidroxido-de-magnesio"),
+        ("LORAZEPAN PELLETS EQUIVALENTE ADE LORAZEPAM 2 MG", "lorazepam"),
+        # What comes after is only a part of it, or says less.
+        ("SULFATO FERROSO EQUIVALENTE A HIERRO ELEMENTAL", "sulfato-ferroso"),
+        (
+            "FOSFATO TRIBASICO DE CALCIO EQUIVALENTE A FOSFORO",
+            "fosfato-tribasico-de-calcio",
+        ),
+        ("ACETILCISTEINA EQUIVALENTE A CISTEINA", "acetilcisteina"),
+        ("COLECALCIFEROL EQUIVALENTE A VITAMINA D", "colecalciferol"),
+        ("INSULINA GLARGINA EQUIVALENTE A INSULINA", "insulina-glargina"),
+        (
+            "EXTRACTO SECO DE VALERIANA EQUIVALENTE A VALERIANA",
+            "extracto-seco-de-valeriana",
+        ),
+        # What comes after is no ingredient of the list.
+        ("AMOXICILINA TRIHIDRATO EQUIVALENTE A 500 MG BASE ANHIDRA", "amoxicilina"),
+    ],
+)
+def test_the_two_sides_can_have_different_names(text: str, expected: str) -> None:
+    (one,) = normalize(text).components
+    assert one.ingredient == expected
 
 
 def test_a_raw_material_that_names_nothing_is_empty() -> None:
@@ -160,19 +243,22 @@ def test_every_id_of_the_lists_is_a_current_ingredient() -> None:
         assert frozenset[str]().union(*sets) <= current, brand
 
 
-def test_no_text_of_these_tests_is_of_the_labelled_set() -> None:
-    # The rules are not adjusted with the 300, and neither are their tests.
-    from tests import test_form_rules, test_strengths
+@pytest.mark.parametrize("name", labelling.SETS)
+def test_no_text_of_these_tests_is_of_a_labelled_set(name: str) -> None:
+    from tests import test_form_rules, test_normalizer, test_strengths
 
-    secret = {plain(row.text) for row in labelling.read(labelling.DESCRIPTIONS)}
+    folder, _ = labelling.SETS[name]
+    secret = {plain(row.text) for row in labelling.read(labelling.DESCRIPTIONS, folder)}
     used: set[str] = set()
-    for module in (test_strengths, test_form_rules):
-        for name, value in vars(module).items():
-            if name.startswith("test_"):
+    for module in (test_strengths, test_form_rules, test_normalizer):
+        for test, value in vars(module).items():
+            if test.startswith("test_"):
                 for mark in getattr(value, "pytestmark", ()):
                     used |= {plain(str(case[0])) for case in mark.args[1]}
     assert used
-    assert used.isdisjoint(secret)
+    # Only what both have, so that a failure does not show the labelled texts.
+    shared = used & secret
+    assert not shared
 
 
 def test_the_same_lists_give_the_same_answer() -> None:

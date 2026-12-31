@@ -4,8 +4,8 @@
 `docs/evaluation.md`, so no number of the page is written by hand:
 
 - `lists`: how many ingredients, brands, forms and texts of the CUM there are.
-- `accuracy`: each field of the 300 labelled descriptions, next to the simple rules.
-  They are the numbers that `colnorm evaluate` prints.
+- `accuracy`: each field of the second 300 labelled descriptions, next to the simple
+  rules. They are the numbers that `colnorm evaluate` prints.
 - `found`: in how many of the 200 names of products the ingredient is read from the
   text, only through the brand, or not at all.
 - `rankings`: the ingredients with most registrations, brands and ways to write them,
@@ -100,9 +100,9 @@ def _part(part: evaluation.Part) -> dict[str, Any]:
     return {
         "count": part.count,
         "total": part.total,
-        "value": round(part.value, 4),
-        "low": round(low, 4),
-        "high": round(high, 4),
+        "value": round(part.value, 6),
+        "low": round(low, 6),
+        "high": round(high, 6),
     }
 
 
@@ -134,7 +134,11 @@ class _Lists:
             sources.DEFAULT_DEST, "cum_products.csv"
         )
         # Nobody has to read the labelled descriptions by using the page.
-        self.labelled = {row.text for row in labelling.read(labelling.DESCRIPTIONS)}
+        self.labelled = {
+            row.text
+            for folder, _ in labelling.SETS.values()
+            for row in labelling.read(labelling.DESCRIPTIONS, folder)
+        }
 
     def sizes(self) -> dict[str, int]:
         listed = forms.read()[0]
@@ -143,7 +147,9 @@ class _Lists:
             "texts": len(self.variants),
             "brands": len({row.brand for row, _ in self.brands}),
             "forms": len(listed),
-            "forms_invima": sum(row.sources != "fda" for row in listed),
+            "forms_invima": sum(
+                row.sources not in ("fda", "cum_names") for row in listed
+            ),
         }
 
     def rankings(self) -> dict[str, Any]:

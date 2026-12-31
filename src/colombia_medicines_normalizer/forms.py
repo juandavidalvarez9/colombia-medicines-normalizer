@@ -6,6 +6,8 @@ Two files make the list:
   that list it, its code in Circular 420 and how it relates to the FDA's
   terms. Every FDA term is the exact match of one form; forms that only the
   FDA has carry a Spanish name translated from the FDA term.
+  The drops are the one exception: no list of forms has them alone, and they come
+  from the names of the products in the CUM.
 - `dosage_form_variants.csv` has each text that INVIMA writes for a form, in
   the CUM and in Circular 420, with the form it leads to.
 
@@ -32,7 +34,7 @@ DEFAULT_DIR = Path(__file__).parent / "data" / "forms"
 FORMS = "dosage_forms.csv"
 VARIANTS = "dosage_form_variants.csv"
 # The sources of a form, in the order `sources` lists them.
-SOURCES = ("cum", "circular_420", "fda")
+SOURCES = ("cum", "circular_420", "fda", "cum_names")
 RELATIONS = ("exact", "fda_broader", "fda_narrower", "none")
 VARIANT_SOURCES = {
     "cum": "cum",
@@ -261,6 +263,13 @@ def _check_sources(forms: list[Form], variants: list[Variant]) -> list[str]:
         found = set(listed[form.id])
         if form.fda_relation == "exact":
             found.add("fda")
+        if form.sources == "cum_names":
+            found.add("cum_names")
+            if not form.note:
+                problems.append(
+                    f"{form.id}: a form that only the names of products say "
+                    "needs a note"
+                )
         expected = "+".join(source for source in SOURCES if source in found)
         if not expected:
             problems.append(f"{form.id}: no source lists this form")

@@ -132,9 +132,9 @@ WHO Collaborating Centre.
 
 ## The list of forms
 
-Two files join the four lists of forms into one list of 230 forms. 110 are forms
+Two files join the four lists of forms into one list of 235 forms. 110 are forms
 that INVIMA writes, in the CUM or in Circular 420; 120 are forms that only
-the FDA has. Every FDA term is the exact match of one form, and every text
+the FDA has, and 5 are the drops. Every FDA term is the exact match of one form, and every text
 of the CUM and of the circular leads to a form.
 
 A person who knows the regulation reviewed which form each text leads to:
@@ -151,8 +151,8 @@ One row per form.
 | --- | --- |
 | `id` | The form's Spanish name in lowercase, without accents, with hyphens between the words |
 | `name` | The form's name in Spanish |
-| `name_source` | The source the name is written from: `cum`, `circular_420`, or `fda` for a translation of the FDA term |
-| `sources` | The sources that list the form, joined by `+`, from `cum`, `circular_420` and `fda` |
+| `name_source` | The source the name is written from: `cum`, `circular_420`, `cum_names`, or `fda` for a translation of the FDA term |
+| `sources` | The sources that list the form, joined by `+`, from `cum`, `circular_420` and `fda`. `cum_names` is alone, for a form that only the names of products say |
 | `circular_420_code` | The form's two-letter code in Circular 420; empty when no code fits |
 | `fda_codes` | The NCI codes of the FDA terms the form is related to, separated by spaces |
 | `fda_terms` | Those FDA terms, in the same order, separated by `; ` |
@@ -187,6 +187,12 @@ CUM, the 30 of the circular's vocabulary and the 34 of its table of codes.
   "Cápsula blanda", and the circular's tablet "con o sin recubrimiento" to
   "Tableta". The enteric tablet with a film leads to "Tableta con cubierta
   entérica de liberación retardada". The FDA terms LOTION and OINTMENT keep a form of their own.
+- The drops, "Gotas" and with the routes oral, ótica, oftálmica and nasal, are in no list of
+  forms, but 284 names of products of registrations that are not held out say them and no
+  other form. They do not say if they are a solution or a suspension, and the CUM registers
+  both. So they are forms of their own, related to the FDA's SOLUTION/DROPS and
+  SUSPENSION/DROPS as `fda_narrower`. A name with another form, such as "solución oral
+  gotas", keeps that one.
 - Most of the FDA's terms do not include the route of administration:
   labels give the route in another field. So a form with a route, such as "Solución
   oftálmica", is related to the term without it, SOLUTION, as
@@ -312,9 +318,9 @@ The chemical structures and the spelling of 81 names were read in December 2026 
 other sources of a synonym are pages that `synonyms.csv` links; nothing else is
 copied from them.
 
-20,714 of the 21,047 texts lead to one of 3,730 names. 223 of them are another
-name of an ingredient of the list, which leaves 3,507 ingredients. The 500 most
-used names cover 84% of the composition rows. 2,061 names come from a single text.
+20,714 of the 21,047 texts lead to one of 3,729 names. 224 of them are another
+name of an ingredient of the list, which leaves 3,505 ingredients. The 500 most
+used names cover 84% of the composition rows. 2,060 names come from a single text.
 
 A person who knows the regulation reviewed, on 2026-12-27, the names of the 500
 most used ingredients and what 400 texts lead to: 398 texts are reviewed. The
@@ -360,7 +366,7 @@ its `same_as` in `ingredients.csv` when it has one: it is always one step.
 
 ### `overrides.csv`
 
-1,332 names or texts that the rules cannot lead to the right ingredient:
+1,334 names or texts that the rules cannot lead to the right ingredient:
 misspellings, other ways to write a name and texts that name several
 substances. They come from reading, one by one, the names that at most three
 texts share, except the texts that are only in held-out registrations, and from
@@ -378,7 +384,7 @@ registration settled it, and the text is left `unclear` when it did not.
 
 ### `synonyms.csv`
 
-223 names of the CUM that are another name of one of 168 ingredients.
+224 names of the CUM that are another name of one of 168 ingredients.
 
 | Field | Meaning |
 | --- | --- |
@@ -396,7 +402,8 @@ The kinds of evidence, with the names that each one joins:
 - `source`, 37: a page that was read gives the two names, or the old name with the
   formula of the other; the row links it.
 - `cum_text`, 23: a text of the CUM gives both names.
-- `product`, 4: the CUM has the same product under both names, such as WILATE.
+- `product`, 5: the CUM has the same product under both names, such as WILATE. The products
+  called "alcohol antiséptico" register etanol in 48 of 51.
 - `same_words`, 11: the same words in another order, or with one more or one less that
   does not change the substance, such as "de".
 - `spelling`, 28: a misspelling of the other name. The row says what else shows it, most
@@ -417,7 +424,7 @@ How names are joined:
   what "crómico" means, so "Cloruro crómico" is joined to it.
 - Two names with the same UNII are not joined for that alone. The code says where to
   look, and each of these joins has other evidence.
-- 40 of the 223 names are only in held-out registrations. A join does not change what
+- 40 of the 224 names are only in held-out registrations. A join does not change what
   the rules read, and the samples below are from before these joins. A new measure of
   the rules has to judge the `ingredient` of each text and not its `same_as`.
 - One ingredient does not mean that two medicines can replace each other.
@@ -448,7 +455,7 @@ a good sign and not a proof. An `id` never changes, so "Tiamazol" has the `id`
 
 The FDA's code of each ingredient, its
 [UNII](https://www.fda.gov/industry/fda-data-standards-advisory-board/fdas-global-substance-registration-system):
-3,507 rows, one per ingredient that is not a synonym. 2,102 have a code, and they
+3,505 rows, one per ingredient that is not a synonym. 2,102 have a code, and they
 cover 95.2% of the composition rows of the CUM. Another 0.8% of the rows have a text that
 leads to no ingredient, so they cannot have a code.
 
@@ -479,15 +486,15 @@ The kinds of evidence, from the strongest, and the rows of the CUM they cover:
 - `translated_name`, 461 (1.9%): only the name matches, mostly the translated one.
   These are the weakest.
 
-Why the other 1,405 have none:
+Why the other 1,403 have none:
 
-- `not_found`, 1,345 (2.6%): no name or structure that was tried leads to a code. Most
+- `not_found`, 1,344 (2.6%): no name or structure that was tried leads to a code. Most
   are extracts, vaccines and names that say more than the substance.
 - `several`, 40 (1.3%): the name fits more than one code and nothing settles which,
   as in vitamin B12, vitamin B3 or chondroitin.
 - `not_confirmed`, 17 (0.1%): a code has a similar name, but neither its structure
   nor the FDA's page confirms it.
-- `other_substance`, 3 (0.06%): the code found is another substance's. What the source
+- `other_substance`, 2 (0.05%): the code found is another substance's. What the source
   calls diosmectite is bentonite.
 - `not_looked_up`: a new ingredient that nobody has looked up. There is none now.
 
@@ -538,7 +545,7 @@ links, and in the other 8 both substances were wrong, to test the review:
 
 ### `ingredient_atc.csv`
 
-The ATC codes that the CUM declares for each ingredient: 2,753 rows, one per
+The ATC codes that the CUM declares for each ingredient: 2,750 rows, one per
 ingredient and code. The ATC is the classification of medicines of the World Health
 Organization (WHO).
 
@@ -555,7 +562,7 @@ Organization (WHO).
 | `note` | The evidence of `atc_checks.csv`, in Spanish; empty when nobody looked the pair up |
 | `reviewed` | `yes` when a person has reviewed the row, `no` until then. There is none now |
 
-**What the list has.** 2,188 of the 3,507 ingredients have a code: 1,826 have one and
+**What the list has.** 2,186 of the 3,505 ingredients have a code: 1,824 have one and
 362 several. They cover 87.3% of the rows of the composition. 1,809 have at least one
 code without a warning (84.2% of the rows). Of the other 1,319, 1,277 are only in
 combinations and 42 are alone in products without a code. Nothing is filled in for
@@ -571,18 +578,18 @@ rows.
 the warning says so. An ATC code never joins two ingredients or changes the ingredient
 of a text.
 
-2,070 rows, with 27,615 declarations, have no warning: something confirms that the code
-is the ingredient's. The other 683 have one of these, with 1,031 declarations:
+2,070 rows, with 27,619 declarations, have no warning: something confirms that the code
+is the ingredient's. The other 680 have one of these, with 1,027 declarations:
 
-- `other_ingredient`, 389 rows and 552 declarations: the code names another
+- `other_ingredient`, 387 rows and 549 declarations: the code names another
   ingredient, which `other` has.
-- `unconfirmed`, 195 and 304: nothing says which of the ingredients of the list the
+- `unconfirmed`, 194 and 303: nothing says which of the ingredients of the list the
   code names.
 - `combination`, 94 and 135: the CUM uses the code mostly for combinations.
 - `malformed`, 5 and 40: the code does not have the shape of an ATC code of a substance,
   such as `V07ABX1`.
 
-116 of the 389 are one code, `V08AA05`. It is of a contrast agent, and the CUM declares
+116 of the 387 are one code, `V08AA05`. It is of a contrast agent, and the CUM declares
 it for products as different as cilostazol, aspartame and coal tar.
 
 What confirms a code, or gives a warning by hand:
@@ -853,22 +860,27 @@ expect from the names that a new release brings.
 
 ## The labelled descriptions
 
-300 descriptions of the CUM with a label that says what each one says, to measure the
-normalizer. They are CC BY-SA 4.0, like the CUM.
+Two sets of 300 descriptions of the CUM, each one with a label that says what it says, to
+measure the normalizer. They are CC BY-SA 4.0, like the CUM. The first set measured the first
+version of the rules. The second one is in the folder `second`, has the same files and
+measures this version.
 
 **The labels were made by a language model that also helped to write the normalizer. They
 were checked against the CUM, and no person has reviewed them one by one.** They are not a
 reference made by an expert, and a measure with them has to say so.
 
 A label says what the text says and no more, by a [written guide](labelling-guide.md). So a
-name with only a brand is labelled without its substance: 139 of the 200 names are. What the
+name with only a brand is labelled without its substance: 139 of the 200 names of the first
+set are, and 122 of the second. What the
 CUM registers for each product is in another field, `registered`, and what the normalizer
 finds through a brand has to be compared with it and reported apart.
 
-[How the normalizer is measured](evaluation.md) has the result with these labels. Its errors
-have been looked at since, so these 300 are no longer new for whoever changes the rules.
+[How the normalizer is measured](evaluation.md) has the result with these labels. The errors
+of both have been looked at since, so none of the 600 is new for whoever changes the rules.
 
 ### How they were labelled
+
+The first set:
 
 1. **Two readings.** Each text was read twice with version 0.4 of the guide, in separate
    sessions that had the texts, the guide and the names of the forms, and nothing of the CUM,
@@ -930,15 +942,53 @@ which.
 - The sessions had some notes of this project in view, though none with an answer.
 - 75 texts of the first reading were read again from scratch before comparing, because the
   files of two readers had crossed. The discarded answers differed from the new ones in 4.
-- The rules must not be changed by looking at these 300. The model that writes them has seen
-  the texts while labelling, and nothing here can prove that it had no effect.
+- The model that writes the rules had seen the texts while labelling, and nothing here can
+  prove that it had no effect.
 - Labelling by hand was tried first with a part of the texts. It did not reach the agreement
   that had been fixed before comparing, so it was left, and those answers are not in the
   labels.
 
+### How the second set was labelled
+
+The same way, with version 0.5 of the guide, before the rules were frozen. What was
+different:
+
+- **Eight sessions**, four for each reading, with 75 texts each. They had the texts, the guide
+  and the names of the forms. The two readings were saved, with their SHA-256, before the
+  CUM was opened.
+- **The CUM.** Another session looked at 112 of the 300 texts one by one. In N123 and C079
+  it had put a number that is not in the text. The digits of the text were put back, and
+  both labels stay doubtful.
+- **The review** had 15 mistakes put there on purpose. The two sessions found the 15 and no
+  other. They were plain ones here too.
+- **The rules were written in another session**, which did not open the texts or the labels
+  until the rules were frozen, except those two.
+
+In how many texts the two readings said the same:
+
+| Datum | Names of products | Raw materials |
+| --- | --- | --- |
+| Substances | 199 of 200 | 96 of 100 |
+| Amounts | 200 of 200 | 99 of 100 |
+| Form | 200 of 200 | not asked |
+
+792 of the 800 data follow both readings, 6 follow only one and 2 follow neither.
+
+What the CUM says next to the final labels:
+
+| Datum | `agrees` | `other_side` | `less_exact` | `differs` | `silent` | `not_written` | `same_text` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Substances, names | 78 | 0 | 0 | 0 | 0 | 122 | 0 |
+| Amounts, names | 113 | 10 | 0 | 1 | 0 | 76 | 0 |
+| Form, names | 78 | 0 | 52 | 5 | 0 | 65 | 0 |
+| Substances, raw materials | 0 | 0 | 0 | 0 | 0 | 0 | 100 |
+| Amounts, raw materials | 14 | 64 | 0 | 3 | 1 | 18 | 0 |
+
+8 labels have a doubt: N037, N059, N123, N192, C023, C037, C073, C079.
+
 ### `descriptions.csv`
 
-300 rows: 200 names of products and 100 long texts of the composition.
+300 rows in each set: 200 names of products and 100 long texts of the composition.
 
 | Field | Meaning |
 | --- | --- |
@@ -957,10 +1007,13 @@ How they were drawn, from the release of 2026-12-16 and with no one reading them
   have 60 characters or more, are only in registrations held out and had not been read.
 - The order of the draw is a SHA-256 of a fixed word and the number or the text, so
   `colnorm labelling` gives the same descriptions on any computer.
-- A registration with a name that was read while building the lists does not enter. That
-  leaves out 607 of the 7,323, all with names that only registrations held out have, so
-  the 200 have slightly fewer new names than the CUM: 88.4% of the registrations drawn
-  from have a new name, and it was 89.2% before.
+- The second set was drawn with another fixed word, among what the first one and everything
+  read until then left. 25 of its 200 names are also the name of a registration that is
+  not held out.
+- A registration with a name that was read while building the lists does not enter. In the
+  first set that leaves out 607 of the 7,323, all with names that only registrations held
+  out have, so the 200 have slightly fewer new names than the CUM: 88.4% of the
+  registrations drawn from have a new name, and it was 89.2% before.
 
 The lists also have rows that come only from registrations held out, with `split` =
 `held_out`. A measure with these descriptions has to leave those rows out.
@@ -1011,14 +1064,15 @@ One row for each datum: the substances, the amounts and, in the names, the form.
 
 ### `read_texts.csv`
 
-The texts of registrations held out that were read while building the lists: 1,683. None of
-them can be drawn.
+The texts of registrations held out that had been read before the draw: 1,683 for the first
+set, and 2,039 for the second, which adds the first 300 and 56 more. None of them can be
+drawn.
 
 | Field | Meaning |
 | --- | --- |
 | `group` | `product` or `composition` |
 | `text` | The text, as the CUM writes it |
-| `sample` | `rules-1` to `rules-4` for the samples that measured the rules, `list` for the ones drawn from a whole list, `other` for the rest |
+| `sample` | `rules-1` to `rules-4` for the samples that measured the rules, `list` for the ones drawn from a whole list, `set-1` for the first 300, `other` for the rest |
 
 The ones read in passing, to check one synonym or one code, were not written down, so a few
 may be missing.
@@ -1051,11 +1105,6 @@ may be missing.
   NIÑOS, and 831 keep it. Some of those still have one ingredient under two names
   that are not joined, such as "vitamina-d" and "colecalciferol", or the names of a
   vaccine or a blood factor.
-- "VITAMINA A ACIDA (TRETINOINA) (ACIDO RETINOICO)" leads to vitamin A, and it is
-  tretinoin.
-- "ACETATO DE ALUMINIO HIDRÓXIDO. EQUIVALENTE A ACETATO DE ALUMINIO" leads to
-  "Aluminio hidróxido", and it is an aluminium acetate. It has no UNII, and it is not
-  joined to "Hidróxido de aluminio".
 - The rules drop the numbers of a chemical name, so two substances can share a
   name. The list has "Ácido N imino diacético" for a text on mebrofenin.
 - Some brands sound like an ingredient they do not have. GABAPENTAX is

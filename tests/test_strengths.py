@@ -1,9 +1,15 @@
-"""Tests of the rules that read the amounts. The texts are not of the labelled set."""
+"""Tests of the rules that read the amounts. The texts are of neither labelled set."""
 
 import pytest
 
 from colombia_medicines_normalizer import units
-from colombia_medicines_normalizer.strengths import PER, UNITS, find, spaced
+from colombia_medicines_normalizer.strengths import (
+    PER,
+    UNITS,
+    find,
+    last_number,
+    spaced,
+)
 
 
 def amounts(text: str, *, raw: bool = False) -> list[str]:
@@ -37,13 +43,19 @@ def amounts(text: str, *, raw: bool = False) -> list[str]:
         ("SOMATROPINA 12MG (8MG/ML)", ["12 mg"]),
         ("PROPOFOL 1% (10 MG/ML)", ["10 mg/1 mL"]),
         ("SOMATROPINA 5.3 MG (16 U.I.)", ["5.3 mg"]),
+        # Alone and again per mL: one amount, with what it comes in.
+        ("MARCA 5 MG (5 MG/ML)", ["5 mg/1 mL"]),
+        ("TRIMETOPRIM SULFA SUSPENSION F 80/400 MG", ["80 mg", "400 mg"]),
         # A number without a unit, when it can be nothing else.
+        ("VITAMINA C 1000", ["1000"]),
         ("SERTRALINA MARCA 50", ["50"]),
         # What is not a strength.
         ("BICARBONATO DE SODIO X 10 ML AMPOLLA", []),
         ("CREMA 1 % TUBO X 20 G", ["1 %"]),
         ("MARCA X 30 TABLETAS", []),
         ("VITAMINA B12", []),
+        ("VACUNA COVID-19", []),
+        ("YODURO DE SODIO 131 I", []),
         ("OMEGA 3 CAPSULAS", []),
         ("DILUCION 1:200.000", []),
     ],
@@ -61,10 +73,18 @@ def test_the_amounts_of_a_name(text: str, expected: list[str]) -> None:
         ("CADA 100 G DE CREMA CONTIENE BETAMETASONA 51.45 MG", ["51.45 mg"]),
         ("CODEINA 1038.78 - 1338.75 G", ["1038.78 g"]),
         ("ALGO 5 - 10 %", []),
+        ("BETAMETASONA VALERATO 0.05GCOMO BETAMETASONA", ["0.05 g"]),
     ],
 )
 def test_the_amounts_of_a_raw_material(text: str, expected: list[str]) -> None:
     assert amounts(text, raw=True) == expected
+
+
+def test_the_number_that_ends_a_text_is_the_amount_after() -> None:
+    for text in ("LORAZEPAM 2", "LORAZEPAM 2.0 )."):
+        found = last_number(text)
+        assert found and found.amount == "2"
+    assert last_number("TABLETA 2") is None
 
 
 def test_an_amount_says_where_it_is() -> None:

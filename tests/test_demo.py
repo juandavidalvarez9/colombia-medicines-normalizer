@@ -35,6 +35,7 @@ TEXTS = (
     "VITA D MK® 2000 UI CAPSULA BLANDA",  # a unit that the page writes its own way
     "RIBOFLAVINA 98% (EQUIVALENTE A 3.4 MG DE VITAMINA B12)",
     "UNA MARCA QUE NO EXISTE 20 MG",
+    "CIPROFLOXACINO PARA INFUSION 2 MG/ML",  # a form that is not in the list
     '<b>LORATADINA</b> & "10 MG"',
 )
 
@@ -170,7 +171,11 @@ def test_the_page_says_the_measured_numbers() -> None:
 
 
 def test_the_examples_are_not_of_the_labelled_descriptions() -> None:
-    labelled = {row.text for row in labelling.read(labelling.DESCRIPTIONS)}
+    labelled = {
+        row.text
+        for folder, _ in labelling.SETS.values()
+        for row in labelling.read(labelling.DESCRIPTIONS, folder)
+    }
     assert len(EXAMPLES) >= 5
     assert labelled.isdisjoint(EXAMPLES)
 

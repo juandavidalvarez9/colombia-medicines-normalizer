@@ -199,7 +199,7 @@ function tiles({ lists }) {
     tile(lists.texts, "Ways to write them", "texts of the CUM that the list knows"),
     tile(lists.brands, "Brand names", "read from the names of the products"),
     tile(lists.forms, "Dosage forms",
-      `${number(lists.forms_invima)} that INVIMA writes, and the rest of the FDA's`));
+      `${number(lists.forms_invima)} that INVIMA writes, the FDA's and the drops`));
 }
 
 // Accuracy: a dot for each field, with the interval as a line behind it.

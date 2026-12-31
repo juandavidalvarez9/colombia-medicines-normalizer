@@ -29,7 +29,7 @@ aceite-de-soya,B05BA02,8,,,group,no,train,El índice ATC de la OMS (atcddd.fhi.n
 aceite-esencial-de-hierbabuena,V08AA05,1,other_ingredient,acido-ioxitalamico,,no,train,,no
 aceite-mineral,A06AA51,1,unconfirmed,,,no,train,,no
 acemetacina,M01AB11,6,,,cum_name,no,train,,no
-acetato-basico-de-aluminio,D02AX99,3,,,cum_name,no,train,,no
+acetato-basico-de-aluminio,D02AX99,4,,,cum_name,no,train,,no
 acetato-de-aluminio,A02AB05,3,unconfirmed,,,no,train,,no
 acetato-de-aluminio,D02AX99,19,,,cum_name,no,train,,no
 acetato-de-aluminio,D11AX01,1,other_ingredient,minoxidil,,no,held_out,,no
@@ -164,7 +164,6 @@ albumina-serica-humana,B05AA01,1,,,cum_name,no,train,,no
 albumina-serica-humana-nanocoloide,V09GA04,1,,,cum_name,no,train,,no
 alcaftadina,S01GX11,2,,,cum_name,no,train,,no
 alclometasona,D07AB10,1,,,cum_name,no,held_out,,no
-alcohol-antiseptico,D08AX08,2,other_ingredient,etanol,,no,train,,no
 alcohol-desnaturalizado,D08AX08,1,other_ingredient,etanol,,no,train,,no
 alcohol-industrial,D08AX08,1,other_ingredient,etanol,,no,train,,no
 alcohol-isopropilico,D08AX05,4,,,chembl,no,train,ChEMBL da este código al compuesto CHEMBL582 o a una de sus sales,no
@@ -196,7 +195,6 @@ alquitran-de-hulla,D11AC30,1,,,cum_name,no,train,,no
 alquitran-de-hulla,V08AA05,3,other_ingredient,acido-ioxitalamico,,no,train,,no
 alteplasa,B01AD02,2,,,cum_name,no,train,,no
 aluminio-acetato-calcio,D02AX99,1,,,cum_name,no,held_out,,no
-aluminio-hidroxido,D02AX99,1,other_ingredient,acetato-de-aluminio,,no,held_out,,no
 amantadina,N04BB01,8,,,cum_name,no,train,,no
 ambrisentan,C02KX02,20,,,cum_name,no,train,,no
 ambroxol,R05CB06,76,,,cum_name,no,train,,no
@@ -983,7 +981,7 @@ etambutol,J04AK02,6,,,cum_name,no,train,,no
 etambutol,J04AM03,1,unconfirmed,,,no,train,,no
 etamsilato,B02BX01,8,,,cum_name,no,train,,no
 etanercept,L04AB01,9,,,cum_name,no,train,,no
-etanol,D08AX08,82,,,cum_name,no,train,,no
+etanol,D08AX08,84,,,cum_name,no,train,,no
 etelcalcetida,H05BX04,2,,,cum_name,no,train,,no
 etidronato-de-sodio,M05BA01,1,,,cum_name,no,train,,no
 etifenina,V09DA02,1,,,cum_name,no,held_out,,no
@@ -2581,7 +2579,7 @@ tremelimumab,L01FX20,1,,,cum_name,no,held_out,,no
 treosulfan,L01AB02,1,,,cum_name,no,held_out,,no
 treprostinil,B01AC21,12,,,cum_name,no,train,,no
 tretinoina,A11CA01,3,other_ingredient,retinol,,no,held_out,,no
-tretinoina,D10AD01,28,,,chembl,no,train,ChEMBL da este código al compuesto CHEMBL38 o a una de sus sales,no
+tretinoina,D10AD01,29,,,chembl,no,train,ChEMBL da este código al compuesto CHEMBL38 o a una de sus sales,no
 tretinoina,D10AD02,18,unconfirmed,,,no,train,,no
 tretinoina,L01XX14,1,,,cum_name,yes,held_out,,no
 triamcinolona,D07AB09,2,,,cum_name,no,train,,no
@@ -2703,7 +2701,6 @@ virus-vivos-atenuados-de-varicela,J07BK01,1,,,synonym,no,train,"Es la vacuna con
 vismodegib,L01XX43,1,,,cum_name,yes,train,,no
 vitamina-a,A11CA01,12,,,synonym,no,train,El CUM también lo escribe VITAMINA A (RENTINOL),no
 vitamina-a,A11CA02,2,other_ingredient,betacaroteno,,no,train,,no
-vitamina-a,D10AD01,1,unconfirmed,,,no,train,,no
 vitamina-a,S01XA02,1,unconfirmed,,,no,train,,no
 vitamina-a,S01XA20,1,unconfirmed,,,no,train,,no
 vitamina-a,V04CB01,2,combination,,,no,train,,no
