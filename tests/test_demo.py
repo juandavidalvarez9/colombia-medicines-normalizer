@@ -195,6 +195,13 @@ def test_the_page_is_always_light() -> None:
     assert '<meta name="color-scheme" content="only light">' in INDEX
 
 
+def test_the_page_warns_only_before_a_version_is_published() -> None:
+    assert '<p id="candidate" hidden>' in INDEX
+    (rule,) = re.findall(r'"candidate"\).hidden = /(.+)/\.test\(meta\.version\)', APP)
+    assert re.search(rule, "1.0.0") and re.search(rule, "1.10.2")
+    assert not re.search(rule, "1.0.0rc1")
+
+
 def test_the_page_loads_nothing_from_another_site() -> None:
     loaded = re.findall(r'<(?:script|link)[^>]*(?:src|href)="([^"]+)"', INDEX)
     assert loaded

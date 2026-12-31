@@ -418,13 +418,15 @@ def fda_forms(nci: dict[str, str], page: dict[str, str]) -> list[FdaForm]:
 # are read without them, so the normalizer runs in a browser with Python alone.
 
 
-def _connect() -> "duckdb.DuckDBPyConnection":
+def connect() -> "duckdb.DuckDBPyConnection":
+    """A database in memory, to read a release."""
     import duckdb
 
     return duckdb.connect()
 
 
-def _quoted(path: Path) -> str:
+def quoted(path: Path) -> str:
+    """The path of a file as SQL writes it."""
     from colombia_medicines_catalog.sql import quote_text
 
     return quote_text(path.as_posix())
@@ -433,9 +435,9 @@ def _quoted(path: Path) -> str:
 def cum_forms(release: Path) -> tuple[list[CumForm], int]:
     """Each form in the release, most used first, and the registrations with none."""
     _need(release, FORM_TABLES)
-    registros = _quoted(release / "registros.parquet")
-    presentaciones = _quoted(release / "presentaciones.parquet")
-    with _connect() as connection:
+    registros = quoted(release / "registros.parquet")
+    presentaciones = quoted(release / "presentaciones.parquet")
+    with connect() as connection:
         rows = connection.execute(
             "WITH p AS (SELECT source_dataset, expediente, count(*) AS n "
             f"FROM read_parquet({presentaciones}) GROUP BY ALL) "
@@ -459,8 +461,8 @@ def cum_units(release: Path) -> tuple[list[CumUnit], int]:
     A unit is counted as written: "mg" and "MG" are two units here.
     """
     _need(release, UNIT_TABLES)
-    composicion = _quoted(release / "composicion.parquet")
-    with _connect() as connection:
+    composicion = quoted(release / "composicion.parquet")
+    with connect() as connection:
         rows = connection.execute(
             "SELECT unidadmedida, count(*), "
             "count(DISTINCT (source_dataset, expediente)) "
@@ -479,8 +481,8 @@ def cum_units(release: Path) -> tuple[list[CumUnit], int]:
 def cum_ingredients(release: Path) -> tuple[list[CumIngredient], int]:
     """Each text of an ingredient, most used first, and the components with none."""
     _need(release, UNIT_TABLES)
-    composicion = _quoted(release / "composicion.parquet")
-    with _connect() as connection:
+    composicion = quoted(release / "composicion.parquet")
+    with connect() as connection:
         rows = connection.execute(
             "SELECT principioactivo, count(*), "
             "list(DISTINCT (source_dataset, expediente)) "
@@ -510,9 +512,9 @@ def cum_products(release: Path) -> tuple[list[CumProduct], int]:
     Also returns how many registrations are held out.
     """
     _need(release, PRODUCT_TABLES)
-    presentaciones = _quoted(release / "presentaciones.parquet")
-    composicion = _quoted(release / "composicion.parquet")
-    with _connect() as connection:
+    presentaciones = quoted(release / "presentaciones.parquet")
+    composicion = quoted(release / "composicion.parquet")
+    with connect() as connection:
         rows = connection.execute(
             "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
             "list_sort(list(DISTINCT principioactivo)) AS texts "
@@ -537,9 +539,9 @@ def cum_products(release: Path) -> tuple[list[CumProduct], int]:
 def cum_atc(release: Path) -> list[CumAtc]:
     """Each code with the ingredients of the products that declare it."""
     _need(release, ATC_TABLES)
-    composicion = _quoted(release / "composicion.parquet")
-    atc = _quoted(release / "atc.parquet")
-    with _connect() as connection:
+    composicion = quoted(release / "composicion.parquet")
+    atc = quoted(release / "atc.parquet")
+    with connect() as connection:
         rows = connection.execute(
             "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
             "list_sort(list(DISTINCT principioactivo)) AS texts "

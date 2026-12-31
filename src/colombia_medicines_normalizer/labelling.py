@@ -29,9 +29,6 @@ from dataclasses import astuple, dataclass, fields
 from pathlib import Path
 from typing import Any
 
-import duckdb
-from colombia_medicines_catalog.sql import quote_text
-
 from colombia_medicines_normalizer import forms, sources, units
 from colombia_medicines_normalizer.ingredient_rules import plain
 
@@ -263,10 +260,10 @@ def _texts(release: Path, table: str, column: str) -> list[tuple[str, str]]:
     path = release / f"{table}.parquet"
     if not path.is_file():
         raise LabellingError([f"the release in {release} has no {path.name}"])
-    with duckdb.connect() as connection:
+    with sources.connect() as connection:
         rows = connection.execute(
             f"SELECT DISTINCT expediente, {column} "
-            f"FROM read_parquet({quote_text(path.as_posix())}) "
+            f"FROM read_parquet({sources.quoted(path)}) "
             f"WHERE {column} IS NOT NULL"
         ).fetchall()
     return [(str(number), str(text)) for number, text in rows]

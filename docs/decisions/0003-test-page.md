@@ -24,6 +24,11 @@ another product.
 
 - The first visit downloads about 7 MB and then takes some seconds to start Python and read
   the lists. The page says so while it loads.
+- Measured on 2026-12-31, with what a server compresses: 7.4 MB. Python for the browser is
+  6.4 MB of them (3.5 its program, 2.5 its library and 0.3 the rest), the rules and the lists
+  1.0 MB, and the page with its typeface and its numbers less than 0.1 MB. So making the lists
+  smaller would hardly be noticed: the weight is the price of having one set of rules. A test
+  in Chrome checks that the page downloads what it says, and fails over 8 MB.
 - Dependabot does not see the version of Pyodide. To update it, change the version and the
   hash in `demo.py`, and `uv run poe test-browser` says whether it still works.
 - The lists of the page are the whole ones, so with the products of the CUM it does better
