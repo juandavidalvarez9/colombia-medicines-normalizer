@@ -4,6 +4,8 @@
 
 const REPOSITORY =
   "https://github.com/juandavidalvarez9/colombia-medicines-normalizer/blob/main/";
+// The page of the FDA for a code of a substance.
+const FDA_SUBSTANCE = "https://precision.fda.gov/uniisearch/srs/unii/";
 const LISTED = 8; // dosage forms drawn; the table has them all
 
 const FIELDS = { substances: "Substance", strengths: "Strength", form: "Dosage form" };
@@ -316,6 +318,12 @@ function ingredients({ rankings, ingredients: all }) {
   const examples = (title, words) => (words.length
     ? [element("h5", "", title), element("ul", "tries", ...words.map(example))] : []);
 
+  const substance = (unii) => {
+    const node = element("a", "", element("code", "", unii));
+    node.href = FDA_SUBSTANCE + unii;
+    return node;
+  };
+
   function choose(id, node) {
     for (const each of list.querySelectorAll("button")) {
       each.setAttribute("aria-pressed", String(each === node));
@@ -330,7 +338,7 @@ function ingredients({ rankings, ingredients: all }) {
         ...fact("Brand names", `${number(one.brands)}, ` +
           `${number(one.brands_alone)} of them with a product of this ingredient alone`),
         ...fact("Ways to write it", number(one.texts)),
-        ...fact("UNII", one.unii ? element("code", "", one.unii) : "No code"),
+        ...fact("UNII", one.unii ? substance(one.unii) : "No code"),
         ...fact("ATC", codes ? element("code", "", codes)
           : "No code that is surely its own")),
       ...examples("How the CUM writes it most", one.examples.texts),

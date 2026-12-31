@@ -16,10 +16,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import astuple, dataclass, fields, replace
 from pathlib import Path
 
-import duckdb
-from colombia_medicines_catalog.sql import quote_text
-
-from colombia_medicines_normalizer import baselines, ingredients
+from colombia_medicines_normalizer import baselines, ingredients, sources
 from colombia_medicines_normalizer.evaluation import (
     SAMPLES,
     SEED,
@@ -469,10 +466,9 @@ def _products(release: Path) -> dict[tuple[str, str], _Product]:
     if missing:
         raise ExternalError(f"the release in {release} has no {', '.join(missing)}")
     path = {
-        name: quote_text((release / f"{name}.parquet").as_posix())
-        for name in RELEASE_TABLES
+        name: sources.quoted(release / f"{name}.parquet") for name in RELEASE_TABLES
     }
-    with duckdb.connect() as connection:
+    with sources.connect() as connection:
         found = connection.execute(
             "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
             "list_sort(list([coalesce(principioactivo, ''), coalesce(cantidad, ''), "

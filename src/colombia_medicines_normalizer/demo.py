@@ -124,13 +124,7 @@ def build_site(dest: Path, pyodide: bytes) -> DemoReport:
         json.dumps(overview(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # Servers compress text, so what is downloaded is about the compressed size.
-    weight = sum(
-        len(data if name.endswith((".gz", ".zip", ".woff2")) else gzip.compress(data))
-        for name, data in (
-            (path.name, path.read_bytes()) for path in work.rglob("*") if path.is_file()
-        )
-    )
+    weight = sum(download_size(path) for path in work.rglob("*") if path.is_file())
     cum = json.loads(
         (sources.DEFAULT_DEST / sources.MANIFEST).read_text(encoding="utf-8")
     )["cum"]
@@ -145,6 +139,13 @@ def build_site(dest: Path, pyodide: bytes) -> DemoReport:
     shutil.rmtree(dest, ignore_errors=True)
     work.rename(dest)
     return DemoReport(folder=dest, first_visit_bytes=weight)
+
+
+def download_size(path: Path) -> int:
+    """What a file of the site weighs when it is downloaded: servers compress text."""
+    data = path.read_bytes()
+    packed = path.name.endswith((".gz", ".zip", ".woff2"))
+    return len(data if packed else gzip.compress(data))
 
 
 def _runtime(package: bytes) -> dict[str, bytes]:

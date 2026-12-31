@@ -16,9 +16,6 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-import duckdb
-from colombia_medicines_catalog.sql import quote_text
-
 from colombia_medicines_normalizer import forms, ingredients, sources, units
 from colombia_medicines_normalizer.ingredient_rules import plain
 from colombia_medicines_normalizer.normalizer import (
@@ -67,15 +64,13 @@ def _paths(release: Path, *tables: str) -> dict[str, str]:
         raise sources.SourceError(
             [f"the release in {release} has no {name}.parquet" for name in missing]
         )
-    return {
-        name: quote_text((release / f"{name}.parquet").as_posix()) for name in tables
-    }
+    return {name: sources.quoted(release / f"{name}.parquet") for name in tables}
 
 
 def products(release: Path) -> list[Registered]:
     """Each different name of each registration, with what the CUM says of it."""
     path = _paths(release, "registros", "presentaciones", "composicion")
-    with duckdb.connect() as connection:
+    with sources.connect() as connection:
         rows = connection.execute(
             "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
             "list_sort(list(DISTINCT [principioactivo, coalesce(cantidad, ''), "
@@ -104,7 +99,7 @@ def products(release: Path) -> list[Registered]:
 def raw_materials(release: Path) -> list[Registered]:
     """Each different long text of the composition with an equivalence."""
     path = _paths(release, "composicion")["composicion"]
-    with duckdb.connect() as connection:
+    with sources.connect() as connection:
         rows = connection.execute(
             "SELECT DISTINCT principioactivo, expediente, coalesce(cantidad, ''), "
             "coalesce(unidadmedida, ''), coalesce(unidadreferencia, '') "

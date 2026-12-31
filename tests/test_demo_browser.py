@@ -14,7 +14,7 @@ import threading
 from collections.abc import Iterator
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 import pytest
 from playwright.sync_api import Browser, Page, Route, sync_playwright
@@ -30,6 +30,8 @@ SECONDS = (
     60_000  # to load, in milliseconds; a slow machine takes longer than a person's
 )
 WIDTHS = {"phone": 320, "tablet": 768, "computer": 1280}
+# What the first visit may download, in bytes. It was 7.4 MB when this was written.
+HEAVIEST = 8_000_000
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -39,15 +41,25 @@ class QuietHandler(SimpleHTTPRequestHandler):
         ".js": "text/javascript",
         ".mjs": "text/javascript",
     }
+    sent: ClassVar[set[str]] = set()
+
+    def do_GET(self) -> None:
+        self.sent.add(self.path.partition("?")[0])
+        super().do_GET()
 
     def log_message(self, format: str, *args: Any) -> None:
         """Keep the test output free of one line per request."""
 
 
 @pytest.fixture(scope="module")
-def address(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
+def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
     site = tmp_path_factory.mktemp("demo") / "site"
     demo.build_site(site, demo.fetch_pyodide())
+    return site
+
+
+@pytest.fixture(scope="module")
+def address(site: Path) -> Iterator[str]:
     # The same site without the normalizer, to see what the page says then.
     shutil.copytree(site, site / "broken", ignore=shutil.ignore_patterns(demo.PACKAGE))
     handler = functools.partial(QuietHandler, directory=str(site))
@@ -230,6 +242,57 @@ def test_the_page_asks_nothing_of_another_site(page: Page, address: str) -> None
     assert asked
     assert [url for url in asked if not url.startswith((address, "blob:"))] == []
     assert not any("LORATADINA" in url for url in asked)
+
+
+def test_the_first_visit_weighs_what_the_page_says(
+    page: Page, address: str, site: Path
+) -> None:
+    said = json.loads((site / demo.META).read_text(encoding="utf-8"))
+    QuietHandler.sent.clear()
+    page.goto(address)
+    wait_ready(page)
+    page.wait_for_function("document.getElementById('version').innerText !== '…'")
+
+    files = [site / (name.strip("/") or "index.html") for name in QuietHandler.sent]
+    weight = sum(demo.download_size(path) for path in files if path.is_file())
+    assert weight == pytest.approx(said["first_visit_bytes"], rel=0.01)
+    assert weight < HEAVIEST
+
+
+def answer_version(version: str, route: Route) -> None:
+    said = {"version": version, "pyodide": "0", "snapshot": "2026-01-01"}
+    route.fulfill(json={**said, "first_visit_bytes": 7_000_000})
+
+
+def test_the_page_says_that_a_candidate_is_not_published(
+    page: Page, address: str
+) -> None:
+    for version, warned in (("1.0.0rc1", True), ("1.0.0", False)):
+        page.route(f"{address}meta.json", functools.partial(answer_version, version))
+        page.goto(address)
+        page.wait_for_function(
+            "said => document.getElementById('version').innerText === said",
+            arg=version,
+        )
+        assert page.is_visible("#candidate") == warned
+        wait_ready(page)  # Before leaving, so that no download is cut.
+        page.unroute(f"{address}meta.json")
+
+
+def test_a_code_of_a_substance_opens_its_page_of_the_fda(
+    page: Page, address: str
+) -> None:
+    page.goto(address)
+    wait_ready(page)
+    chart = page.locator("[data-chart=ingredients]")
+    chart.locator(".pair button.bar").first.click()
+    link = chart.locator(".detail dd a").first
+
+    unii = link.inner_text()
+    assert len(unii) == 10
+    assert link.get_attribute("href") == (
+        f"https://precision.fda.gov/uniisearch/srs/unii/{unii}"
+    )
 
 
 def test_the_page_says_when_it_cannot_load(browser: Browser, address: str) -> None:

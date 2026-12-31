@@ -1,5 +1,7 @@
 # Data card
 
+[Who to credit and the terms of use](../LICENSE-DATA.md) are also inside the package.
+
 The package carries nine source lists, each read from a public source by
 `colnorm sources`: four of dosage forms, two of units, one of active
 ingredients, one of products and one of ATC codes. Next to them, `sources.json` records the
@@ -653,8 +655,8 @@ Methodology](https://atcddd.fhi.no/copyright_disclaimer/), which asks to be cite
 not allow the index to be copied or distributed for commercial purposes, and does not allow it
 to be changed. So only codes that the CUM declares are here. The names, the defined daily
 doses and the texts of the index are not, the whole index is not, and a retired code does
-not say which one replaced it. The Centre has not been asked for permission yet: that is
-planned before version 1.0.0. The official source of a code is the index.
+not say which one replaced it. The Centre was asked for permission on 2026-12-31 and has not
+answered yet: version 1.0.0 waits for its answer. The official source of a code is the index.
 
 ### `atc_checks.csv`
 

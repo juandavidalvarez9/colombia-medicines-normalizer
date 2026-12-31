@@ -1,12 +1,34 @@
 [project]
 name = "colombia-medicines-normalizer"
-version = "0.1.0"
+version = "1.0.0rc1"
 description = "Turn descriptions of medicines registered in Colombia into active ingredients, strengths and dosage forms."
 readme = "README.md"
 requires-python = ">=3.12"
-license = "MIT"
-license-files = ["LICENSE"]
+# The code, the lists and the typeface of the page. LICENSE-DATA.md says which is which.
+license = "MIT AND CC-BY-SA-4.0 AND OFL-1.1"
+license-files = [
+    "LICENSE",
+    "LICENSE-DATA.md",
+    "src/colombia_medicines_normalizer/site/atkinson-license.txt",
+]
 authors = [{ name = "Juan David Alvarez Gamez" }]
+keywords = ["colombia", "invima", "cum", "medicines", "drug names", "normalization", "ucum", "unii"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
 dependencies = [
     "colombia-medicines-catalog>=1.1.0",
     "duckdb>=2.0.1",
@@ -18,6 +40,13 @@ api = [
     "fastapi>=0.170.8",
     "uvicorn>=0.58.0",
 ]
+
+[project.urls]
+Homepage = "https://juandavidalvarez9.github.io/colombia-medicines-normalizer/"
+Repository = "https://github.com/juandavidalvarez9/colombia-medicines-normalizer"
+"Data card" = "https://github.com/juandavidalvarez9/colombia-medicines-normalizer/blob/main/docs/data-card.md"
+Changelog = "https://github.com/juandavidalvarez9/colombia-medicines-normalizer/blob/main/CHANGELOG.md"
+Issues = "https://github.com/juandavidalvarez9/colombia-medicines-normalizer/issues"
 
 [project.scripts]
 colnorm = "colombia_medicines_normalizer.cli:main"
@@ -71,7 +100,7 @@ select = [
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 warn_unreachable = true
 
 # Only the tests use them, and they ship no type hints.
