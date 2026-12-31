@@ -19,6 +19,7 @@ import pytest
 from colombia_medicines_normalizer import (
     atc,
     brands,
+    external,
     forms,
     ingredients,
     labelling,
@@ -183,6 +184,7 @@ FILES: dict[str, type] = {
     **brands.FILES,
     **atc.FILES,
     **labelling.FILES,
+    **external.FILES,
 }
 
 

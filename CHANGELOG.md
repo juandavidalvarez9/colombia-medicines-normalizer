@@ -85,6 +85,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   chooses the set.
 - The drops are five forms of the list, "Gotas" and four with their route. They do not say if
   they are a solution or a suspension.
+- `docs/external-validation.md` and `colnorm external`: the normalizer against two lists of INVIMA that no list of
+  the package comes from, and how much of what is sold it covers. It reads everything right in 59% of the
+  unavailable vital medicines and in 84% of the ones without a prescription. 99.5% of the units that SISMED has as sold are of a
+  CUM whose columns lead to an ingredient, a strength and a form, and 34.8% with the name alone. No rule changes.
 
 ### Changed
 

@@ -12,7 +12,8 @@ each unit of the CUM written as a UCUM code, is in
 `src/colombia_medicines_normalizer/data/units/`. The list of active
 ingredients is in `src/colombia_medicines_normalizer/data/ingredients/`, and the
 list of brands in `src/colombia_medicines_normalizer/data/brands/`. The labelled
-descriptions are in `src/colombia_medicines_normalizer/data/labelling/`.
+descriptions are in `src/colombia_medicines_normalizer/data/labelling/`, and the counts of the
+measures outside the CUM in `src/colombia_medicines_normalizer/data/external/`.
 
 ## Sources
 
@@ -1077,6 +1078,55 @@ drawn.
 The ones read in passing, to check one synonym or one code, were not written down, so a few
 may be missing.
 
+## The measures outside the CUM
+
+[The normalizer against lists that are not the CUM](external-validation.md) uses three sources more. No list of the
+package is made from them.
+
+| Source | What is here | Terms of use |
+| --- | --- | --- |
+| INVIMA, Listado de medicamentos vitales no disponibles, 17 November 2026 | Only counts by row number | Its policy does not let it be copied for many people without its approval. It does not say that it is under INVIMA's licence for open data |
+| INVIMA, Listado de medicamentos de venta libre, September 2026 | Only counts by row number | The same |
+| Ministry of Health, [Consulta pública de precios de medicamentos](https://www.datos.gov.co/d/3he6-m866) of SISMED | The units and the value of each CUM, added up | CC BY-SA 4.0 |
+
+The labels of the two lists were made by a program that shares no code with the normalizer and, where the text was not
+enough, by a language model that also helped to write the normalizer. No person has reviewed them one by one.
+
+### `readings.csv`
+
+A row for each of the 1,349 rows of the two lists, with its number and no text.
+
+| Field | Meaning |
+| --- | --- |
+| `list` | `vital` for the unavailable vital medicines, `otc` for the ones without a prescription |
+| `row` | The number of the row in the list |
+| `combination` | The same number in the rows with the same substances |
+| `unlisted` | How many of its substances the package does not have |
+| `odd` | `yes` when what the list says can be read but looks wrong |
+| `substances_out` | Why the substances were set aside before measuring, empty when they were not |
+| `strengths_out` | The same for the strengths |
+| `form_out` | The same for the form |
+| `normalizer` | The items given, the ones of the label and the right ones, as 2/2/1, of the substances, the strengths and the form |
+| `other_order` | The same, with the form before the strength in the text |
+| `simple_rules` | The same, with the simple rules |
+
+### `sales.csv`
+
+A row for each of the 12,577 CUM with units sold by a laboratory between June 2018 and May 2019. It is CC BY-SA 4.0,
+like the data of SISMED and the CUM.
+
+| Field | Meaning |
+| --- | --- |
+| `expediente` | The number of the registration |
+| `consecutivo` | The number of the presentation: the two together are the CUM |
+| `units` | The units reported in the twelve months, with each repeated row once |
+| `value` | Their value in Colombian pesos |
+| `state` | `in_force`, `not_in_force` or `not_in_release`, in the release of the CUM of 2026-12-16 |
+| `columns` | The data that the columns of the CUM lead to: `i` the ingredients, `s` the strengths, `f` the form |
+| `name` | The same, reading only the name of the product |
+| `agrees` | `yes` when the ingredients read in the name are the ones that the CUM registers |
+| `simple_rules` | The same as `name`, with the simple rules |
+
 ## Known problems
 
 - The circular is from 2006 and coarser than current use: 34 codes against
@@ -1151,6 +1201,9 @@ tests fail, when a row that a person has reviewed would disappear.
 labels are not made by any command. The tests fail when a label breaks a rule that can be
 checked, such as an amount that is not in the text, or when the counts of this page are not
 the ones of `label_evidence.csv`.
+
+`uv run colnorm external` adds up again the counts of `readings.csv` and `sales.csv`. To make the first one again it
+needs the rows and the labels of the two lists, which are not here. For the second one, it needs a release of the CUM.
 
 The lists of forms and units are written by hand. When a source list gains
 or loses a text, the tests fail until `dosage_form_variants.csv` or
