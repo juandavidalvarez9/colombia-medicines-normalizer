@@ -58,9 +58,13 @@ def _either(words: dict[str, str]) -> str:
 END = r"(?![A-Z0-9])"
 UNIT = rf"(?:{_either(UNITS)}){END}|%"
 AMOUNT = re.compile(rf"(?<![A-Z\d.,])({NUMBER}) ?({UNIT})?")
+VOLUME = re.compile(rf" ?(?:ML|(?:{_either(VOLUMES)}){END})")
 AFTER_SLASH = re.compile(
     rf" ?(?:/|(?:POR|EN|CADA)(?: CADA)? (?=\d)) ?({NUMBER})? ?({_either(PER)}){END}"
 )
+# Each unit of the product, as a tablet: "10 MG/1U". It is not one of activity, which
+# goes alone or with what it comes in: "100 U/ML".
+EACH_UNIT = re.compile(rf" ?/ ?1 ?(?:UNIDAD|UNID|U){END}")
 PER_TIME = re.compile(rf" ?/ ?({_either(TIMES)}){END}")
 # Between two amounts that share the unit or what they come in: "160/12.5 MG".
 TOGETHER = re.compile(r" ?(?:[/+\-]|Y|X(?= ?\d)) ?")
@@ -200,7 +204,9 @@ def find(text: str, *, raw: bool = False) -> list[Strength]:
         if before.endswith(":") or re.match(r" ?: ?\d", after):
             continue
         if not unit:
-            if re.match(rf" ?(?:ML|(?:{_either(VOLUMES)}){END})", after):
+            if volume := VOLUME.match(text, at):
+                each = EACH_UNIT.match(text, volume.end())
+                at = each.end() if each else at
                 continue
             if raw and (one := _first_of_two(text, match)):
                 found.append(one)
@@ -224,6 +230,8 @@ def find(text: str, *, raw: bool = False) -> list[Strength]:
                 end = per.end()
         elif (time := PER_TIME.match(text, end)) and unit in ("mg", "ug"):
             unit, end = f"{unit}/{TIMES[time[1]]}", time.end()
+        elif each := EACH_UNIT.match(text, end):
+            end = each.end()
         if raw and re.search(r"\bCADA ?$", before):
             continue  # "CADA 100 G DE CREMA": how much medicine, not of the substance.
         if raw and unit.startswith(("%", "g/100", "mL/100")):

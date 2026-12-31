@@ -109,7 +109,10 @@ three put together:
 | The same with simple rules | 0.20 | 0.28 |
 
 - **The strengths are what fails most.** INVIMA writes "10 mg/1U" for 10 mg in each unit, and the normalizer
-  reads the "1U" as another amount. That was not corrected.
+  read the "1U" as another amount. **It was corrected after this measure**, and the table has the numbers from
+  before. In 228 texts of INVIMA that nobody had read, the precision of the strengths goes from 0.87 to 0.92, and
+  13 of the 14 with a clear strength and "/1U" are right, when none was. The vital medicines go from 0.75 to 0.88,
+  but the correction was made looking at them.
 - **39 of the 381 vital substances are not in the package**, which only knows what is registered in Colombia.
 - **It is not a test of real descriptions**, which are seldom this tidy, and these numbers cannot be compared one by
   one with the ones above: here every row has a substance and a strength.
@@ -300,8 +303,7 @@ Windows with Python 3.12, 3.13 and 3.14.
 - It reads the names of products and the texts of raw materials as the CUM writes them.
   Outside the CUM it has only been measured with tidy lists of INVIMA, where it does worse, and
   not with real descriptions, such as a purchase.
-- It does not know the medicines that are not registered in Colombia, and it reads "10 mg/1U",
-  10 mg in each unit, as two amounts.
+- It does not know the medicines that are not registered in Colombia.
 - The labels that measure it come from a language model and not from a person.
 - A brand that is not in the list, or that has several compositions, gives no ingredient.
   With several ingredients known only through the brand, it does not say which strength

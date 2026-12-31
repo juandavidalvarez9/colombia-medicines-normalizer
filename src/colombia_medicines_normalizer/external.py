@@ -3,7 +3,7 @@
 `docs/external-validation.md` says how, and was written before measuring. `read_lists`
 compares it with two lists of INVIMA, and `weigh_sales` says how much of what is sold,
 by the prices that SISMED publishes, has a CUM that the package takes to an
-ingredient, a strength and a form.
+ingredient, a strength and a form. `rereading_report` has what one correction changed.
 
 INVIMA does not let its lists be copied, so the package has only the counts of each
 row, by its number. The rows are read from a folder of whoever measures.
@@ -41,6 +41,7 @@ from colombia_medicines_normalizer.normalizer import (
 DEFAULT_DIR = Path(__file__).parent / "data" / "external"
 READINGS = "readings.csv"
 SALES = "sales.csv"
+REREADINGS = "each_unit.csv"
 # The files of whoever measures: the rows of the lists and what each one says.
 ROWS = "rows.csv"
 LABELS = "labels.csv"
@@ -50,6 +51,11 @@ NEEDED = (ROWS, LABELS, COMPONENTS)
 LISTS = {
     "vital": "unavailable vital medicines",
     "otc": "without a prescription",
+}
+# The two lists that the correction of "/1U" was read with.
+REREAD = {
+    "vital": "unavailable vital medicines, already read",
+    "excluded": "taken out of that list, never read before",
 }
 FIELDS = ("substances", "strengths", "form")
 METHODS = {
@@ -368,7 +374,83 @@ class Sold:
     simple_rules: str
 
 
-FILES: dict[str, type] = {READINGS: Reading, SALES: Sold}
+# The correction of "/1U" -------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Rereading:
+    """The strengths of a row before and after reading "/1U" as each unit.
+
+    `each_unit` is "yes" when the text has it. `before` and `after` have the strengths
+    given, the ones of the label and the right ones, as 2/1/1, and `out` why they were
+    set aside. `all_before` and `all_after` say whether everything of the row is right,
+    and are empty when something was set aside or has no label.
+    """
+
+    list: str
+    row: int
+    each_unit: str
+    out: str
+    before: str
+    after: str
+    all_before: str
+    all_after: str
+
+
+FILES: dict[str, type] = {READINGS: Reading, SALES: Sold, REREADINGS: Rereading}
+
+
+def rereadings(folder: Path = DEFAULT_DIR) -> list[Rereading]:
+    """The strengths of each row with the rule before and after, as they were read."""
+    return [
+        Rereading(**{**row, "row": int(row["row"])})  # type: ignore[arg-type]
+        for row in _read(folder / REREADINGS)
+    ]
+
+
+def rereading_report(found: Sequence[Rereading]) -> str:
+    """What the correction of "/1U" changed in the strengths, as text."""
+    lines = [f"{'Strengths':32}given label right  {'precision':20}recall"]
+    for kind, title in REREAD.items():
+        rows = [row for row in found if row.list == kind]
+        clear = [row for row in rows if not row.out]
+        with_it = [row for row in clear if row.each_unit == "yes"]
+        lines.append(f"{title} ({len(rows)})")
+        for when in ("before", "after"):
+            counted = [
+                Tally(str(row.row), kind, "strengths", *_counts(row, when), "", "")
+                for row in clear
+            ]
+            one = score(counted, kind, "strengths")
+            lines.append(
+                f"  {when:30}{one.given:5}{one.label:6}{one.right:6}  "
+                f"{one.precision!s:20}{one.recall}"
+            )
+        lines.append(_change(f'rows with "/1U" right, of {len(with_it)}', with_it))
+        lines.append(
+            _change(f"rows with their strengths right, of {len(clear)}", clear)
+        )
+        if whole_rows := [row for row in clear if row.all_before]:
+            before, after = (
+                sum(getattr(row, f"all_{when}") == "yes" for row in whole_rows)
+                for when in ("before", "after")
+            )
+            title = f"everything right, of {len(whole_rows)}"
+            lines.append(f"  {title:41}{before:6} before, {after} after")
+    return "\n".join(lines)
+
+
+def _counts(row: Rereading, when: str) -> tuple[int, int, int]:
+    given, label, right = str(getattr(row, when)).split("/")
+    return int(given), int(label), int(right)
+
+
+def _change(title: str, rows: Sequence[Rereading]) -> str:
+    before, after = (
+        sum(len(set(_counts(row, when))) == 1 for row in rows)
+        for when in ("before", "after")
+    )
+    return f"  {title:41}{before:6} before, {after} after"
 
 
 @dataclass(frozen=True)
