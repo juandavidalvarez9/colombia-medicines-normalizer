@@ -1,8 +1,9 @@
-"""Shows what the normalizer reads: as text for a person, and as a CSV file."""
+"""Shows what the normalizer reads: as text for a person, as JSON and as a CSV file."""
 
 import csv
+import json
 from collections.abc import Callable, Iterator
-from dataclasses import astuple, fields
+from dataclasses import asdict, astuple, fields
 from pathlib import Path
 
 from colombia_medicines_normalizer.normalizer import BRAND, Component, Normalized
@@ -33,6 +34,11 @@ def show(read: Normalized) -> str:
         lines.append(f"  Form: {read.form_name}")
     lines += [f"  No {datum}: {reason}" for datum, reason in read.missing.items()]
     return "\n".join(lines)
+
+
+def as_json(read: Normalized) -> str:
+    """Every datum of a description, as the test page reads it."""
+    return json.dumps(asdict(read), ensure_ascii=False)
 
 
 def _amount(amount: str, unit: str) -> str:

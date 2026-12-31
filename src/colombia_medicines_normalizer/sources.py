@@ -43,10 +43,7 @@ from dataclasses import astuple, dataclass, fields
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import IO, Any
-
-import duckdb
-from colombia_medicines_catalog.sql import quote_text
+from typing import IO, TYPE_CHECKING, Any
 
 from colombia_medicines_normalizer import __version__
 from colombia_medicines_normalizer.ingredient_rules import (
@@ -57,6 +54,9 @@ from colombia_medicines_normalizer.ingredient_rules import (
     SALTS,
     plain,
 )
+
+if TYPE_CHECKING:
+    import duckdb
 
 INVIMA_URL = (
     "https://normograma.invima.gov.co/normograma/compilacion/docs/"
@@ -413,14 +413,29 @@ def fda_forms(nci: dict[str, str], page: dict[str, str]) -> list[FdaForm]:
 
 
 # Reading the CUM ----------------------------------------------------------------
+#
+# DuckDB and the catalog are imported when a release is read. The lists of the package
+# are read without them, so the normalizer runs in a browser with Python alone.
+
+
+def _connect() -> "duckdb.DuckDBPyConnection":
+    import duckdb
+
+    return duckdb.connect()
+
+
+def _quoted(path: Path) -> str:
+    from colombia_medicines_catalog.sql import quote_text
+
+    return quote_text(path.as_posix())
 
 
 def cum_forms(release: Path) -> tuple[list[CumForm], int]:
     """Each form in the release, most used first, and the registrations with none."""
     _need(release, FORM_TABLES)
-    registros = quote_text((release / "registros.parquet").as_posix())
-    presentaciones = quote_text((release / "presentaciones.parquet").as_posix())
-    with duckdb.connect() as connection:
+    registros = _quoted(release / "registros.parquet")
+    presentaciones = _quoted(release / "presentaciones.parquet")
+    with _connect() as connection:
         rows = connection.execute(
             "WITH p AS (SELECT source_dataset, expediente, count(*) AS n "
             f"FROM read_parquet({presentaciones}) GROUP BY ALL) "
@@ -444,8 +459,8 @@ def cum_units(release: Path) -> tuple[list[CumUnit], int]:
     A unit is counted as written: "mg" and "MG" are two units here.
     """
     _need(release, UNIT_TABLES)
-    composicion = quote_text((release / "composicion.parquet").as_posix())
-    with duckdb.connect() as connection:
+    composicion = _quoted(release / "composicion.parquet")
+    with _connect() as connection:
         rows = connection.execute(
             "SELECT unidadmedida, count(*), "
             "count(DISTINCT (source_dataset, expediente)) "
@@ -464,8 +479,8 @@ def cum_units(release: Path) -> tuple[list[CumUnit], int]:
 def cum_ingredients(release: Path) -> tuple[list[CumIngredient], int]:
     """Each text of an ingredient, most used first, and the components with none."""
     _need(release, UNIT_TABLES)
-    composicion = quote_text((release / "composicion.parquet").as_posix())
-    with duckdb.connect() as connection:
+    composicion = _quoted(release / "composicion.parquet")
+    with _connect() as connection:
         rows = connection.execute(
             "SELECT principioactivo, count(*), "
             "list(DISTINCT (source_dataset, expediente)) "
@@ -495,9 +510,9 @@ def cum_products(release: Path) -> tuple[list[CumProduct], int]:
     Also returns how many registrations are held out.
     """
     _need(release, PRODUCT_TABLES)
-    presentaciones = quote_text((release / "presentaciones.parquet").as_posix())
-    composicion = quote_text((release / "composicion.parquet").as_posix())
-    with duckdb.connect() as connection:
+    presentaciones = _quoted(release / "presentaciones.parquet")
+    composicion = _quoted(release / "composicion.parquet")
+    with _connect() as connection:
         rows = connection.execute(
             "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
             "list_sort(list(DISTINCT principioactivo)) AS texts "
@@ -522,9 +537,9 @@ def cum_products(release: Path) -> tuple[list[CumProduct], int]:
 def cum_atc(release: Path) -> list[CumAtc]:
     """Each code with the ingredients of the products that declare it."""
     _need(release, ATC_TABLES)
-    composicion = quote_text((release / "composicion.parquet").as_posix())
-    atc = quote_text((release / "atc.parquet").as_posix())
-    with duckdb.connect() as connection:
+    composicion = _quoted(release / "composicion.parquet")
+    atc = _quoted(release / "atc.parquet")
+    with _connect() as connection:
         rows = connection.execute(
             "WITH c AS (SELECT source_dataset, expediente, consecutivocum, "
             "list_sort(list(DISTINCT principioactivo)) AS texts "

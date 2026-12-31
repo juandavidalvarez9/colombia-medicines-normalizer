@@ -5,6 +5,9 @@
 Turn descriptions of medicines registered in Colombia into active
 ingredients, strengths and dosage forms, each with the source it comes from.
 
+**[Try the test page](https://juandavidalvarez9.github.io/colombia-medicines-normalizer/)**:
+write a description and see what the normalizer reads, with nothing to install.
+
 ## Problem
 
 The same medicine is written in many ways, even inside the CUM, the register
@@ -71,6 +74,27 @@ An empty field is right when the text does not say it.
 [How it is measured](docs/evaluation.md) was written before the rules, and has the
 other methods it is compared with, the errors and a second measure with 6,918 names.
 `uv run colnorm evaluate` gives these numbers again.
+
+## Test page
+
+The [page](https://juandavidalvarez9.github.io/colombia-medicines-normalizer/) runs this
+package in the browser, with [Pyodide](https://pyodide.org/), so it gives the same as
+`colnorm normalize`. What a person writes is read on their computer and is not sent
+anywhere, unless they open a search in the catalog from it. The first visit downloads
+about 7 MB.
+
+It is a test version: it says so, and shows the limits below. To build it and open it on
+this computer:
+
+```text
+uv run colnorm demo
+uv run python -m http.server --directory out/site
+```
+
+`uv run poe test-browser` opens it in headless Chrome and compares it with the command. It
+needs Google Chrome. GitHub runs it on each pull request that changes the page, the rules
+or the lists, and a merge to `main` publishes the page only if it passes. [Why it is made
+like this](docs/decisions/0003-test-page.md).
 
 ## Data
 
