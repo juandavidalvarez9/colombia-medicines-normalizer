@@ -49,6 +49,25 @@ def amounts(text: str, *, raw: bool = False) -> list[str]:
         # A number without a unit, when it can be nothing else.
         ("VITAMINA C 1000", ["1000"]),
         ("SERTRALINA MARCA 50", ["50"]),
+        # "1U" after a slash is each unit of the product, and not another amount.
+        ("LORATADINA 10mg/1U TABLETA", ["10 mg"]),
+        ("LORATADINA 10 MG/1 U TABLETA", ["10 mg"]),
+        ("LORATADINA 10 mg / 1 unidad CAPSULA", ["10 mg"]),
+        ("AMPICILINA 1g/1U POLVO", ["1 g"]),
+        ("LEVOTIROXINA 25µg/1U TABLETA", ["25 ug"]),
+        ("NISTATINA 500.000UI/1U GRAGEA", ["500000 [iU]"]),
+        ("CODEINA 8mg/1U + ACETAMINOFEN 1g/1U TABLETA", ["8 mg", "1 g"]),
+        ("AGUA ESTERIL 50mL/1U SOLUCION", []),
+        # The first "U" is of activity, and the second one is not.
+        ("HIALURONIDASA 1500U/1U POLVO", ["1500 [arb'U]"]),
+        # Units of activity stay as they were.
+        ("INSULINA GLARGINA 100 U/ML", ["100 [arb'U]/1 mL"]),
+        ("INSULINA 100 UNIDADES/ML", ["100 [arb'U]/1 mL"]),
+        ("HEPARINA 25000 U/5 ML", ["25000 [arb'U]/5 mL"]),
+        ("GLUCAGON 1 MG/1 UI", ["1 mg", "1 [iU]"]),
+        ("ALGO 5 MG/10 U", ["5 mg", "10 [arb'U]"]),
+        ("ALGO 5 MG + 1 U", ["5 mg", "1 [arb'U]"]),
+        ("TOXINA 1 U", ["1 [arb'U]"]),
         # What is not a strength.
         ("BICARBONATO DE SODIO X 10 ML AMPOLLA", []),
         ("CREMA 1 % TUBO X 20 G", ["1 %"]),
@@ -91,6 +110,9 @@ def test_an_amount_says_where_it_is() -> None:
     text = spaced("AMOXICILINA 250 MG/5 ML POLVO")
     (one,) = find(text)
     assert text[one.start : one.end] == one.text == "250 MG/5 ML"
+    text = spaced("LORATADINA 10mg/1U TABLETA")
+    (one,) = find(text)
+    assert text[one.start : one.end] == one.text == "10 MG/1U"
 
 
 def test_every_unit_is_well_formed_ucum() -> None:

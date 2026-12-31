@@ -10,8 +10,8 @@ package are made from. This page looks outside in two ways:
 
 What follows, up to [the result](#the-result), was written on 2026-12-31, before running the normalizer
 on any row of the two lists and before counting any coverage. The rules and the lists are the ones of the version
-that [the second 300](evaluation.md#the-second-300) measured: nothing changes in them for this page, nor
-after it.
+that [the second 300](evaluation.md#the-second-300) measured: nothing changes in them for this page. One rule was
+corrected after it, and [has its own measure](#the-correction-of-1u).
 
 ## Two lists of INVIMA
 
@@ -142,7 +142,8 @@ a few products: 2,000 samples of the registrations.
 
 ## The result
 
-Measured on 2026-12-31, once, with the rules and the lists of the second 300. No rule has changed since.
+Measured on 2026-12-31, once, with the rules and the lists of the second 300. These are the numbers from before
+[the correction of "/1U"](#the-correction-of-1u), the only rule that has changed since.
 
 ### Two lists of INVIMA, result
 
@@ -242,7 +243,8 @@ d8012fa912229318c2bed175a9a84322901fa6f0120571ce3fdcd49a70a31dd5  the sales of e
 
 ### What went wrong
 
-The errors were looked at after the measure and are not corrected here. A row can have errors in several data.
+The errors were looked at after the measure. Only the first one of this table has been
+[corrected since](#the-correction-of-1u). A row can have errors in several data.
 [`readings.csv`](data-card.md#readingscsv) has the counts of each row by its number in the list.
 
 | Strengths, in the rows that have one wrong | Vital | Without a prescription |
@@ -325,6 +327,96 @@ By the columns, the three                    units   value     CUM    sold
   would not be found.
 
 It says nothing of what is sold today, nor of the sales outside the health system.
+
+## The correction of "/1U"
+
+This section, up to [its result](#the-correction-of-1u-result), was written on 2026-12-31 before changing any
+rule.
+
+INVIMA writes "10 mg/1U" for 10 mg in each unit, and the normalizer takes the "1U" for another amount. It is
+the mistake that repeats most in the strengths of the vital medicines, and the only one that changes here. The
+other mistakes of [the list](#what-went-wrong) stay as they are.
+
+- **Where it is.** 59 of the 348 vital medicines have it, written "/1U", "/1 U" or "/1unidad", and none of the
+  1,001 without a prescription. In the CUM, none of the 35,120 names of products nor of the 21,047 texts of
+  raw materials. The rules were written with the CUM, so they never met it.
+- **What changes.** After an amount or a volume and a slash, exactly one "U", "unid" or "unidad" is each unit
+  of the product, as a tablet or a vial would be. It is not an amount, nor what the amount comes in.
+- **What cannot change.** "U" is also a unit of activity: "100 U/mL" of insulin, "10000 U/1U" of asparaginase,
+  where only the second one is the unit of the product. "1 UI" is always an activity.
+
+### How it is measured
+
+- **The rows that showed the mistake are not blind any more.** They are read again, and the number is given as
+  before and after on texts already seen. It does not replace [the first one](#two-lists-of-invima-result).
+- **228 texts that nobody had read.** The document of the vital medicines ends with 298 products that were
+  taken out of the list, each as one text with its substance, its form and its strength. 60 were seen while
+  preparing this page, 4 are the same as a row already read and 6 repeat another one. The rest have not been
+  opened by who changes the rule. A search counted, without showing them, that 15 have a "/1U". They are few,
+  so the interval will be wide.
+- **Their labels** have only the strengths, by the [guide](labelling-guide.md): two sessions of a language
+  model read them apart, without knowing the rules nor what is being corrected, and a third one settles what
+  they read in two ways. An amount that cannot have a single answer is set aside with its reason, before
+  measuring.
+- **An amount is compared alone**, with its unit and what it comes in, and not with its substance, because the
+  substances of these texts are not labelled. In the two lists it is compared as before.
+- **Nothing else can get worse**: the two sets of 300, the names of the CUM and the two lists are read with
+  the rule before and after, and every text that changes is counted.
+- The labels and the rule are sealed with their SHA-256, and the 228 are measured once. No goal was set.
+
+### The correction of "/1U", result
+
+Measured on 2026-12-31, once.
+
+**Of the 14 texts never read before that have "/1U" and a clear strength, 13 are right now, and none was.**
+They are few: the interval of that 93% goes from 69% to 99%. In the 228 texts, the precision of the strengths
+goes from 0.87 to 0.92, and the recall is the same.
+
+```text
+Strengths                       given label right  precision           recall
+unavailable vital medicines, already read (348)
+  before                          418   351   314  0.75 (0.71 to 0.79) 0.89 (0.86 to 0.92)
+  after                           358   351   314  0.88 (0.84 to 0.91) 0.89 (0.86 to 0.92)
+  rows with "/1U" right, of 59                  0 before, 56 after
+  rows with their strengths right, of 325     229 before, 285 after
+  everything right, of 323                    189 before, 223 after
+taken out of that list, never read before (228)
+  before                          234   214   203  0.87 (0.82 to 0.91) 0.95 (0.91 to 0.97)
+  after                           220   214   203  0.92 (0.88 to 0.95) 0.95 (0.91 to 0.97)
+  rows with "/1U" right, of 14                  0 before, 13 after
+  rows with their strengths right, of 206     176 before, 189 after
+```
+
+- **In the vital medicines already read**, the precision goes from 0.75 to 0.88, and the rows with everything
+  right from 189 to 223 of 323, 69%. The rule was written looking at them, so this says that the correction
+  does what it should, and not how it does with new texts. Of their 59 rows, 3 are still wrong: two have their
+  amount in mL, which is another mistake, and in the other one the package lacks one of the two substances.
+- **Nothing else changes.** None of the 56,167 texts of the CUM gives another answer, and neither do the 1,001
+  rows without a prescription, nor any row without "/1U". So the numbers of [the evaluation](evaluation.md)
+  and the ones of [the sales](#the-sales-reported-to-sismed-result) are the same, and whoever reads only names
+  of the CUM gains nothing.
+- **The two sessions that labelled the 228 never took the "1U" for an amount**, and nobody had told them what
+  it was.
+
+What is not as clean as it should be:
+
+- The same language model wrote the rule and made the labels, and no person has reviewed them. The two
+  readings differ in the amounts of 2 texts of 228, and in the reason of 16 that both set aside. No mistakes
+  were planted this time.
+- The search that counted the "/1U" was made before writing the rule, so it was known that they are written
+  like the ones already read. 68 of the 228 start with a substance of the main list.
+- 22 of the 228 were set aside, 15 of them because an amount has no unit.
+- The other mistakes of the 228 have not been looked at, so that they can measure the correction of another
+  one.
+
+The SHA-256, written down before measuring:
+
+```text
+2b17d2fb8d2110bf26c5259265d8ca8dd2ad556ded4108e452fb560b8dfc9413  texts.csv, the 228
+0a2d5f35546c1c08199859d65d82ee0d7e9eadb20987f4df474e3ba437b3495e  labels.csv
+5f67858b8366327cf01b0ce8a0aafbdba0a42b06258dc3a96ba5147c1a6498d3  label_components.csv
+2279ed183ffd20390dfc13b2244384c291d39654a43316dc1412ae641568f215  strengths.py
+```
 
 ## Why the rows are not here
 

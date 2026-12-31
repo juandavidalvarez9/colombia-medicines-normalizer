@@ -1094,7 +1094,8 @@ enough, by a language model that also helped to write the normalizer. No person 
 
 ### `readings.csv`
 
-A row for each of the 1,349 rows of the two lists, with its number and no text.
+A row for each of the 1,349 rows of the two lists, with its number and no text. They are the counts of the first measure, before
+the correction of "/1U".
 
 | Field | Meaning |
 | --- | --- |
@@ -1126,6 +1127,23 @@ like the data of SISMED and the CUM.
 | `name` | The same, reading only the name of the product |
 | `agrees` | `yes` when the ingredients read in the name are the ones that the CUM registers |
 | `simple_rules` | The same as `name`, with the simple rules |
+
+### `each_unit.csv`
+
+The strengths before and after [the correction of "/1U"](external-validation.md#the-correction-of-1u): a row for each of the 348 vital
+medicines and for 228 of the 298 products that the same document says were taken out of the list, with no text. The 1,001 without a
+prescription are not here because none changes.
+
+| Field | Meaning |
+| --- | --- |
+| `list` | `vital` for the unavailable vital medicines, `excluded` for the products taken out |
+| `row` | The number of the row in the list, or among the products taken out |
+| `each_unit` | `yes` when the text has "/1U", also as "/1 U" or "/1unidad" |
+| `out` | Why the strengths were set aside before measuring, empty when they were not |
+| `before` | The strengths given, the ones of the label and the right ones, as 2/1/1, with the rule before |
+| `after` | The same, with the rule after |
+| `all_before` | `yes` when the substances, the strengths and the form are right with the rule before. Empty when one was set aside or has no label |
+| `all_after` | The same, with the rule after |
 
 ## Known problems
 
@@ -1202,7 +1220,7 @@ labels are not made by any command. The tests fail when a label breaks a rule th
 checked, such as an amount that is not in the text, or when the counts of this page are not
 the ones of `label_evidence.csv`.
 
-`uv run colnorm external` adds up again the counts of `readings.csv` and `sales.csv`. To make the first one again it
+`uv run colnorm external` adds up again the counts of `readings.csv`, `sales.csv` and `each_unit.csv`. To make the first one again it
 needs the rows and the labels of the two lists, which are not here. For the second one, it needs a release of the CUM.
 
 The lists of forms and units are written by hand. When a source list gains

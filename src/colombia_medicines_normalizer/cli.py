@@ -320,6 +320,7 @@ def _external(
             parts.append(external.sales_report(sold))
         elif not lists:
             parts.append(external.sales_report(external.sales()))
+            parts.append(external.rereading_report(external.rereadings()))
     except (external.ExternalError, OSError) as error:
         print(f"It could not be measured: {error}")
         return 1

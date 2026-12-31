@@ -173,8 +173,8 @@ A goal that is not reached is published as not reached. The raw materials have n
 
 ## The result
 
-Measured on 2026-12-30, once, with the rules and the lists as they are in this version. No rule has
-changed since.
+Measured on 2026-12-30, once. Only one rule has changed since, [the one of "/1U"](external-validation.md#the-correction-of-1u),
+which is in no text of the CUM: this version gives the same numbers.
 
 **Three of the four goals are reached, and the one of the strengths is not**: 0.932, and the goal is 0.95.
 
@@ -291,7 +291,7 @@ The names held out, next to the fields of the CUM
 - While preparing this version, a search showed 56 texts of registrations held out. They were written
   down before drawing, so none of them is in the 300.
 
-The SHA-256 of the main files, written down before measuring:
+The SHA-256 of the main files, written down before measuring. `strengths.py` is another one since the correction of "/1U":
 
 ```text
 3ef0cc60dc2a07641928bcdf105eb251cd8aa044552834a6b4dc6bea9eeca162  normalizer.py

@@ -197,6 +197,8 @@ def test_the_page_has_what_the_counts_give() -> None:
 
     assert f"```text\n{lists}\n```" in page
     assert f"```text\n{sales}\n```" in page
+    reread = external.rereading_report(external.rereadings())
+    assert f"```text\n{reread}\n```" in page
 
 
 def test_the_readme_has_the_same_numbers() -> None:
@@ -234,6 +236,43 @@ def test_the_readme_has_the_same_numbers() -> None:
         units, *_ = external.covered(sold, column, external.ALL)
         low, high = external.coverage_interval(sold, column)
         assert f"| {title} | {units:.1%} | {low:.1%} to {high:.1%} |" in readme
+
+
+def test_the_readme_says_what_the_correction_changed() -> None:
+    readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+    said = {}
+    for kind in external.REREAD:
+        rows = [
+            row for row in external.rereadings() if row.list == kind and not row.out
+        ]
+        for when in ("before", "after"):
+            counts = [external._counts(row, when) for row in rows]
+            given, _, right = map(sum, zip(*counts, strict=True))
+            said[kind, when] = f"{right / given:.2f}"
+    new, seen = (
+        f"from {said[kind, 'before']} to {said[kind, 'after']}"
+        for kind in ("excluded", "vital")
+    )
+    assert f"the precision of the strengths goes {new}, and" in readme
+    assert f"The vital medicines go {seen}, but" in readme
+
+
+def test_only_the_rows_with_each_unit_changed() -> None:
+    measured = {
+        row.row: "/".join(map(str, row.counts("normalizer", "strengths")))
+        for row in external.readings()
+        if row.list == "vital"
+    }
+    rows = external.rereadings()
+    assert Counter(row.list for row in rows) == {"vital": 348, "excluded": 228}
+    for row in rows:
+        for when in ("before", "after"):
+            given, label, right = external._counts(row, when)
+            assert 0 <= right <= min(given, label)
+            assert not row.out or given == label == 0
+        assert row.each_unit == "yes" or row.before == row.after
+        # The numbers from before are the ones that were measured.
+        assert row.list == "excluded" or row.before == measured[row.row]
 
 
 def test_the_counts_are_possible() -> None:

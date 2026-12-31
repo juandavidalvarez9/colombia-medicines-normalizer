@@ -44,6 +44,11 @@ def read(text: str) -> list[str]:
             ["teofilina written", "cloruro-de-amonio written"],
         ),
         ("MEZCLA HELIO-OXIGENO", ["helio written", "oxigeno written"]),
+        # Each one keeps its amount, because "1U" is not a third nor a fourth one.
+        (
+            "CODEINA + ACETAMINOFEN 8mg/1U + 1g/1U TABLETA",
+            ["codeina written 8 mg", "paracetamol written 1 g"],
+        ),
         # What a medicine is mixed in or tastes of is not its ingredient.
         ("LORATADINA JARABE SABOR A MENTA", ["loratadina written"]),
         ("DOPAMINA EN DEXTROSA 5 %", ["dopamina written"]),

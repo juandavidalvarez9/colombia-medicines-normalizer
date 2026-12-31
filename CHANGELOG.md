@@ -89,6 +89,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   the package comes from, and how much of what is sold it covers. It reads everything right in 59% of the
   unavailable vital medicines and in 84% of the ones without a prescription. 99.5% of the units that SISMED has as sold are of a
   CUM whose columns lead to an ingredient, a strength and a form, and 34.8% with the name alone. No rule changes.
+- `each_unit.csv`: the strengths of two lists of INVIMA before and after the correction of "/1U", which `colnorm external` adds up.
 
 ### Changed
 
@@ -108,6 +109,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- "10 mg/1U" is 10 mg, and "1U" is each unit of the product and not another amount. INVIMA writes it so in its list
+  of unavailable vital medicines, and no text of the CUM does. In 228 of its texts that nobody had read, the precision
+  of the strengths goes from 0.87 to 0.92. "100 U/mL" is still an activity.
 - "VITAMINA A ACIDA (TRETINOINA) (ACIDO RETINOICO)" leads to tretinoína and not to vitamina A,
   and "ACETATO DE ALUMINIO HIDRÓXIDO" to the basic aluminium acetate.
 - The UNII cover 95.2% of the rows of the composition, not 95.9%: that number left out the
