@@ -242,9 +242,9 @@ and `missing` says why.
 }
 ```
 
-While it runs, <http://127.0.0.1:8000/docs> explains each field and sends requests from the
-browser, and `/openapi.json` has the same for a program, in OpenAPI. `GET /health` says that
-it is ready, with the version and the date of the CUM.
+While it runs, <http://127.0.0.1:8000> leads to `/docs`, which explains each field and sends
+requests from the browser, and `/openapi.json` has the same for a program, in OpenAPI.
+`GET /health` says that it is ready, with the version and the date of the CUM.
 
 It also runs in Docker:
 
@@ -281,7 +281,12 @@ its terms of use.
   gabapentin, and CLOTRICAP is itraconazole, not clotrimazole.
 - **The same ingredient does not mean that two medicines can replace each other.**
 
-`uv run colnorm sources --check` downloads the sources again and says which lists changed.
+**Every week, a workflow looks for something new in the sources**: a dosage form, a unit or an
+active ingredient that the CUM did not have, or a change in the FDA's terms or in Circular 420.
+It tells it once, in an [issue](https://github.com/juandavidalvarez9/colombia-medicines-normalizer/issues)
+of this repository, and changes no list: a person has to look at it first. `uv run colnorm
+news` says the same on any computer. [Why it is made like
+this](https://github.com/juandavidalvarez9/colombia-medicines-normalizer/blob/main/docs/decisions/0006-weekly-look.md).
 
 ## How it is made
 
@@ -291,6 +296,7 @@ none of them has to run again:
 | Command | What it does |
 | --- | --- |
 | `colnorm sources` | Downloads the forms, units, ingredients, products and codes of INVIMA, the FDA and the [catalog](https://github.com/juandavidalvarez9/colombia-medicines-catalog), with the SHA-256 of each download |
+| `colnorm news` | Says what the sources have today that the lists do not |
 | `colnorm ingredients` | Leads each text of the CUM to an ingredient, with rules and the exceptions written by hand |
 | `colnorm brands` | Reads the brand in the name of each product |
 | `colnorm atc` | Joins each ingredient with the ATC codes that its products declare |
@@ -329,6 +335,9 @@ colnorm 1.0.0rc1
   command. It needs Google Chrome. The page is published only when it passes.
 - `uv run poe test-image` builds the Docker image, runs it and compares what the API answers
   with the package. It needs Docker.
+- `uv run colnorm sources --check` downloads the sources and fails if a list is not what they
+  say today, counts included. The "Sources" workflow runs it on the pull requests that change
+  the lists or how the sources are read.
 - The numbers of this page are checked against what the code gives.
 
 [What a version promises and how it is published](https://github.com/juandavidalvarez9/colombia-medicines-normalizer/blob/main/docs/decisions/0005-versions.md).
@@ -355,8 +364,9 @@ colnorm 1.0.0rc1
 - The codes are not a classification made here, and most have not been reviewed by a person.
   An ATC code without a warning belongs to the ingredient, but it may not be the one for the
   route or the use of a product. The UNII is the one of the base, not of the salt.
-- The sources are kept as published, errors included, and nobody is told yet when one of them
-  changes: `colnorm sources --check` has to be run.
+- The sources are kept as published, errors included. The weekly look says that there is
+  something new, but the lists do not have it until a person adds it. GitHub can start it up to
+  a day late, and stops it when nothing happens in this repository for 60 days.
 - This is not official INVIMA information and not medical advice. Do not use it to choose,
   change or replace a medicine.
 

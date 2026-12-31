@@ -3,6 +3,7 @@
 import argparse
 import os
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 
 from colombia_medicines_normalizer import (
@@ -15,6 +16,7 @@ from colombia_medicines_normalizer import (
     ingredients,
     labelling,
     mixtures,
+    news,
     normalizer,
     output,
     sources,
@@ -76,6 +78,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--check",
         action="store_true",
         help="write nothing; fail if a list differs from the sources today",
+    )
+    _add_news(
+        commands.add_parser(
+            "news", help="say what the sources have today that the lists do not"
+        )
     )
     ingredients_parser = commands.add_parser(
         "ingredients",
@@ -251,6 +258,24 @@ def _add_external(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def _add_news(parser: argparse.ArgumentParser) -> None:
+    parser.description = (
+        "Download the sources and say which dosage forms, units and active ingredients "
+        "of the CUM are new, and what changed in the terms of the FDA and in Circular "
+        "420. A source that cannot be read is said apart, because it is not a change. "
+        "It writes in no list."
+    )
+    parser.add_argument(
+        "--release",
+        type=Path,
+        help="a release folder of colombia-medicines-catalog "
+        "(default: download the newest published one)",
+    )
+    parser.add_argument(
+        "--json", type=Path, help="a file to write with the same, for another program"
+    )
+
+
 def _add_labelling(parser: argparse.ArgumentParser) -> None:
     parser.description = (
         "Draw one of the two sets of 300 descriptions that measure the normalizer from "
@@ -302,6 +327,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "external needs --sales with --release, and --lists for --details"
             )
         return _external(args.lists, args.details, args.sales, args.release, args.dest)
+    if args.command == "news":
+        return _news(args.release, args.json)
     if args.command == "ingredients":
         return _ingredients(args.dest)
     if args.command == "brands":
@@ -395,8 +422,7 @@ def _external(
 def _sources(dest: Path, release: Path | None, *, check: bool) -> int:
     try:
         if release is None:
-            token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-            release = sources.latest_release(token)
+            release = sources.latest_release(_token())
         if check:
             changes = sources.check(dest, release)
         else:
@@ -419,6 +445,22 @@ def _sources(dest: Path, release: Path | None, *, check: bool) -> int:
     width = max(len(name) for name in report.rows)
     for name, rows in report.rows.items():
         print(f"  {name.ljust(width)}  {rows} {'row' if rows == 1 else 'rows'}")
+    return 0
+
+
+def _token() -> str | None:
+    return os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+
+
+def _news(release: Path | None, dest: Path | None) -> int:
+    found = news.look(
+        sources.DEFAULT_DEST,
+        lambda: release or sources.latest_release(_token()),
+        datetime.now(UTC).date(),
+    )
+    if dest:
+        dest.write_text(news.to_json(found), encoding="utf-8", newline="\n")
+    print(news.report(found))
     return 0
 
 
