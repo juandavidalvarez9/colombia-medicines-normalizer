@@ -12,16 +12,27 @@ dependencies = [
     "duckdb>=2.0.1",
 ]
 
+# What the API needs. Who uses only the library or the command does not install it.
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.170.8",
+    "uvicorn>=0.58.0",
+]
+
 [project.scripts]
 colnorm = "colombia_medicines_normalizer.cli:main"
 
 [dependency-groups]
 dev = [
+    "colombia-medicines-normalizer[api]",
     "coverage>=7.17.4",
+    "httpx2>=2.18.4",
+    "jsonschema>=4.26.0",
     "mypy>=2.4.1",
     "playwright>=1.63.0",
     "poethepoet>=0.49.0",
     "pytest>=9.0",
+    "pytest-xdist>=3.9.0",
     "ruff>=0.17.6",
     "ucumvert>=0.3.3",
 ]
@@ -32,9 +43,12 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# The browser tests run only when asked for: `uv run poe test-browser`.
-addopts = ["--strict-markers", "--strict-config", "-ra", "-m", "not browser"]
-markers = ["browser: opens the test page in headless Chrome"]
+# These run only when asked for: `uv run poe test-browser` and `uv run poe test-image`.
+addopts = ["--strict-markers", "--strict-config", "-ra", "-m", "not browser and not image"]
+markers = [
+    "browser: opens the test page in headless Chrome",
+    "image: builds the Docker image of the API and runs it",
+]
 xfail_strict = true
 filterwarnings = ["error"]
 
@@ -60,9 +74,9 @@ strict = true
 files = ["src", "tests"]
 warn_unreachable = true
 
-# ucumvert checks the UCUM codes in the tests and ships no type hints.
+# Only the tests use them, and they ship no type hints.
 [[tool.mypy.overrides]]
-module = ["ucumvert"]
+module = ["ucumvert", "jsonschema"]
 ignore_missing_imports = true
 
 [tool.coverage.run]
@@ -70,6 +84,9 @@ branch = true
 source_pkgs = ["colombia_medicines_normalizer"]
 # Some tests start a new Python process; measure that process too.
 patch = ["subprocess"]
+# The tests run in several processes, and the one that starts them imports nothing.
+# If no process measured, the report would fail.
+disable_warnings = ["module-not-imported", "no-data-collected"]
 
 [tool.coverage.report]
 fail_under = 90
@@ -102,7 +119,7 @@ cmd = "mypy"
 help = "Run the tests and fail if coverage is under 90%"
 sequence = [
     "coverage erase",
-    "coverage run -m pytest",
+    "coverage run -m pytest --numprocesses auto --dist worksteal",
     "coverage combine",
     "coverage report",
 ]
@@ -111,6 +128,10 @@ default_item_type = "cmd"
 [tool.poe.tasks.test-browser]
 help = "Open the test page in headless Chrome and compare it with `colnorm normalize`"
 cmd = "pytest -m browser"
+
+[tool.poe.tasks.test-image]
+help = "Build the Docker image, run it and compare the API with the package"
+cmd = "pytest -m image"
 
 [tool.poe.tasks.check]
 help = "Run every check, as CI does"

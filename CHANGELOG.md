@@ -90,6 +90,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   unavailable vital medicines and in 84% of the ones without a prescription. 99.5% of the units that SISMED has as sold are of a
   CUM whose columns lead to an ingredient, a strength and a form, and 34.8% with the name alone. No rule changes.
 - `each_unit.csv`: the strengths of two lists of INVIMA before and after the correction of "/1U", which `colnorm external` adds up.
+- An API, for other programs. `colnorm serve` starts it, and `POST /normalize` takes up to 1,000 descriptions and gives
+  the same as the library and the command, with what could not be read and why. Its OpenAPI documentation is made from
+  the code. Its packages are in the extra `[api]`, so the rest does not need them. A `Dockerfile` builds an image of it,
+  and the "Image" workflow builds it, runs it and compares it with the package.
 
 ### Changed
 
