@@ -83,6 +83,10 @@ package in the browser, with [Pyodide](https://pyodide.org/), so it gives the sa
 anywhere, unless they open a search in the catalog from it. The first visit downloads
 about 7 MB.
 
+Under the box, cards and charts say what the lists have, how well it reads, what is still
+missing, and which ingredients and dosage forms the register has most. They are counted
+from the files of this package when the page is built.
+
 It is a test version: it says so, and shows the limits below. To build it and open it on
 this computer:
 
@@ -150,9 +154,9 @@ synonyms, is not reviewed. Two samples say how good it is:
   what to expect from a text of a new release.
 
 2,102 of the 3,507 ingredients have the FDA's code for the substance, its UNII. They
-cover 95.9% of the rows of the composition. Each row says what the code rests on: the
-same chemical structure as in ChEMBL (80.7% of the rows), the name on the FDA's
-page (13.3%) or only a matching name (1.9%). When no code is sure, the row has none
+cover 95.2% of the rows of the composition. Each row says what the code rests on: the
+same chemical structure as in ChEMBL (80.1% of the rows), the name on the FDA's
+page (13.2%) or only a matching name (1.9%). When no code is sure, the row has none
 and says why. A person reviewed 86 of the codes; in a sample of 100 drawn at random,
 99 were right.
 

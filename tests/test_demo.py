@@ -63,6 +63,7 @@ def test_the_site_has_what_the_page_loads(tmp_path: Path) -> None:
     assert found == {
         *demo.PAGE,
         demo.META,
+        demo.OVERVIEW,
         demo.PACKAGE,
         "pyodide/pyodide.mjs",
         "pyodide/pyodide.asm.mjs",

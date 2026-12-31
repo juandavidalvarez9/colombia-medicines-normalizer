@@ -73,6 +73,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
   their computer. It shows its limits and the reason of each datum that is missing.
   `colnorm demo` builds it, and the "Test page" workflow compares it with the command in
   headless Chrome before it publishes it.
+- The test page has cards and charts: what the lists have, how well it reads next to simple
+  rules, what is still missing and why, and the ingredients and dosage forms that the
+  register has most. A text or a brand of the charts is read by the normalizer when it is
+  selected. `colnorm demo` counts them from the files of the package.
 
 ### Changed
 
@@ -87,6 +91,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The UNII cover 95.2% of the rows of the composition, not 95.9%: that number left out the
+  rows with a text that leads to no ingredient. No code changes.
 - "Vitamina B3" had the UNII of nicotinic acid, and its two texts say nicotinamide.
   "Aluminio hidróxido" had the one of aluminium hydroxide, and its text is an aluminium
   acetate. Both have no code now, and say why.

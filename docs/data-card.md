@@ -449,7 +449,8 @@ a good sign and not a proof. An `id` never changes, so "Tiamazol" has the `id`
 The FDA's code of each ingredient, its
 [UNII](https://www.fda.gov/industry/fda-data-standards-advisory-board/fdas-global-substance-registration-system):
 3,507 rows, one per ingredient that is not a synonym. 2,102 have a code, and they
-cover 95.9% of the composition rows of the CUM.
+cover 95.2% of the composition rows of the CUM. Another 0.8% of the rows have a text that
+leads to no ingredient, so they cannot have a code.
 
 | Field | Meaning |
 | --- | --- |
@@ -471,16 +472,16 @@ by the UNII. Some pages did not open when the list was made.
 
 The kinds of evidence, from the strongest, and the rows of the CUM they cover:
 
-- `structure`, 1,288 (80.7%): the structure of the UNII gives the same InChIKey as
+- `structure`, 1,288 (80.1%): the structure of the UNII gives the same InChIKey as
   a ChEMBL substance with the name of the ingredient.
-- `fda_name`, 353 (13.3%): the FDA's page of the UNII was read and its name is the
+- `fda_name`, 353 (13.2%): the FDA's page of the UNII was read and its name is the
   ingredient's.
 - `translated_name`, 461 (1.9%): only the name matches, mostly the translated one.
   These are the weakest.
 
 Why the other 1,405 have none:
 
-- `not_found`, 1,345 (2.7%): no name or structure that was tried leads to a code. Most
+- `not_found`, 1,345 (2.6%): no name or structure that was tried leads to a code. Most
   are extracts, vaccines and names that say more than the substance.
 - `several`, 40 (1.3%): the name fits more than one code and nothing settles which,
   as in vitamin B12, vitamin B3 or chondroitin.

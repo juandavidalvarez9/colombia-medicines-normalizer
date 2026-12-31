@@ -18,6 +18,7 @@ another product.
 | Pyodide | A copy in the site, from its npm package, with its version and its hash fixed in `demo.py` | Loading it from a content network | The page depends on no other site and tells none about its visitors. The tests open exactly what is published. |
 | Its largest file | Compressed in the site, and unpacked by the page | Leaving it to the server | 3.5 MB instead of 9.6 MB, whatever the server compresses. |
 | Lists | The eight files that `normalize` reads, in a zip | The whole package | 1 MB. The labelled descriptions are not published in the page. |
+| Cards and charts | Counted by `overview.py` when the page is built, in a small file | Numbers written in the page; counting them in the browser | They are always the ones of the lists and of `docs/evaluation.md`, and they show before Python loads. |
 
 ## Consequences
 
