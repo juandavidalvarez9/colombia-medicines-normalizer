@@ -229,3 +229,8 @@ cinta,Cinta,fda,fda,,C47897,TAPE,exact,,no
 trocisco,Trocisco,fda,fda,,C43001,TROCHE,exact,,no
 tableta-con-sensor,Tableta con sensor,fda,fda,,C147579,Tablet with Sensor,exact,,no
 oblea,Oblea,fda,fda,,C43003,WAFER,exact,,no
+gotas,Gotas,cum_names,cum_names,,C60992 C60995,SOLUTION/DROPS; SUSPENSION/DROPS,fda_narrower,Lo escriben así 225 nombres de productos del CUM que no dicen si es solución o suspensión,no
+gotas-orales,Gotas orales,cum_names,cum_names,,C60992 C60995,SOLUTION/DROPS; SUSPENSION/DROPS,fda_narrower,Lo escriben así 15 nombres de productos del CUM que no dicen si es solución o suspensión,no
+gotas-oticas,Gotas óticas,cum_names,cum_names,,C60992 C60995,SOLUTION/DROPS; SUSPENSION/DROPS,fda_narrower,Lo escriben así 13 nombres de productos del CUM que no dicen si es solución o suspensión,no
+gotas-oftalmicas,Gotas oftálmicas,cum_names,cum_names,,C60992 C60995,SOLUTION/DROPS; SUSPENSION/DROPS,fda_narrower,Lo escriben así 25 nombres de productos del CUM que no dicen si es solución o suspensión,no
+gotas-nasales,Gotas nasales,cum_names,cum_names,,C60992 C60995,SOLUTION/DROPS; SUSPENSION/DROPS,fda_narrower,Lo escriben así 6 nombres de productos del CUM que no dicen si es solución o suspensión,no

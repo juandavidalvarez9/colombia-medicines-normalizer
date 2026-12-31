@@ -1,4 +1,4 @@
-"""Tests of the rules that read the form. The texts are not of the labelled set."""
+"""Tests of the rules that read the form. The texts are of neither labelled set."""
 
 import pytest
 
@@ -27,6 +27,21 @@ def reader() -> Reader:
         ("DICLOFENACO TABLETAS RETARD", "tableta-de-liberacion-prolongada"),
         # The list has no "emulsion oftálmica": the closest that adds nothing.
         ("MARCA EMULSION OFTALMICA", "emulsion"),
+        # Drops, which do not say if they are a solution or a suspension.
+        ("LORATADINA GOTAS", "gotas"),
+        ("LORATADINA GOTAS PEDIATRICAS", "gotas"),
+        ("LORATADINA GOTAS ORALES 5 MG/ML", "gotas-orales"),
+        ("MARCA GOTAS OTICAS", "gotas-oticas"),
+        ("TIMOLOL GOTAS OFTALMICAS", "gotas-oftalmicas"),
+        ("MARCA GOTAS NASALES", "gotas-nasales"),
+        # With another form, that one says what the drops are.
+        ("CIPROFLOXACINO SOLUCION OFTALMICA GOTAS", "solucion-oftalmica"),
+        # What goes into a vein is injected, and an irrigation is a solution.
+        ("MARCA SOLUCION INYECTABLE PARA INFUSION", "solucion-para-infusion"),
+        ("GLICINA PARA IRRIGACION", "solucion-esteril-para-irrigacion"),
+        # A kit is a form when the text says no other one.
+        ("MARCA KIT", "kit"),
+        ("MARCA KIT POLVO LIOFILIZADO", "polvo-liofilizado"),
     ],
 )
 def test_the_form_that_the_text_says(reader: Reader, text: str, form: str) -> None:
@@ -38,7 +53,8 @@ def test_the_form_that_the_text_says(reader: Reader, text: str, form: str) -> No
     [
         ("LORATADINA 10 MG", "not_written"),
         ("LORATADINA AMPOLLAS 10 MG", "only_a_container"),
-        ("LORATADINA GOTAS", "not_in_list"),
+        ("CALLICIDA DOS GOTAS", "not_written"),
+        ("LORATADINA 5 MG POR 20 GOTAS", "not_written"),
         ("LORATADINA PARA INFUSION", "not_in_list"),
     ],
 )
@@ -52,6 +68,10 @@ def test_two_forms_are_compared_by_what_they_say(reader: Reader) -> None:
     assert reader.compare("tableta", "tableta-recubierta") == "says less"
     assert reader.compare("tableta-recubierta", "tableta") == "says more"
     assert reader.compare("tableta", "jarabe") == "different"
+    # Drops do not say if they are a solution or a suspension.
+    assert reader.compare("gotas", "solucion-oral") == "says less"
+    assert reader.compare("gotas-oticas", "suspension-otica") == "says less"
+    assert reader.compare("gotas-oticas", "solucion-oral") == "different"
     assert reader.compare("tableta", "no-such-form") == "different"
 
 

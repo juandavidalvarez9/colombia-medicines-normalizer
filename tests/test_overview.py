@@ -47,8 +47,14 @@ def test_the_cards_count_the_lists(data: dict[str, Any]) -> None:
         assert f"{lists[count]:,}" in README
 
 
+def _published() -> str:
+    """The page up to the first set, which the version before measured."""
+    page = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
+    return page.split("\n## The first 300\n", 1)[0]
+
+
 def test_the_measure_is_the_published_one(data: dict[str, Any]) -> None:
-    published = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
+    published = _published()
     number = r"([\d.]+) \(([\d.]+) to ([\d.]+)\)\s+"
     rows = re.findall(
         rf"^  (\w+)\s+(\d+)\s+(\d+)\s+(\d+)  {number}{number}([\d.]+)",
@@ -83,7 +89,7 @@ def test_the_measure_is_the_published_one(data: dict[str, Any]) -> None:
 def test_every_name_was_found_in_one_way(data: dict[str, Any]) -> None:
     found, names = data["found"], data["described"]["product"]
     assert found["written"] + found["brand"] + found["none"] == names
-    published = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
+    published = _published()
     assert f"{found['none'] / names:.0%} of the names get no ingredient" in published
     assert f"right {found['right']['value']:.0%} of the time" in published
 
@@ -109,7 +115,11 @@ def test_a_ranking_has_the_ingredient_with_its_synonyms(data: dict[str, Any]) ->
 
 
 def test_the_examples_read_as_their_ingredient(data: dict[str, Any]) -> None:
-    labelled = {row.text for row in labelling.read(labelling.DESCRIPTIONS)}
+    labelled = {
+        row.text
+        for folder, _ in labelling.SETS.values()
+        for row in labelling.read(labelling.DESCRIPTIONS, folder)
+    }
     for id, each in data["ingredients"].items():
         texts, names = each["examples"]["texts"], each["examples"]["brands"]
         assert len(texts) == EXAMPLES

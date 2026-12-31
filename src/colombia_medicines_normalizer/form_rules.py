@@ -117,7 +117,8 @@ MORE = {
     "peritoneal": r"PERITONEAL",
     "transdermico": r"TRANSDERMIC[OA]S?",
     "intrauterino": r"INTRAUTERINOS?",
-    "gotas": r"GOTAS|DROPS",
+    "gotas": r"(?<!DOS )GOTAS|DROPS",
+    "kit": r"(?<!-)KIT",
     "liofilizado": r"LIOFILIZAD[OA]S?|LIPFILIZAD[OA]|LIOF",
     "ocular": r"OCULAR",
     "dental": r"DENTAL|DENTIFRICA",
@@ -131,10 +132,10 @@ IGNORED = re.compile(
 # Not read as a form: the words after them say a taste, a diluent or another product.
 SKIPPED = re.compile(
     r"\bSABOR .*?(?=[,;()+]|$)|\bCOMPLEJO DE |\bLIOFILIZADA? DE\b|"
-    r"\bGEL DE (?:HID|SIL|ALU)\w+"
+    r"\bGEL DE (?:HID|SIL|ALU)\w+|(?:/|=|\bPOR|\bCADA|\bEN) ?\d+ GOTAS\b"
 )
 CONTAINERS = re.compile(
-    r"\b(?:AMPOLLAS?|AMP|VIAL(?:ES)?|FRASCOS?|SOBRES?|SACHETS?|JERINGAS?|BOLSAS?|KIT|"
+    r"\b(?:AMPOLLAS?|AMP|VIAL(?:ES)?|FRASCOS?|SOBRES?|SACHETS?|JERINGAS?|BOLSAS?|"
     r"CARTUCHOS?|PLUMAS?|INHALADOR(?:ES)?)\b"
 )
 # An id of the list whose name has words that the rules read another way.
@@ -156,8 +157,17 @@ FIXED = {
     "granulado": {"granulado"},
     "gas": {"gas"},
 }
+# What a text without any of the bases says its form with, the first one that it has.
+ALONE = {
+    "inyectable": "inyectable",
+    "gotas": "gotas",
+    "irrigacion": "solucion",
+    "kit": "kit",
+}
+# The bases that are injected when they are for an infusion.
+INFUSED = frozenset({"solucion", "polvo", "emulsion"})
 # With two forms that say as much, the one that INVIMA writes goes first.
-FIRST = ("cum", "circular_420", "fda")
+FIRST = ("cum", "circular_420", "fda", "cum_names")
 
 
 @dataclass(frozen=True)
@@ -205,6 +215,12 @@ def apart(text: str) -> str:
         " ",
         text,
     )
+    # "DIFAST FTABLETAS": the letter is of the brand.
+    text = re.sub(
+        r"\b([A-Z])(?=(?:TABLETAS?|CAPSULAS?|COMPRIMIDOS?|JARABE|CREMA|GOTAS)\b)",
+        r"\1 ",
+        text,
+    )
     text = re.sub(
         r"\b(TABLETAS?|CAPSULAS?|COMPRIMIDOS?|INYECTABLES?|SOLUCION|SUSPENSION|INYECCION|"
         r"POLVO|GRANULOS|LIOFILIZADO)(?=(?:X|CON|DE|PARA|RETARD|DISPERS|MASTIC|BLANDAS?|DURAS?|"
@@ -236,11 +252,17 @@ def _set(text: str) -> frozenset[str]:
     bases, more = _said(IGNORED.sub(" ", text))
     names = {name for _, _, name in more}
     if not bases:
-        return frozenset(names & {"inyectable"})
+        alone = next((name for name in ALONE if name in names), "")
+        if alone in ("", "inyectable", "kit"):
+            return frozenset({alone} - {""})
+        return frozenset(names | {ALONE[alone]})
+    names.discard("kit")
     first = bases[0][2]
     names |= {first} | {name for _, _, name in bases if name in MADE_OF.get(first, ())}
     if first == "gragea":
         names = (names - {"gragea"}) | {"tableta", "recubierta"}
+    if "infusion" in names and first in INFUSED:
+        names.add("inyectable")
     if "pelicula" in names:
         names.add("recubierta")
     if "enterica" in names:
@@ -272,6 +294,9 @@ class Reader:
             return "same"
         said = {id: found for found, id, _ in self.sets}
         mine, theirs = said.get(one, frozenset()), said.get(other, frozenset())
+        if "gotas" in mine and theirs & {"solucion", "suspension"}:
+            mine = mine - {"gotas"}
+            return "says less" if mine <= theirs else "different"
         if mine and mine < theirs:
             return "says less"
         if theirs and theirs < mine:
@@ -297,13 +322,17 @@ class Reader:
         said = _set(text)
         if not bases and re.search(r"\bTRANSDERMIC[OA]S?\b", text):
             return Reading("sistema-transdermico", _words(text, bases, more))
-        if not bases and "inyectable" not in said:
-            if more and any(name in ("gotas", "infusion") for _, _, name in more):
+        if not bases and not said:
+            if any(name == "infusion" for _, _, name in more):
                 return Reading("", _words(text, [], more), "not_in_list")
             if CONTAINERS.search(text):
                 return Reading("", "", "only_a_container")
             return NOTHING
-        first = bases[0][2] if bases else "inyectable"
+        first = (
+            bases[0][2]
+            if bases
+            else next(ALONE[name] for name in ALONE if name in said)
+        )
         first = "tableta" if first == "gragea" else first
         best = [
             (-len(found), rank, id)

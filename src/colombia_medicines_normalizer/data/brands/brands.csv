@@ -94,7 +94,7 @@ ACICLOLAB,atropina+difenoxilato,1,,train,,no
 ACICLOTAN,aciclovir,1,,train,,no
 ACID MANTLE,acetato-de-aluminio,2,,train,"El CUM escribe palabras pegadas, separadas o de más",no
 ACID MANTLE N,acetato-de-aluminio,3,,train,"El CUM escribe palabras pegadas, separadas o de más",no
-ACID-NESS,aluminio-hidroxido,1,,held_out,,no
+ACID-NESS,acetato-basico-de-aluminio,1,,held_out,,no
 ACID-OX,acetato-de-aluminio,1,,held_out,,no
 ACIDCONTROLACETATO,acetato-dibasico-de-aluminio,1,,train,,no
 ACIDF,acido-mefenamico,1,,train,,no

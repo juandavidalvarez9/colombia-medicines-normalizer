@@ -33,87 +33,108 @@ EVIDENCE: list[Evidence] = labelling.read(labelling.EVIDENCE)
 # The files of the package --------------------------------------------------------
 
 
-def test_the_set_breaks_no_rule() -> None:
-    assert labelling.check() == []
+@pytest.fixture(params=labelling.SETS)
+def folder(request: pytest.FixtureRequest) -> Path:
+    """The folder of each set."""
+    folder, _ = labelling.SETS[request.param]
+    return folder
 
 
-def test_the_names_are_in_the_cum_in_held_out_registrations() -> None:
+def test_the_set_breaks_no_rule(folder: Path) -> None:
+    assert labelling.check(folder) == []
+
+
+def test_the_names_are_in_the_cum_in_held_out_registrations(folder: Path) -> None:
     held: dict[str, int] = {}
     train: set[str] = set()
     for row in sources.read_list(sources.DEFAULT_DEST, "cum_products.csv"):
         held[row.product] = held.get(row.product, 0) + row.held_out_registrations
         if row.registrations > row.held_out_registrations:
             train.add(plain(row.product))
-    for item in DESCRIPTIONS:
+    for item in labelling.read(labelling.DESCRIPTIONS, folder):
         if item.group == "product":
             assert held[item.text], item.id
             assert (item.known == "yes") == (plain(item.text) in train), item.id
 
 
-def test_the_long_texts_are_only_in_held_out_registrations() -> None:
+def test_the_long_texts_are_only_in_held_out_registrations(folder: Path) -> None:
     rows = {
         row.text: row
         for row in sources.read_list(sources.DEFAULT_DEST, "cum_ingredients.csv")
     }
-    for item in DESCRIPTIONS:
+    for item in labelling.read(labelling.DESCRIPTIONS, folder):
         if item.group == "composition":
             row = rows[item.text]
             assert row.registrations == row.held_out_registrations, item.id
             assert len(item.text) >= labelling.LONG, item.id
 
 
-def test_each_product_name_is_of_another_registration() -> None:
-    numbers = [item.registration for item in DESCRIPTIONS if item.group == "product"]
+def test_each_product_name_is_of_another_registration(folder: Path) -> None:
+    items: list[Description] = labelling.read(labelling.DESCRIPTIONS, folder)
+    numbers = [item.registration for item in items if item.group == "product"]
 
     assert len(set(numbers)) == labelling.PRODUCTS
 
 
-def test_what_the_cum_registers_is_the_one_of_the_product() -> None:
+def test_what_the_cum_registers_is_the_one_of_the_product(folder: Path) -> None:
     registered: dict[str, set[str]] = {}
     for row in sources.read_list(sources.DEFAULT_DEST, "cum_products.csv"):
         registered.setdefault(row.product, set()).add(row.ingredients)
-    for item, label in zip(DESCRIPTIONS, LABELS, strict=True):
+    items: list[Description] = labelling.read(labelling.DESCRIPTIONS, folder)
+    labels: list[Label] = labelling.read(labelling.LABELS, folder)
+    for item, label in zip(items, labels, strict=True):
         if item.group == "product":
             assert label.registered in registered[item.text], item.id
 
 
-def test_the_docs_have_the_counts_of_the_evidence() -> None:
+@pytest.mark.parametrize(
+    ("name", "title"),
+    [
+        ("first", "### How they were labelled\n"),
+        ("second", "### How the second set was labelled\n"),
+    ],
+)
+def test_the_docs_have_the_counts_of_the_evidence(name: str, title: str) -> None:
+    folder, _ = labelling.SETS[name]
+    evidence: list[Evidence] = labelling.read(labelling.EVIDENCE, folder)
+    labels: list[Label] = labelling.read(labelling.LABELS, folder)
     card = (ROOT / "docs" / "data-card.md").read_text(encoding="utf-8")
-    part = card.split("### How they were labelled\n", 1)[1].split("\n### ", 1)[0]
-    counts = labelling.agreement(EVIDENCE)
+    part = card.split(title, 1)[1].split("\n### ", 1)[0]
+    counts = labelling.agreement(evidence)
     names = {"names": "Substances", "amounts": "Amounts", "form": "Form"}
-    for field, name in names.items():
+    for field, title in names.items():
         cells = [
             f"{counts[group, field][0]} of {counts[group, field][1]}"
             if (group, field) in counts
             else "not asked"
             for group in labelling.GROUPS
         ]
-        assert f"| {name} | {cells[0]} | {cells[1]} |" in part
-    for (group, field), total in _by_cum().items():
+        assert f"| {title} | {cells[0]} | {cells[1]} |" in part
+    for (group, field), total in _by_cum(evidence).items():
         cells = [str(total[value]) for value in labelling.CUM]
         label = f"{names[field]}, {'names' if group == 'product' else 'raw materials'}"
         assert f"| {label} | {' | '.join(cells)} |" in part
-    doubts = [label.id for label in LABELS if label.doubt == "yes"]
+    doubts = [label.id for label in labels if label.doubt == "yes"]
     assert f"{len(doubts)} labels have a doubt: {', '.join(doubts)}." in part
-    sources_of = Counter(row.source for row in EVIDENCE)
+    sources_of = Counter(row.source for row in evidence)
     assert (
-        f"{sources_of['both']} of the {len(EVIDENCE)} data follow both readings" in part
+        f"{sources_of['both']} of the {len(evidence)} data follow both readings" in part
     )
 
 
-def _by_cum() -> dict[tuple[str, str], Counter[str]]:
+def _by_cum(evidence: list[Evidence]) -> dict[tuple[str, str], Counter[str]]:
     found: dict[tuple[str, str], Counter[str]] = {}
-    for row in EVIDENCE:
+    for row in evidence:
         group = "product" if row.id.startswith("N") else "composition"
         found.setdefault((group, row.field), Counter())[row.cum] += 1
     return found
 
 
-def test_the_rules_that_the_evidence_names_are_in_the_guide() -> None:
+def test_the_rules_that_the_evidence_names_are_in_the_guide(folder: Path) -> None:
     guide = (ROOT / "docs" / "labelling-guide.md").read_text(encoding="utf-8")
     rules = re.findall(r"^- \*\*([A-Z]\d+)\.\*\*", guide, re.MULTILINE)
-    named = {rule for row in EVIDENCE for rule in re.findall(r"\b[R]\d+\b", row.note)}
+    evidence: list[Evidence] = labelling.read(labelling.EVIDENCE, folder)
+    named = {rule for row in evidence for rule in re.findall(r"\b[R]\d+\b", row.note)}
 
     assert len(set(rules)) == len(rules)
     assert named
@@ -203,7 +224,7 @@ def test_a_file_with_other_columns_is_refused(tmp_path: Path) -> None:
 
 
 def copy_set(folder: Path) -> Path:
-    for path in labelling.DEFAULT_DIR.iterdir():
+    for path in labelling.DEFAULT_DIR.glob("*.csv"):
         (folder / path.name).write_bytes(path.read_bytes())
     return folder
 
@@ -308,6 +329,19 @@ def test_a_text_that_was_read_is_not_drawn(tmp_path: Path) -> None:
     assert [i.text for i in after[:199]] == [i.text for i in before[:199]]
 
 
+def test_the_second_set_is_another_draw(tmp_path: Path) -> None:
+    release = make_release(tmp_path / "release", names=3000, texts=1800)
+    first = labelling.draw(release, [])
+    read = [ReadText(item.group, item.text, "set-1") for item in first]
+
+    second = labelling.draw(release, read, labelling.SETS["second"][1])
+
+    assert {item.text for item in first}.isdisjoint(item.text for item in second)
+    # Its order is its own, and not what was left of the first one.
+    left = labelling.draw(release, read)
+    assert [item.text for item in second] != [item.text for item in left]
+
+
 def test_a_name_that_the_lists_know_is_marked(tmp_path: Path) -> None:
     release = make_release(tmp_path / "release")
     first = labelling.draw(release, [])[0]
@@ -339,8 +373,8 @@ def test_draw_command_writes_the_descriptions(
     write_rows(folder / labelling.READ_TEXTS, [ReadText("product", "X", "x")])
     release = make_release(tmp_path / "release")
 
-    args = ["labelling", "--release", str(release), "--dest", str(folder)]
-    assert main(args) == 0
+    args = ["labelling", "--set", "first", "--release", str(release)]
+    assert main([*args, "--dest", str(folder)]) == 0
 
     assert "Wrote 300 rows" in capsys.readouterr().out
     assert b"\r" not in (folder / labelling.DESCRIPTIONS).read_bytes()

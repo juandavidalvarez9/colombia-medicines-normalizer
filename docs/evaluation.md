@@ -1,7 +1,12 @@
 # How the normalizer is measured
 
 This page was written on 2026-12-30, before the first rule of the normalizer, so that the way to
-count does not depend on the result. Only [the result](#the-result) and what follows were added after it.
+count does not depend on the result. Two sets of 300 labels have measured it:
+
+- **[The second 300](#the-second-300)** measure this version. How was written before changing the rules,
+  and [the result](#the-result) and what follows were added after measuring.
+- **[The first 300](#the-first-300)** measured the version before. Their errors were read to correct the
+  rules, so they are not blind any more, and their numbers stay here as they were.
 
 ## What is known of the 300 labels before measuring
 
@@ -51,8 +56,8 @@ independent, which they are not, so the interval is a little narrow for texts wi
 
 ## The doubtful labels
 
-3 labels say that the text can be read in another way. They stay in the measure as they are, and the
-same measure without them is given next to it.
+3 labels of the first set and 8 of the second say that the text can be read in another way. They stay in
+the measure as they are, and the same measure without them is given next to it.
 
 ## Through the brand
 
@@ -81,7 +86,7 @@ would add.
 The plan had two: the first one, which in the whole CUM would copy the answer, and "the rules and lists
 of the first version", which is this normalizer and will be the one to compare the next versions with.
 
-## The second measure
+## The names held out, next to the CUM
 
 The names of the registrations held out, without the 300 nor any other with the same text, are compared
 with the fields of the CUM. These are not labels of the text: the CUM registers what the product has,
@@ -104,10 +109,266 @@ normalizer is right.
 5. If an error is corrected after seeing the 300, the new number is not blind and says so next to the
    first.
 
+## The second 300
+
+This section was written on 2026-12-30, before the first change to the rules of this version.
+
+### Its descriptions
+
+Another 300, 200 names and 100 raw materials, drawn in the same way from the registrations held
+out, with another word for the order. None is one of the first 300, has the same text as one, or was
+read while building the lists or preparing this version. They were drawn, and their SHA-256 written
+down, before any rule was changed.
+
+- **Who writes the rules does not open them**, nor their labels, until the rules are frozen. The code
+  prints only counts.
+- **The labels** are made like the first ones: two readings in separate sessions, with version 0.5 of
+  the [guide](labelling-guide.md) and nothing of the rules or of what the normalizer answers; then
+  the CUM, by another session; then a review with mistakes put there on purpose. They are sealed
+  before measuring. The guide does not change: what it does not settle is a doubt.
+- **They come from a language model**, the same that writes the rules, and no person reviews them one by
+  one.
+
+The first 300 are now used to find errors, together with the registrations that are not held out.
+
+### What changes in the count
+
+Only one thing, because in the first measure three right answers counted as wrong: two names of a
+substance are also the same when they have the same words but for "de", their order and the last
+vowel of each one, as in norfloxacino and norfloxacina, or fosfato de calcio dibásico and fosfato
+dibásico de calcio. It is not used when that leads to more than one ingredient of the list.
+
+Added when the list of forms got "Gotas", before measuring: the guide of the labels says that the
+list has no such form, so a label writes the words of the text. Words that are the name of a form of
+the list count as that form.
+
+### The goals
+
+For the names of products, with the value of the measure and not with the end of its interval:
+
+- **Precision** of 0.95 or more in the strengths, 0.95 in the form and 0.90 in the substances, with the
+  lists without what only the registrations held out have.
+- **Coverage**: 90% of the names or more get an ingredient, written or through the brand, with the whole
+  lists. With brands that are not in the lists the number is given next to it and has no goal,
+  because no rule can know a brand that it has never seen.
+
+A goal that is not reached is published as not reached. The raw materials have no goal.
+
+### What it is compared with
+
+- **The version before**, on the same 300 and counted in the same way. Its number on the first 300 is not
+  compared directly, because they are other descriptions.
+- The simple rules and the two methods that copy the CUM, as before.
+
+### The order
+
+1. The descriptions and this section.
+2. The rules, with the first 300 and the registrations that are not held out. Meanwhile, other sessions
+   label.
+3. The rules, the lists and the count are frozen, and the SHA-256 of their files is written down.
+4. One measure, published whatever it says. No rule changes after it.
+
 ## The result
 
-Measured on 2026-12-30, once, with the rules as they are in this version. No rule has changed since.
-The SHA-256 of their files, written down before measuring:
+Measured on 2026-12-30, once, with the rules and the lists as they are in this version. No rule has
+changed since.
+
+**Three of the four goals are reached, and the one of the strengths is not**: 0.932, and the goal is 0.95.
+
+```text
+                                given label right  precision           recall              F1
+names of products (200)
+  substances                       82    89    81  0.99 (0.93 to 1.00) 0.91 (0.83 to 0.95) 0.95 (0.90 to 0.98)
+  strengths                       133   132   124  0.93 (0.88 to 0.96) 0.94 (0.88 to 0.97) 0.94 (0.88 to 0.98)
+  form                            134   135   130  0.97 (0.93 to 0.99) 0.96 (0.92 to 0.98) 0.97 (0.94 to 0.99)
+  everything right                            185  0.93 (0.88 to 0.95)
+raw materials (100)
+  substances                       99   102    91  0.92 (0.85 to 0.96) 0.89 (0.82 to 0.94) 0.91 (0.85 to 0.97)
+  strengths                        89    96    87  0.98 (0.92 to 0.99) 0.91 (0.83 to 0.95) 0.94 (0.88 to 0.98)
+  everything right                             87  0.87 (0.79 to 0.92)
+
+The goals for the names of products     goal  value
+  substances, precision                 0.90  0.988  reached
+  strengths, precision                  0.95  0.932  not reached
+  form, precision                       0.95  0.970  reached
+  with an ingredient, whole lists       0.90  0.910  reached
+
+F1                              names of products                               raw materials
+                                substances  strengths   form        all right   substances  strengths   all right
+the normalizer                  0.95        0.94        0.97        0.93        0.91        0.94        0.87
+  with the whole lists          0.97        0.96        0.97        0.94        0.91        0.94        0.87
+  without the 8 doubtful labels 0.95        0.94        0.97        0.93        0.92        0.95        0.88
+  without the 25 known names    0.94        0.93        0.96        0.91        0.91        0.94        0.87
+simple rules                    0.86        0.78        0.89        0.72        0.82        0.51        0.42
+
+Left empty                      normalizer  label
+names of products: substances   62%         61%
+names of products: strengths    38%         38%
+names of products: form         33%         32%
+raw materials: substances       1%          0%
+raw materials: strengths        21%         18%
+
+All the ingredients of the names, next to the ones that the CUM registers
+  names                         200
+  ingredients, precision        0.93 (0.87 to 0.96)
+  ingredients, recall           0.56 (0.50 to 0.62)
+  only the written, precision   1.00 (0.96 to 1.00)
+  all of them and no more       0.63 (0.56 to 0.69)
+  no ingredient                 0.31 (0.25 to 0.38)
+  With the whole lists, which were made with these products too
+  ingredients, precision        1.00 (0.98 to 1.00)
+  ingredients, recall           0.88 (0.83 to 0.91)
+  only the written, precision   1.00 (0.96 to 1.00)
+  all of them and no more       0.90 (0.85 to 0.93)
+  no ingredient                 0.09 (0.06 to 0.14)
+```
+
+`uv run colnorm evaluate` prints this, and a test fails if the text above is not what the code gives.
+The number for each field is precision, recall or F1 with its interval of 95%.
+
+### Next to the version before
+
+The version before read the same 300, and was counted in the same way:
+
+| | The version before | This one |
+| --- | --- | --- |
+| Substances of the names, precision | 0.988 | 0.988 |
+| Strengths of the names, precision | 0.939 | 0.932 |
+| Form of the names, precision | 0.969 | 0.970 |
+| Names with an ingredient, whole lists | 0.905 | 0.910 |
+| Names with everything right | 181 of 200 | 185 of 200 |
+| Raw materials with everything right | 87 of 100 | 87 of 100 |
+
+**The corrections add little on texts that nobody had read.** On the first 300, which they come from, the
+same count goes from 186 to 195 names and from 84 to 95 raw materials. On these ones, 4 more names are
+right, three for their form and one for a misspelled substance, and no raw material. So most of what was
+corrected were cases of those texts, and not mistakes that repeat.
+
+The strengths have one wrong amount more: in a name with a second substance that the medicine is mixed
+in, this version gives the 0.9 % of that one, without saying whose it is.
+
+### With the release
+
+With a release of the CUM, `uv run colnorm evaluate --release FOLDER` adds the two methods that copy the
+CUM and the names held out. These are the ones of the release of 2026-12-16. The CI does not have
+the release, so it does not check them:
+
+```text
+F1
+                                substances  strengths   form        all right   substances  strengths   all right
+same name in the CUM            0.28        0.15        0.11        0.12        0.00        0.00        0.00
+most similar name               0.46        0.23        0.43        0.06        0.86        0.08        0.04
+
+The names held out, next to the fields of the CUM
+  names                         6718
+  ingredients, precision        0.93 (0.92 to 0.93)
+  ingredients, recall           0.48 (0.47 to 0.49)
+  only the written, precision   0.95 (0.94 to 0.96)
+  all of them and no more       0.60 (0.59 to 0.61)
+  no ingredient                 0.35 (0.34 to 0.36)
+  strength: same                  3074 (76%)
+  strength: different             546 (13%)
+  strength: other unit or volume  430 (11%)
+  form: empty                     2547 (38%)
+  form: same                      2245 (34%)
+  form: says less                 1562 (23%)
+  form: different                 229 (3%)
+  form: says more                 95 (1%)
+```
+
+### What is not as clean as it should be
+
+- The labels and the rules come from the same language model, as the
+  [data card](data-card.md#how-they-were-labelled) says. A mistake that it makes in both is not seen
+  here.
+- The sessions that labelled had some notes of this project in view, with its goals and the numbers of
+  the first measure. None has an answer, and they were told not to use them.
+- The session that wrote the rules had the digits of two labels put back, N123 and C079, before the rules
+  were frozen, so those two are not blind for it. No rule comes from them.
+- While preparing this version, a search showed 56 texts of registrations held out. They were written
+  down before drawing, so none of them is in the 300.
+
+The SHA-256 of the main files, written down before measuring:
+
+```text
+3ef0cc60dc2a07641928bcdf105eb251cd8aa044552834a6b4dc6bea9eeca162  normalizer.py
+52879c6c6c60887497e1e95817642be331703d94c09e28e1ce9caac77ac7eace  strengths.py
+972cfe73cd26f47eb9a51532d265232dec03ec3b22506113224365b26a9f81ae  form_rules.py
+61cff015b5c01bf90832db119bee914dd822fa74ecb06ee0b1a3bc50a6491b10  ingredient_rules.py
+41d9a889ec65bcc79183b4abe9ca4dac40cd87c00d44ec281bcb342d6c5dfffc  brand_rules.py
+9cc6ba81564db46b1db5030d66d12923b4347e66a809f5fc811740263964cadb  evaluation.py
+9db0f179227683f5f4122282187d8655e9f9bd5c49c08669027ea2163213356a  data/ingredients/ingredients.csv
+d8916061b8ee90b649359f170c622e8d807a8f1348d25ae0ea51cf3d79efd47b  data/ingredients/ingredient_variants.csv
+8b2f83f774c24a4b69eb1d4ab2ec016b17d2ac74c467064d8737dfc8672bce9f  data/brands/brands.csv
+01f10a4ed3093f96c5ea2b397ed1097e2b7a5ba46b015a728a5355f44d28e5a7  data/forms/dosage_forms.csv
+```
+
+## What the numbers say
+
+- **When the name says the substance, it is almost always read well**: 81 of the 82 that it gives are
+  right. It misses 8 of 89.
+- **The number is seldom the problem in the strengths.** Of the 9 wrong ones, 4 have the right amount
+  but not its substance, which was not recognized, 3 take what the pack holds for what the amount comes
+  in, and 2 are a number read wrong.
+- **A new brand is still a wall.** With brands that are not in the lists,
+  31% of the names get no ingredient, and what it gives is right 93% of the time. With the whole lists,
+  which have these products too, 9% get none.
+- **In the raw materials, copying is as good for the substance and useless for the rest.** The most
+  similar text of the CUM gets 0.86 in the substance and the rules 0.91, and 0.08 against 0.94 in the
+  strengths.
+- **"Everything right" counts the empty fields.** A name with only a brand and nothing else is right
+  when the three fields are empty. That is what the text says, but it helps the number.
+- **Next to the CUM, "different" does not mean wrong.** It often registers the amount of the salt, of the
+  whole vial or of the powder where the name has another one.
+
+## What went wrong
+
+The errors were looked at after the measure: 15 names and 13 raw materials. They are not corrected
+here.
+
+| Names of products | How many |
+| --- | --- |
+| A substance that is misspelled or not in the lists used, so its amount has no owner | 3 |
+| A plant, an alcohol and a vaccine that the list names in another way or not at all | 3 |
+| The form is glued to another word or misspelled | 3 |
+| "POR 10 ML" read as what the amount comes in, or a number that is not a strength | 3 |
+| The form can be said in two ways | 2 |
+| The solution that the medicine is mixed in is an ingredient too | 1 |
+
+| Raw materials | How many |
+| --- | --- |
+| Words that are not of the name stay in it, or a part of it is missing | 4 |
+| An amount without its unit | 3 |
+| The same substance under another name, that the count does not join | 3 |
+| Two substances in one text | 2 |
+| An amount in % after "equivalente a" | 1 |
+
+## What was changed
+
+The rules changed with the first 300 and the registrations that are not held out:
+
+- **Forms**: drops and kits are in the list or read from the text, an irrigation is a solution, and what
+  goes into a vein is injected.
+- **Names**: a word one letter away from a single name of the list is that name, also when it is in English,
+  if it is long and has no sign of a brand. A brand is found when the form is glued to it.
+- **Strengths**: the 19 of COVID-19 and the 131 of an isotope are not amounts. "5 MG (5 MG/ML)" is one.
+- **Raw materials**: when the two sides of "equivalente a" have different names, it gives the one after,
+  as the guide does, unless it is only a part of the other or says less. The list of ingredients keeps
+  the name that each text declares.
+- **Lists**: alcohol antiséptico is etanol, and two texts lead to tretinoína and to an aluminium acetate.
+
+One idea was tried and left out: guessing the ingredient of a brand with several compositions by its
+strength and its form. In a part of the registrations that are not held out it was right 35 times and
+wrong 43. Those brands stay without an ingredient, with the reason.
+
+**These 300 are not blind any more either** for whoever corrects these errors. The next version needs
+other descriptions, from the registrations held out that nobody has read.
+
+## The first 300
+
+They measured the version before, on 2026-12-30, once. This is what was published then, counted as it
+was then: without [what changed in the count](#what-changes-in-the-count) and without goals. The SHA-256 of
+those rules, written down before measuring:
 
 ```text
 6ff99423f4277d09cb4986d1cddc67e206d3a6cea894bf0ce284ea991ad29383  strengths.py
@@ -167,12 +428,11 @@ All the ingredients of the names, next to the ones that the CUM registers
   no ingredient                 0.10 (0.06 to 0.14)
 ```
 
-`uv run colnorm evaluate` prints this, and a test fails if the text above is not what the code gives.
-The number for each field is precision, recall or F1 with its interval of 95%.
+`uv run colnorm evaluate --set first` measures this version with them. It gives more, 195 names and 95 raw
+materials with everything right, but its rules were corrected with these texts, so that number says
+nothing of new ones.
 
-With a release of the CUM, `uv run colnorm evaluate --release FOLDER` adds the two methods that copy the
-CUM and the second measure. These are the ones of the release of 2026-12-16. The CI does not have
-the release, so it does not check them:
+With the release of 2026-12-16:
 
 ```text
 F1
@@ -197,7 +457,7 @@ The names held out, next to the fields of the CUM
   form: says more                 83 (1%)
 ```
 
-## What the numbers say
+### What those numbers said
 
 - **The rules are worth it for the strengths.** Copying the CUM or looking for the first number gets much
   less. In the raw materials, the substance is another story: the most similar text gets 0.87 and the
@@ -209,15 +469,15 @@ The names held out, next to the fields of the CUM
   with those same products, so that number only says that the list is read well.
 - **"Everything right" counts the empty fields.** A name with only a brand and nothing else is right
   when the three fields are empty. That is what the text says, but it helps the number.
-- **In the second measure, "different" does not mean wrong.** The CUM often registers the amount of the
+- **Next to the CUM, "different" does not mean wrong.** The CUM often registers the amount of the
   salt, of the whole vial or of the powder where the name has another one. In 110 like that from the
   registrations that are not held out, read quickly, one number was read wrong, and it was corrected
   before measuring.
 
-## What went wrong
+### What went wrong then
 
-The errors were looked at after the measure: 17 names and 17 raw materials. They are not corrected
-here.
+The errors were looked at after the measure: 17 names and 17 raw materials. With this version, 10
+of the 34 are still wrong.
 
 | Names of products | How many |
 | --- | --- |
@@ -239,6 +499,3 @@ here.
 
 Some descriptions have two errors. In the three spelled another way, such as norfloxacino for norfloxacina, the
 answer was right. They still count as wrong, because the way to count was fixed before.
-
-**These 300 are not blind any more** for whoever corrects these errors. The next version needs other
-descriptions, from the registrations held out that nobody has read, to have a number like this one.

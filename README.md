@@ -47,32 +47,51 @@ written. Between parentheses, the interval of 95%:
 | | Precision | Recall |
 | --- | --- | --- |
 | **200 names of products** | | |
-| Substance, when the name says it | 0.94 (0.85 to 0.98) | 0.91 (0.82 to 0.96) |
-| Strength with its unit | 0.96 (0.92 to 0.98) | 0.99 (0.96 to 1.00) |
-| Dosage form | 0.99 (0.95 to 1.00) | 0.93 (0.88 to 0.97) |
+| Substance, when the name says it | 0.99 (0.93 to 1.00) | 0.91 (0.83 to 0.95) |
+| Strength with its unit | 0.93 (0.88 to 0.96) | 0.94 (0.88 to 0.97) |
+| Dosage form | 0.97 (0.93 to 0.99) | 0.96 (0.92 to 0.98) |
 | **100 texts of raw materials** | | |
-| Substance | 0.86 (0.78 to 0.91) | 0.86 (0.78 to 0.91) |
-| Strength with its unit | 0.99 (0.93 to 1.00) | 0.94 (0.86 to 0.97) |
+| Substance | 0.92 (0.85 to 0.96) | 0.89 (0.82 to 0.94) |
+| Strength with its unit | 0.98 (0.92 to 0.99) | 0.91 (0.83 to 0.95) |
 
-The three fields are right in 92% of the names, and the two of a raw material in 83%.
+The three fields are right in 92% of the names, and the two of a raw material in 87%.
 An empty field is right when the text does not say it.
 
+There are four goals for the names of products, written before measuring. Three are
+reached and one is not:
+
+| | Goal | This version | |
+| --- | --- | --- | --- |
+| Substance, precision | 0.90 | 0.988 | reached |
+| Strength, precision | 0.95 | 0.932 | **not reached** |
+| Dosage form, precision | 0.95 | 0.970 | reached |
+| Names that get an ingredient, with the whole lists | 90% | 91% | reached |
+
+- **The version before gets almost the same with these descriptions**: it reads
+  everything right in 181 of the 200 names, and this one in 185. In the raw materials both
+  do it in 87 of 100. This version corrects most of the errors of the first measure, but
+  they were cases of those texts.
 - **The labels were made by a language model that also helped to write the
   normalizer**, and no person has reviewed them one by one. So the numbers may look
   better than they are.
-- **Only 61 of the 200 names say their substance.** Most of the others have a brand. With
-  brands of registrations never seen, the normalizer gives 43% of the ingredients
-  that the CUM registers, and 94% of what it gives is right.
-- **The numbers leave out of the lists what only the registrations held out have.** With
-  the whole lists that 43% would be 80%, but the lists were made with those same
-  products.
-- **It is not better at everything.** In the raw materials, copying the substance of the
-  most similar text of the CUM is right as often (0.87).
+- **Only 78 of the 200 names say their substance.** Most of the others have a brand. With
+  brands of registrations never seen, 31% of the names get no ingredient. The normalizer
+  gives 56% of the ingredients that the CUM registers, and 93% of what it gives is right.
+- **The numbers leave out of the lists what only the registrations held out have**, except
+  the last goal. With the whole lists that 56% would be 88%, but the lists were made with
+  those same products.
+- **It is not much better at everything.** In the raw materials, copying the substance of
+  the most similar text of the CUM gets an F1 of 0.86, and the rules 0.91.
 - The errors have been looked at and not corrected. The next version needs other
   descriptions to be measured in the same way.
 
+A first set of 300 measured the version before: 0.94, 0.96 and 0.99 of precision in the
+names, and 0.86 and 0.99 in the raw materials. They are other descriptions, so the two sets
+of numbers cannot be compared one by one.
+
 [How it is measured](docs/evaluation.md) was written before the rules, and has the
-other methods it is compared with, the errors and a second measure with 6,918 names.
+other methods it is compared with, the errors, the first set and a comparison of 6,718
+names with the CUM.
 `uv run colnorm evaluate` gives these numbers again.
 
 ## Test page
@@ -115,12 +134,14 @@ each download. The
 `uv run colnorm sources --check` downloads the sources again and says which
 lists changed.
 
-From the four lists of forms, the package builds one list of 230 dosage forms. Each
+From the four lists of forms, the package builds one list of 235 dosage forms. Each
 form says which sources list it, its code in Circular 420 and how it relates
 to the FDA's terms. Each text that INVIMA writes for a form, in the CUM or in
 the circular, leads to its form, with a flag when it is misspelled, generic
 or names several forms. A person reviewed the form that 172 of the 175 texts
-lead to. The FDA terms and the codes of the circular are proposals.
+lead to. The FDA terms and the codes of the circular are proposals. Five
+more forms are the drops, which come from the names of the products: "gotas" does not say
+if they are a solution or a suspension.
 
 The package also writes each of the 194 units of the CUM as a code of
 [UCUM](https://ucum.org/), the standard the FDA uses: "mg", "MG" and
@@ -132,11 +153,11 @@ Rules read each of the 21,047 texts of an active ingredient and take apart
 its name, its salt, what it is equivalent to and the amounts written in it.
 "BESILATO DE AMLODIPINO 6.94 MG EQUIVALENTE A AMLODIPINO" leads to
 "Amlodipino", with its salt, and says that the 6.94 mg are of the salt.
-20,714 texts lead to one of 3,730 names. The other 333 name several
+20,714 texts lead to one of 3,729 names. The other 333 name several
 ingredients, an excipient or nothing that can be read, and say why.
 
-223 of the names are another name of an ingredient of the list: "Dipirona" says
-in `same_as` that it is "Metamizol". That leaves 3,507 ingredients. Two names are
+224 of the names are another name of an ingredient of the list: "Dipirona" says
+in `same_as` that it is "Metamizol". That leaves 3,505 ingredients. Two names are
 joined when something shows that they are one substance, most often the same
 chemical structure, and each one carries its evidence. An isomer, an isotope or a
 prodrug is another ingredient. So is a vitamin named only by its letter, such as
@@ -153,7 +174,7 @@ synonyms, is not reviewed. Two samples say how good it is:
   did. This sample was read while building the list, not by the reviewer. It is
   what to expect from a text of a new release.
 
-2,102 of the 3,507 ingredients have the FDA's code for the substance, its UNII. They
+2,102 of the 3,505 ingredients have the FDA's code for the substance, its UNII. They
 cover 95.2% of the rows of the composition. Each row says what the code rests on: the
 same chemical structure as in ChEMBL (80.1% of the rows), the name on the FDA's
 page (13.2%) or only a matching name (1.9%). When no code is sure, the row has none
@@ -161,11 +182,11 @@ and says why. A person reviewed 86 of the codes; in a sample of 100 drawn at ran
 99 were right.
 
 The CUM declares ATC codes, the World Health Organization's classification of
-medicines, for products with only one of 2,188 ingredients. 362 of them have several
+medicines, for products with only one of 2,186 ingredients. 362 of them have several
 codes, often because the ATC gives one for each use: metronidazole has five, for the
 mouth, the skin, the vagina, bacteria and protozoa. The package has each code as the CUM
-declares it, with a warning when nothing confirms that it is the ingredient's: 683 of
-the 2,753 pairs of ingredient and code, which are 3.6% of the declarations.
+declares it, with a warning when nothing confirms that it is the ingredient's: 680 of
+the 2,750 pairs of ingredient and code, which are 3.6% of the declarations.
 
 - A code of another substance is not corrected, it is flagged. The CUM gives
   roxadustat, for anemia, the code of abiraterone, for cancer.
@@ -198,9 +219,10 @@ reviewer, found 12 errors among them, and the reviewer agreed. The number is fro
 before the errors were corrected. The [data card](docs/data-card.md) has the
 other samples.
 
-The normalizer is measured against 300 descriptions drawn at random from the
-registrations held out: 200 names of products and 100 long texts of the composition. Each has
-a label with what it says, by a written [guide](docs/labelling-guide.md).
+The normalizer is measured against two sets of 300 descriptions drawn at random from the
+registrations held out: 200 names of products and 100 long texts of the composition in each.
+The second set measures this version. Each description has a label with what it says, by a
+written [guide](docs/labelling-guide.md).
 
 - **The labels were made by a language model that also helped to write the normalizer.** It
   read each text twice, in separate sessions, before the CUM was opened. No person has
@@ -242,14 +264,16 @@ Windows with Python 3.12, 3.13 and 3.14.
 
 - It reads the names of products and the texts of raw materials as the CUM writes them.
   It has not been measured with descriptions from anywhere else, such as a purchase.
-- The 300 labels that measure it come from a language model and not from a person.
+- The labels that measure it come from a language model and not from a person.
 - A brand that is not in the list, or that has several compositions, gives no ingredient.
   With several ingredients known only through the brand, it does not say which strength
   is whose.
-- "Gotas", a kit and other forms that are not in the list stay empty. A number in a name,
-  such as the 19 of COVID-19, can be read as a strength.
-- In a raw material with two different names, it can give the one that is not the
-  medicine's.
+- Its strengths are under the goal. When it does not recognize a misspelled or new
+  substance, it does not say whose the amount is. It can take what the pack holds, as in
+  POR 10 ML, for what the amount comes in, and a number of a name, such as BRAND 2000, for
+  a strength.
+- In a raw material, words that are not of the name can stay in it, and an amount without
+  a unit can be missed.
 - It does not convert units, and it does not say whether two medicines can replace each
   other.
 - The source lists keep each source as published, errors included.
@@ -263,7 +287,7 @@ Windows with Python 3.12, 3.13 and 3.14.
 - The synonyms were looked for among the names the CUM uses, so some are still
   apart, above all of vaccines, blood products and biological medicines. No
   person has confirmed the pairs.
-- 86 UNII are reviewed, and 1,405 ingredients have none: each says why. The
+- 86 UNII are reviewed, and 1,403 ingredients have none: each says why. The
   codes are of the base, not of the salt. Simethicone has the code of dimethicone,
   its active component, and three more codes are in more than one ingredient.
 - The ATC codes are the ones the CUM declares, not a classification made here. 1,319

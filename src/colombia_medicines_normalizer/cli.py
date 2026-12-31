@@ -151,7 +151,7 @@ def _add_normalize(parser: argparse.ArgumentParser) -> None:
 
 def _add_evaluate(parser: argparse.ArgumentParser) -> None:
     parser.description = (
-        "Compare what the normalizer reads in the 300 labelled descriptions with their "
+        "Compare what the normalizer reads in 300 labelled descriptions with their "
         "labels, as docs/evaluation.md says, using the lists without what only the "
         "registrations held out have."
     )
@@ -164,12 +164,22 @@ def _add_evaluate(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--details", type=Path, help="a CSV file to write with every datum compared"
     )
+    _add_set(parser)
+
+
+def _add_set(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--set",
+        choices=tuple(labelling.SETS),
+        default="second",
+        help="which 300 descriptions (default: the second ones)",
+    )
 
 
 def _add_labelling(parser: argparse.ArgumentParser) -> None:
     parser.description = (
-        "Draw the 300 descriptions that measure the normalizer from the registrations "
-        "held out, always the same for one release."
+        "Draw one of the two sets of 300 descriptions that measure the normalizer from "
+        "the registrations held out, always the same for one release."
     )
     parser.add_argument(
         "--release",
@@ -177,10 +187,10 @@ def _add_labelling(parser: argparse.ArgumentParser) -> None:
         required=True,
         help="a release folder of colombia-medicines-catalog",
     )
+    _add_set(parser)
     parser.add_argument(
         "--dest",
         type=Path,
-        default=labelling.DEFAULT_DIR,
         help="folder with read_texts.csv, for the descriptions "
         "(default: the package's own)",
     )
@@ -206,7 +216,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         return _normalize_file(*file) if any(file) else _normalize(args.text)
     if args.command == "evaluate":
-        return _evaluate(args.release, args.details)
+        return _evaluate(args.set, args.release, args.details)
     if args.command == "ingredients":
         return _ingredients(args.dest)
     if args.command == "brands":
@@ -214,7 +224,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "atc":
         return _atc(args.dest)
     if args.command == "labelling":
-        return _labelling(args.dest, args.release)
+        return _labelling(args.set, args.dest, args.release)
     if args.command == "demo":
         return _demo(args.dest)
     return _sources(args.dest, args.release, check=args.check)
@@ -235,9 +245,10 @@ def _normalize_file(source: Path, column: str, dest: Path) -> int:
     return 0
 
 
-def _evaluate(release: Path | None, details: Path | None) -> int:
+def _evaluate(name: str, release: Path | None, details: Path | None) -> int:
+    folder, _ = labelling.SETS[name]
     try:
-        print(evaluation.report(release, details))
+        print(evaluation.report(release, details, folder))
     except (sources.SourceError, OSError) as error:
         print(f"The normalizer could not be measured: {error}")
         return 1
@@ -317,9 +328,11 @@ def _atc(dest: Path) -> int:
     return 0
 
 
-def _labelling(dest: Path, release: Path) -> int:
+def _labelling(name: str, dest: Path | None, release: Path) -> int:
+    folder, seed = labelling.SETS[name]
+    dest = dest or folder
     try:
-        rows = labelling.write(release, dest)
+        rows = labelling.write(release, dest, seed)
     except (labelling.LabellingError, OSError) as error:
         print(f"The descriptions could not be written: {error}")
         return 1

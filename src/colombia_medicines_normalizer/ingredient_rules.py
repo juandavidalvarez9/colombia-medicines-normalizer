@@ -653,7 +653,7 @@ class Reader:
         if word in KNOWN:
             return word
         for salt in LONG_SALTS:
-            if _one_letter(word, salt):
+            if one_letter(word, salt):
                 return salt
         if self.vocabulary.get(word, 0) > RARE:
             return word
@@ -661,7 +661,7 @@ class Reader:
             other
             for shape in _shapes(word)
             for other in self._near.get(shape, ())
-            if _one_letter(word, other)
+            if one_letter(word, other)
         }
         found = sorted(near, key=lambda other: (-self.vocabulary[other], other))
         if len(word) < SHORT and not {word, *found[:1]} & PLAIN_WORDS:
@@ -884,7 +884,7 @@ class Reader:
         if not reference:
             return Split(self._usual(name), declared, salt, "")
         reference = " ".join(
-            next((own for own in name.split() if _one_letter(word, own)), word)
+            next((own for own in name.split() if one_letter(word, own)), word)
             if len(word) >= 7 and word not in KNOWN and self._known(word) < COMMON
             else word
             for word in reference.split()
@@ -1095,7 +1095,7 @@ def _distance(word: str, other: str) -> int:
     return row[-1]
 
 
-def _one_letter(word: str, other: str) -> bool:
+def one_letter(word: str, other: str) -> bool:
     """Whether one letter is added, missing, changed or swapped."""
     short, long = sorted((word, other), key=len)
     if short == long or len(long) - len(short) > 1:

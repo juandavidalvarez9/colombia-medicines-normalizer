@@ -101,6 +101,35 @@ def test_the_label_can_use_another_name_of_the_list(folder: Path) -> None:
     assert same.key("algo que no está") == same.key("no está algo que")
 
 
+@pytest.mark.parametrize(
+    ("one", "other"),
+    [
+        ("norfloxacina", "norfloxacino"),
+        ("fosfato de calcio dibásico", "fosfato-dibasico-de-calcio"),
+        # Not in the list, on either side.
+        ("extracto de planta rara", "planta raro extracto"),
+    ],
+)
+def test_two_spellings_are_the_same_substance(one: str, other: str) -> None:
+    same = evaluation.Same()
+    assert same.key(one) == same.key(other)
+
+
+def test_two_substances_are_not_the_same_for_a_vowel() -> None:
+    same = evaluation.Same()
+    assert same.key("salbutamol") != same.key("levosalbutamol")
+    # A spelling that leads to two ingredients leads to none of them.
+    same._loose[evaluation._loose("cosa rara")] = {"uno", "dos"}
+    assert same.key("cosa raro") not in ("uno", "dos")
+
+
+def test_the_words_of_a_label_that_name_a_form_are_that_form(folder: Path) -> None:
+    path = folder / labelling.LABELS
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("jarabe raro", "gotas oticas"), encoding="utf-8")
+    assert counts(folder, N3=answer("", form="gotas-oticas"))["N3", "form"] == (1, 1, 1)
+
+
 def test_an_ingredient_of_the_brand_is_not_written(folder: Path) -> None:
     brand = part("amlodipino", "5", found="brand")
     found = counts(folder, N2=answer("", brand, part("", "20")))
@@ -207,6 +236,7 @@ def test_the_report_says_every_part(folder: Path, tmp_path: Path) -> None:
     assert "names of products (3)" in text
     assert "without the 1 doubtful labels" in text
     assert "simple rules" in text
+    assert "The goals for the names of products" in text
     rows = details.read_text(encoding="utf-8").splitlines()
     assert rows[0] == "id,group,field,given,label,right,wrong_items,missed_items"
     assert len(rows) == 1 + 3 * 3 + 2
@@ -215,6 +245,13 @@ def test_the_report_says_every_part(folder: Path, tmp_path: Path) -> None:
 def test_a_method_is_what_normalize_is() -> None:
     method: evaluation.Method = normalizer.normalize
     assert method("ACETAMINOFEN 500 MG").components[0].ingredient == "paracetamol"
+
+
+def test_a_goal_is_reached_or_not() -> None:
+    assert evaluation._goal("form", 0.95, Part(95, 100)).endswith("  reached")
+    assert evaluation._goal("form", 0.95, Part(94, 100)).endswith("  not reached")
+    # 0.949 is shown as 0.95, and it is not 0.95.
+    assert evaluation._goal("form", 0.95, Part(949, 1000)).endswith("  not reached")
 
 
 # The published numbers -------------------------------------------------------------

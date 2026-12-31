@@ -1,8 +1,11 @@
 """Measures how often the normalizer is right.
 
 `docs/evaluation.md` says how, and was written before the rules. `measure` compares what
-a method reads with the 300 labels, and `against_the_cum` with the fields of the CUM of
+a method reads with 300 labels, and `against_the_cum` with the fields of the CUM of
 the registrations held out, which are not labels of the text.
+
+There are two sets of 300. The first one measured the version before and then showed its
+errors, so the second one is the one that measures this version.
 """
 
 import csv
@@ -39,6 +42,9 @@ FIELDS = {
     "product": ("substances", "strengths", "form"),
     "composition": ("substances", "strengths"),
 }
+# The precision to reach in the names of products, and how many get an ingredient.
+GOALS = {"substances": 0.90, "strengths": 0.95, "form": 0.95}
+COVERAGE = 0.90
 SAMPLES = 2000
 SEED = 20261230
 Z = 1.959964
@@ -47,8 +53,20 @@ Z = 1.959964
 # What a description says, as items ----------------------------------------------------
 
 
+def _loose(name: str) -> tuple[str, ...]:
+    """The words of a name without "de", their order nor the last vowel of each one."""
+    words = plain(name).replace("-", " ").split()
+    return tuple(
+        sorted(re.sub(r"[AEIOU]$", "", word) for word in words if word != "DE")
+    )
+
+
 class Same:
-    """When two names are the same substance: one id of the list or the same words."""
+    """When two names are the same substance: one id of the list or the same words.
+
+    The words can differ in "de", in their order and in the last vowel of each one, as
+    in norfloxacino and norfloxacina, when that leads to one ingredient only.
+    """
 
     def __init__(self) -> None:
         listed, variants, _ = ingredients.read()
@@ -57,12 +75,20 @@ class Same:
         self._names = {squash(row.name): row.id for row in listed}
         self._names |= {squash(row.id): row.id for row in listed}
         self._texts = {row.text: row.ingredient for row in variants}
+        self._loose: dict[tuple[str, ...], set[str]] = {}
+        for row in listed:
+            for name in (row.name, row.id):
+                current = self._current.get(row.id, row.id)
+                self._loose.setdefault(_loose(name), set()).add(current)
 
     def key(self, name: str) -> str:
         id = name if name in self._ids else self._names.get(squash(name), "")
         if id:
             return self._current.get(id, id)
-        return " ".join(sorted(plain(name).split()))
+        near = self._loose.get(_loose(name), set())
+        if len(near) == 1:
+            return next(iter(near))
+        return " ".join(sorted(plain(name).split()) if near else _loose(name))
 
     def registered(self, joined: str) -> frozenset[str]:
         """The ids of the ingredients that the CUM registers for a product."""
@@ -87,9 +113,14 @@ class Case:
     several: bool
 
 
-def cases(folder: Path = labelling.DEFAULT_DIR) -> list[Case]:
-    """The labelled descriptions, in their order."""
+def cases(folder: Path = labelling.SECOND_DIR) -> list[Case]:
+    """The labelled descriptions, in their order.
+
+    When no form of the list was close, a label has the words of the text. If they are
+    now the name of a form, such as "gotas", they are that form.
+    """
     same = Same()
+    named = {plain(form.name): form.id for form in forms.read()[0]}
     labels = {row.id: row for row in labelling.read(labelling.LABELS, folder)}
     parts: dict[str, list[labelling.Component]] = {}
     for row in labelling.read(labelling.COMPONENTS, folder):
@@ -103,7 +134,8 @@ def cases(folder: Path = labelling.DEFAULT_DIR) -> list[Case]:
         ]
         several = len({name for name, _ in components if name}) > 1
         items = _items(components, each.group, several=several)
-        form = label.form or label.other_form
+        words = label.other_form
+        form = label.form or named.get(plain(words), words)
         items["form"] = Counter([(form,)] if form else [])
         made.append(Case(each, label, items, several))
     return made
@@ -442,7 +474,7 @@ def _sizes(row: Component) -> dict[str, float]:
 def report(
     release: Path | None = None,
     details: Path | None = None,
-    folder: Path = labelling.DEFAULT_DIR,
+    folder: Path = labelling.SECOND_DIR,
 ) -> str:
     """The whole measure, as text."""
     described = cases(folder)
@@ -483,19 +515,49 @@ def report(
                 measure(baselines.MostSimilar(names, raw), described),
             ),
         ]
-        texts = {plain(case.description.text) for case in described}
+        texts = labelled_texts()
         registered = against_the_cum(method, baselines.without(names, texts))
-    lines = [*_fields(main), "", *_compared(rows), "", *_empties(main), ""]
+    through, whole_lists = (
+        through_the_brand(method, described),
+        through_the_brand(every, described),
+    )
+    lines = [*_fields(main), "", *_goals(main, whole_lists), ""]
+    lines += [*_compared(rows), "", *_empties(main), ""]
     lines += [
         "All the ingredients of the names, next to the ones that the CUM registers"
     ]
-    lines += _said(through_the_brand(method, described))
+    lines += _said(through)
     lines += ["  With the whole lists, which were made with these products too"]
-    lines += _said(through_the_brand(every, described))[1:]
+    lines += _said(whole_lists)[1:]
     if registered:
         lines += ["", "The names held out, next to the fields of the CUM"]
         lines += _said(registered)
     return "\n".join(line.rstrip() for line in lines)
+
+
+def labelled_texts() -> set[str]:
+    """The texts of the two sets of labelled descriptions, in plain capitals."""
+    return {
+        plain(row.text)
+        for folder, _ in labelling.SETS.values()
+        for row in labelling.read(labelling.DESCRIPTIONS, folder)
+    }
+
+
+def _goals(tallies: Sequence[Tally], whole_lists: Registry) -> list[str]:
+    """Whether each goal is reached, by its value and not by its interval."""
+    lines = [f"{'The goals for the names of products':40}goal  value"]
+    for field, goal in GOALS.items():
+        found = score(tallies, "product", field).precision
+        lines.append(_goal(f"{field}, precision", goal, found))
+    none = whole_lists.no_ingredient
+    some = Part(none.total - none.count, none.total)
+    return [*lines, _goal("with an ingredient, whole lists", COVERAGE, some)]
+
+
+def _goal(name: str, goal: float, found: Part) -> str:
+    reached = "reached" if found.value >= goal else "not reached"
+    return f"  {name:38}{goal:.2f}  {found.value:.3f}  {reached}"
 
 
 def _fields(tallies: Sequence[Tally]) -> list[str]:

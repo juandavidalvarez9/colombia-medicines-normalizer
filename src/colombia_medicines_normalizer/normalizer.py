@@ -28,6 +28,7 @@ from colombia_medicines_normalizer.ingredient_rules import (
     SALT_SYNONYMS,
     SALTS,
     Split,
+    one_letter,
     plain,
     squash,
     vocabulary,
@@ -48,13 +49,29 @@ WATERS = re.compile(
 )
 # A text of a raw material: a substance and what it is equivalent to.
 EQUIVALENT = re.compile(r"E[QC]\w{0,3}VAL\w*|\bEQUIV\w*|\bEUIVALENTES?\b")
+# Where the name after an equivalence ends.
+ITS_END = re.compile(r"[()*;]|\. (?=[A-Z])|\bCOMPONENTES\b")
+# An element after an equivalence is only a part of what goes before, and so are these.
+PARTS = METALS | frozenset(
+    "FOSFORO CLORO FLUOR NITROGENO CLORURO FLUORURO MOLIBDENO ANTIMONIO "  # noqa: SIM905
+    "PROTEINA AMILASA BURROW".split()
+)
+# What a raw material can have in its name besides what it is.
+PREPARED = frozenset(
+    "BETACICLODEXTRINA PRENSADO COMPLEJO RESINATO SOLUCION".split()  # noqa: SIM905
+)
+# A name that says more than any part of it.
+MADE_WITH = re.compile(r"(?:EXTRACTO|TINTURA|ACEITE|COMPLEJO)\b")
 # From here on, the substances are the taste, what the medicine is mixed in or a
 # warning.
 NOT_ITS_OWN = re.compile(
-    r"\b(?:SABOR(?:ES)?|SIN|LIBRE DE|NO CONTIENE|BAJO)\b[^+(),;]*|"
+    r"\b(?:SABOR(?:ES)?|SIN(?!-)|LIBRE DE|NO CONTIENE|BAJO)\b[^+(),;]*|"
+    r"\bEN AGUA\b[^+(),;\d]*|"
+    r"(?<=\d ML )DE (?:SODIO CLORURO|CLORURO DE SODIO|DEXTROSA|GLUCOSA)\b"
+    r"[^+(),;\d]*(?:\d[\d.,]* ?%)?|"
     r"(?<!DEXTROSA )(?<!GLUCOSA )(?<!\d% )EN (?=(?:SOLUCION (?:DE )?)?"
     r"(?:AGUA|DEXTROSA|GLUCOSA|CLORURO DE SODIO|SODIO CLORURO|"
-    r"LACTATO|SOLUCION SALINA))[^+(),;]*"
+    r"LACTATO|SOLUCION SALINA))[^+(),;\d]*(?:\d[\d.,]* ?%)?"
 )
 # Names of the list that are also common words, or only half of a name.
 NOT_ALONE = frozenset(
@@ -65,6 +82,14 @@ NOT_ALONE = frozenset(
     BASE LACTOSA SACAROSA GELATINA TALCO MAGNESIA
     """.split()  # noqa: SIM905
 )
+# The words of `CATIONS` that are the ingredient when a text starts with them.
+FIRST_TOO = frozenset({"PROCAINA"})
+# How an English name is written in Spanish, before its ending.
+IN_SPANISH = (("TH", "T"), ("PH", "F"), ("CHL", "CL"), ("CHO", "CO"), ("Y", "I"))
+# A word with fewer letters than these is not taken for a misspelling.
+LONG = 8
+ISOTOPE = re.compile(r"131 ?I\b|\b(?:I|IODO|YODO) ?-? ?131\b")
+MARKED = re.compile(r"([^\W\d_]+) ?(?:®|™|\((?:R|TM|MR)\))", re.IGNORECASE)
 # Common names that the list has only by their chemical name.
 ALSO = {"AGUAOXIGENADA": "peroxido-de-hidrogeno"}
 WORD = re.compile(
@@ -207,23 +232,31 @@ class Normalizer:
         self._form_names = {form.id: form.name for form in lists.forms}
         self._reader = TextReader(lists.words)
         self._brand_words = {brand for brand in lists.brands if len(brand) > 3}
+        self._long_names: dict[tuple[str, int], list[str]] = defaultdict(list)
+        for name in lists.names:
+            if len(name) >= LONG - 1 and name.isalpha():
+                self._long_names[name[0], len(name)].append(name)
 
     def normalize(self, text: str) -> Normalized:
         """What a description says, with the reason of each datum that is missing."""
         clean = re.sub(r"[A-Z]{10,}", self._unglued, apart(spaced(text)))
-        clean = re.sub(r"[A-Z]{4,}(?:-[A-Z]{4,})+", self._split, clean)
+        clean = re.sub(r"[A-Z]+(?:-[A-Z]{4,})+", self._split, clean)
         if EQUIVALENT.search(clean):
             return self._raw_material(text, clean)
-        return self._product(text, clean)
+        marked = frozenset(plain(each) for each in MARKED.findall(text))
+        return self._product(text, clean, marked)
 
     # A text of a raw material ------------------------------------------------------
 
     def _raw_material(self, text: str, clean: str) -> Normalized:
         """ "BESILATO DE AMLODIPINO 6.94 MG EQUIVALENTE A AMLODIPINO"."""
-        id, name, flag = self._substance(text)
         match = EQUIVALENT.search(clean)
         assert match
         left, right = clean[: match.start()], clean[match.end() :]
+        id, name, flag = self._substance(text)
+        after_id = "" if flag else self._reference(right)
+        if after_id and self._known_by(after_id, id, id and self.lists.shown[id]):
+            id, name = after_id, ""
         before = strengths.find(left, raw=True)[:1]
         after = strengths.find(right, raw=True)[:1]
         if not after and (last := strengths.last_number(right)):
@@ -277,9 +310,37 @@ class Normalizer:
         id = self.lists.names.get(key, "")
         return id, "" if id else split.name.lower(), ""
 
+    def _reference(self, right: str) -> str:
+        """The ingredient that the text names after "equivalente a", if it is one."""
+        right = ITS_END.split(right.strip(" :.("), maxsplit=1)[0]
+        for piece in (right, re.sub(r"^A(?:DE )?(?=[A-Z]{4})", "", right)):
+            split = self._reader.read(piece)
+            if id := self.lists.names.get(squash(split.name), ""):
+                return id
+        return ""
+
+    def _known_by(self, after: str, id: str, name: str) -> bool:
+        """Whether a medicine is known by the name after the equivalence.
+
+        It is not when that is only a part of what goes before, such as the iron of a
+        salt or the plant of an extract, or when it says less, as vitamin D after D3.
+        """
+        said = plain(self.lists.shown[after])
+        before = plain(name)
+        if not id:
+            return said not in PARTS
+        if said in PARTS or (said.startswith("VITAMINA") and said != "VITAMINA E"):
+            return False
+        if before.endswith(said):
+            return False  # "LEVOCLOPERASTINA" and "CLOPERASTINA".
+        words, own = set(said.split()), set(before.replace("-", " ").split())
+        if not {word for word in words & own if len(word) > 4}:
+            return not MADE_WITH.match(before)
+        return not own - words - SALT_WORDS - PREPARED
+
     # A name of a product -------------------------------------------------------------
 
-    def _product(self, text: str, clean: str) -> Normalized:
+    def _product(self, text: str, clean: str, marked: Collection[str]) -> Normalized:
         form = self._forms.read(clean)
         amounts = strengths.find(clean)
         hidden = NOT_ITS_OWN.sub(lambda match: " " * len(match[0]), clean)
@@ -289,7 +350,7 @@ class Normalizer:
             if hidden[each.start : each.end].strip()
             and not (not each.unit and self._of_a_name(clean[: each.end]))
         ]
-        written = self._written(hidden, amounts)
+        written = self._written(hidden, amounts, marked)
         brand, sets, reason = self._brand(hidden, amounts, written)
         more, reason = _through_brand(written, sets, reason, brand)
         names = [*written, *(self._of_brand(id, brand) for id in more)]
@@ -323,24 +384,75 @@ class Normalizer:
     def _of_brand(self, id: str, brand: str) -> _Name:
         return _Name(id, brand, -1, -1, BRAND)
 
-    def _written(self, text: str, amounts: Sequence[Strength]) -> list[_Name]:
-        """The ingredients that a text names, in their order, each once."""
+    def _written(
+        self, text: str, amounts: Sequence[Strength], marked: Collection[str] = ()
+    ) -> list[_Name]:
+        """The ingredients that a text names, in their order, each once.
+
+        The words in `marked` have the sign of a brand.
+        """
         words = _words(text, amounts)
         found: list[_Name] = []
         index = 0
         while index < len(words):
             name, taken = self._name_at(words, index)
+            if not name and words[index].text not in marked:
+                name, taken = self._misspelled(words[index]), 1
+            if name and self._of_a_salt(name, words[max(index - 2, 0) : index]):
+                name = None
             if name and found:
                 name = self._same_salt(found[-1], name, words[index - 1].text)
+            if name and ISOTOPE.search(text):
+                shown = self.lists.shown.get(name.id, "")
+                isotope = self.lists.names.get(squash(f"{shown} I 131"))
+                name = replace(name, id=isotope or name.id)
             if name and name.id not in {each.id for each in found}:
                 found.append(name)
             index += max(taken, 1)
         return found
 
+    def _misspelled(self, word: _Word) -> _Name | None:
+        """The only name one letter away from a word, also from its Spanish spelling.
+
+        "PIROXICAN" is piroxicam and "HALOTHANE" halotano. A known brand is not.
+        """
+        text = word.text
+        if len(text) < LONG or not text.isalpha() or text in self._brand_words:
+            return None
+        if text in FORMS | COMMON | COMPANIES | SALT_WORDS:
+            return None
+        spelled = text
+        for english, spanish in IN_SPANISH:
+            spelled = spelled.replace(english, spanish)
+        if spelled.startswith("STR"):
+            spelled = "E" + spelled
+        ids = {
+            self.lists.names[name]
+            for length in range(len(spelled) - 1, len(spelled) + 2)
+            for name in self._long_names.get((spelled[0], length), ())
+            if name == spelled or one_letter(name, spelled)
+        } - {""}
+        if len(ids) != 1:
+            return None
+        return _Name(ids.pop(), text, word.start, word.end)
+
+    def _of_a_salt(self, name: _Name, before: Sequence[_Word]) -> bool:
+        """Whether a metal is part of a salt with no name: "FOSFATOS DE POTASIO"."""
+        texts = [each.text for each in before]
+        return (
+            name.text in METALS
+            and texts[1:] == ["DE"]
+            and texts[0].removesuffix("S") in SALTS
+        )
+
     def _same_salt(self, last: _Name, name: _Name, between: str) -> _Name:
         """ "HIDROXIDO DE ALUMINIO Y MAGNESIO": the second one is a hydroxide too."""
         parts = last.text.split(" DE ")
-        if between in ("Y", "/", "+") and len(parts) == 2 and name.text in METALS:
+        if (
+            between in ("Y", "/", "+", "MAS")
+            and len(parts) == 2
+            and name.text in METALS
+        ):
             id = self.lists.names.get(squash(f"{parts[0]} DE {name.text}"), "")
             return replace(name, id=id) if id and parts[1] in METALS else name
         return name
@@ -350,6 +462,9 @@ class Normalizer:
         word = match[0]
         if squash(word) in self.lists.names or squash(word) in self._brand_words:
             return word
+        for length in range(len(word) - 3, 3, -1):
+            if word[:length] in self._brand_words and word[length:] in FORMS:
+                return f"{word[:length]} {word[length:]}"
         for length in range(len(word) - 2, 6, -1):
             if squash(word[:length]) in self.lists.names and (
                 word[length:] in COMPANIES | FORMS | SALT_WORDS
@@ -358,9 +473,16 @@ class Normalizer:
         return self._reader._parts(word)
 
     def _split(self, match: re.Match[str]) -> str:
-        """The two words of "HELIO-OXIGENO", or the text as it is when it is a name."""
+        """The two words of "HELIO-OXIGENO", or the text as it is when it is a name.
+
+        What goes before a hyphen can be shorter when a name goes after it, as in
+        "RN-ACETILCISTEINA".
+        """
         known = squash(match[0])
         if known in self.lists.names or known in self._brand_words:
+            return match[0]
+        first, *rest = match[0].split("-")
+        if len(first) < 4 and rest[-1] not in self.lists.names.keys() | FORMS:
             return match[0]
         return match[0].replace("-", " ")
 
@@ -404,12 +526,14 @@ class Normalizer:
         """The ingredient that some words name, or an empty text."""
         texts = [each.text for each in piece]
         joined = squash("".join(texts))
-        if texts[0] in SMALL or (texts[-1] in SMALL and texts[-2:-1] != ["VITAMINA"]):
+        if texts[0] in SMALL or (
+            texts[-1] in SMALL and texts[-2:-1] not in (["VITAMINA"], ["TIPO"])
+        ):
             return ""
         if len(texts) == 1 and (
             (texts[0] in NOT_ALONE and not (first and texts[0] == "AGUA"))
             or (len(joined) < 4 and joined != "BCG")
-            or texts[0] in SALT_WORDS
+            or (texts[0] in SALT_WORDS and not (first and texts[0] in FIRST_TOO))
         ):
             return ""
         if id := self.lists.names.get(joined, ""):
@@ -485,13 +609,8 @@ class Normalizer:
 def _tells_apart(word: str) -> bool:
     """Whether a word after a brand may say that it is another product: "PLUS"."""
     return word not in COMPANIES and word not in (
-        "DE",
-        "LA",
-        "EL",
-        "CON",
-        "EN",
-        "TM",
-        "MR",
+        *("DE", "LA", "EL", "CON", "EN", "AL", "X", "POR", "PARA", "LIQUIDO"),
+        *("TM", "MR"),
     )
 
 
