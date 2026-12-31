@@ -109,6 +109,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- In a mixture, an amount goes only with its own substance. When the lists did not have one of the substances, its amount
+  could go to another one: a wrong datum, and not an empty one. Now an unknown substance takes its place too, and an amount
+  that can be of several, as in "AMPICILINA + SULBACTAM 3 G", has no owner. In 207 readings of names held out, with one
+  substance taken out of the lists, the ones with a crossed amount go from 57 to 2. `colnorm mixtures` measures it.
 - "10 mg/1U" is 10 mg, and "1U" is each unit of the product and not another amount. INVIMA writes it so in its list
   of unavailable vital medicines, and no text of the CUM does. In 228 of its texts that nobody had read, the precision
   of the strengths goes from 0.87 to 0.92. "100 U/mL" is still an activity.

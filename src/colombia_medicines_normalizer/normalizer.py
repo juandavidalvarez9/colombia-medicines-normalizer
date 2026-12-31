@@ -16,7 +16,14 @@ from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from functools import cache
 
-from colombia_medicines_normalizer import brands, forms, ingredients, sources, strengths
+from colombia_medicines_normalizer import (
+    brands,
+    forms,
+    ingredients,
+    pairing,
+    sources,
+    strengths,
+)
 from colombia_medicines_normalizer.brand_rules import COMMON, COMPANIES, FORMS
 from colombia_medicines_normalizer.form_rules import Reader as FormReader
 from colombia_medicines_normalizer.form_rules import apart
@@ -34,6 +41,7 @@ from colombia_medicines_normalizer.ingredient_rules import (
     vocabulary,
 )
 from colombia_medicines_normalizer.ingredient_rules import Reader as TextReader
+from colombia_medicines_normalizer.pairing import Place
 from colombia_medicines_normalizer.strengths import Strength, spaced
 
 WRITTEN = "written"
@@ -95,6 +103,10 @@ ALSO = {"AGUAOXIGENADA": "peroxido-de-hidrogeno"}
 WORD = re.compile(
     r"[A-Z][A-Z']*(?:-?\d+(?![\d.,]))?[A-Z]?(?:-[A-Z0-9]+)*|"
     r"\d[\d.,]*(?:-[A-Z]+)*|[+/(),;.%]"
+)
+# What is joined to a name or to an amount and is not a substance: "MG / DOSIS".
+NOT_A_SUBSTANCE = frozenset(
+    "DOSIS HORA HORAS CADA USP UNIDAD UNIDADES CAJA CEPA".split()  # noqa: SIM905
 )
 SIGNS = frozenset("+/(),;.%")
 SMALL = frozenset(
@@ -232,6 +244,9 @@ class Normalizer:
         self._form_names = {form.id: form.name for form in lists.forms}
         self._reader = TextReader(lists.words)
         self._brand_words = {brand for brand in lists.brands if len(brand) > 3}
+        self._other_words = (
+            FORMS | COMMON | COMPANIES | SALT_WORDS | SMALL | NOT_A_SUBSTANCE
+        ) | {word for form in lists.forms for word in plain(form.name).split()}
         self._long_names: dict[tuple[str, int], list[str]] = defaultdict(list)
         for name in lists.names:
             if len(name) >= LONG - 1 and name.isalpha():
@@ -350,11 +365,12 @@ class Normalizer:
             if hidden[each.start : each.end].strip()
             and not (not each.unit and self._of_a_name(clean[: each.end]))
         ]
-        written = self._written(hidden, amounts, marked)
+        written, again = self._written(hidden, amounts, marked)
         brand, sets, reason = self._brand(hidden, amounts, written)
         more, reason = _through_brand(written, sets, reason, brand)
         names = [*written, *(self._of_brand(id, brand) for id in more)]
-        components, unpaired = _paired(names, amounts, clean)
+        owner = self._owners(names, again, amounts, hidden)
+        components, unpaired = _paired(names, amounts, owner)
         missing: dict[str, str] = {}
         if not names:
             missing["ingredient"] = reason
@@ -374,6 +390,37 @@ class Normalizer:
             missing=missing,
         )
 
+    def _owners(
+        self,
+        names: Sequence[_Name],
+        again: Sequence[_Name],
+        amounts: Sequence[Strength],
+        text: str,
+    ) -> dict[int, int]:
+        """The number of the name that each amount is of, when the text says it.
+
+        The brand does not say the order of its ingredients, so one known through it
+        takes an amount only when there is one of each.
+        """
+        number = {each.id: index for index, each in enumerate(names)}
+        written = [each for each in names if each.found == WRITTEN]
+        if not written:
+            return {0: 0} if len(names) == len(amounts) == 1 else {}
+        return pairing.owners(
+            [
+                Place(number[each.id], each.start, each.end)
+                for each in (*written, *again)
+            ],
+            amounts,
+            text,
+            more=len(written) < len(names),
+            says=self._can_be_a_substance,
+            brand=self._brand_words.__contains__,
+        )
+
+    def _can_be_a_substance(self, word: str) -> bool:
+        return word not in self._other_words
+
     def _of_a_name(self, text: str) -> bool:
         """Whether the number that ends a text is part of a name: "DEXTRANO 70"."""
         return squash("".join(text.split()[-2:])) in self.lists.names
@@ -386,13 +433,14 @@ class Normalizer:
 
     def _written(
         self, text: str, amounts: Sequence[Strength], marked: Collection[str] = ()
-    ) -> list[_Name]:
-        """The ingredients that a text names, in their order, each once.
+    ) -> tuple[list[_Name], list[_Name]]:
+        """The ingredients that a text names, in their order, and the ones said again.
 
         The words in `marked` have the sign of a brand.
         """
         words = _words(text, amounts)
         found: list[_Name] = []
+        again: list[_Name] = []
         index = 0
         while index < len(words):
             name, taken = self._name_at(words, index)
@@ -406,10 +454,11 @@ class Normalizer:
                 shown = self.lists.shown.get(name.id, "")
                 isotope = self.lists.names.get(squash(f"{shown} I 131"))
                 name = replace(name, id=isotope or name.id)
-            if name and name.id not in {each.id for each in found}:
-                found.append(name)
+            if name:
+                known = {each.id for each in found}
+                (again if name.id in known else found).append(name)
             index += max(taken, 1)
-        return found
+        return found, again
 
     def _misspelled(self, word: _Word) -> _Name | None:
         """The only name one letter away from a word, also from its Spanish spelling.
@@ -641,41 +690,20 @@ def _words(text: str, amounts: Sequence[Strength]) -> list[_Word]:
 
 
 def _paired(
-    names: Sequence[_Name], amounts: Sequence[Strength], text: str
+    names: Sequence[_Name], amounts: Sequence[Strength], owner: Mapping[int, int]
 ) -> tuple[list[Component], bool]:
     """Each ingredient with its strength, and whether some strength has none.
 
-    With as many of one as of the other they go in their order. With fewer amounts, one
-    goes with the ingredient right before it. An ingredient known through the brand
-    takes an amount only when there is one of each, because the brand does not say their
-    order.
+    `owner` has the number of the name that each amount is of.
     """
-    if not names or not amounts:
-        return [
-            *(_component(each, None) for each in names),
-            *(_component(None, each) for each in amounts),
-        ], bool(names and amounts)
-    owner: dict[int, int] = {}
-    written = [index for index, each in enumerate(names) if each.found == WRITTEN]
-    if len(names) == len(amounts) == 1:
-        owner[0] = 0
-    elif len(written) == len(names) == len(amounts):
-        owner = {index: index for index in range(len(amounts))}
-    elif written:
-        for number, amount in enumerate(amounts):
-            before = [index for index in written if names[index].start < amount.start]
-            if before and before[-1] not in owner.values():
-                owner[number] = before[-1]
-            elif len(written) == 1 and not before and number == 0:
-                owner[number] = written[0]
-    components: list[Component] = []
     of = {name: number for number, name in owner.items()}
-    for index, name in enumerate(names):
-        mine = of.get(index)
-        components.append(_component(name, None if mine is None else amounts[mine]))
-    alone = [n for n in range(len(amounts)) if n not in owner]
-    components.extend(_component(None, amounts[n]) for n in alone)
-    return components, bool(alone)
+    components = [
+        _component(name, amounts[of[index]] if index in of else None)
+        for index, name in enumerate(names)
+    ]
+    alone = [each for number, each in enumerate(amounts) if number not in owner]
+    components.extend(_component(None, each) for each in alone)
+    return components, bool(names and alone)
 
 
 def _component(name: _Name | None, amount: Strength | None) -> Component:

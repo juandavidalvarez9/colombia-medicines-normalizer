@@ -173,8 +173,9 @@ A goal that is not reached is published as not reached. The raw materials have n
 
 ## The result
 
-Measured on 2026-12-30, once. Only one rule has changed since, [the one of "/1U"](external-validation.md#the-correction-of-1u),
-which is in no text of the CUM: this version gives the same numbers.
+Measured on 2026-12-30, once. Two rules have changed since: [the one of "/1U"](external-validation.md#the-correction-of-1u),
+which is in no text of the CUM, and [the one of the mixtures](#whose-is-each-amount-in-a-mixture). This version gives the
+same numbers.
 
 **Three of the four goals are reached, and the one of the strengths is not**: 0.932, and the goal is 0.95.
 
@@ -291,7 +292,8 @@ The names held out, next to the fields of the CUM
 - While preparing this version, a search showed 56 texts of registrations held out. They were written
   down before drawing, so none of them is in the 300.
 
-The SHA-256 of the main files, written down before measuring. `strengths.py` is another one since the correction of "/1U":
+The SHA-256 of the main files, written down before measuring. `strengths.py` is another one since the correction of "/1U", and
+`normalizer.py` since the one of the mixtures:
 
 ```text
 3ef0cc60dc2a07641928bcdf105eb251cd8aa044552834a6b4dc6bea9eeca162  normalizer.py
@@ -366,6 +368,126 @@ wrong 43. Those brands stay without an ingredient, with the reason.
 
 **These 300 are not blind any more either** for whoever corrects these errors. The next version needs
 other descriptions, from the registrations held out that nobody has read.
+
+## Whose is each amount in a mixture
+
+This section, up to [its result](#whose-is-each-amount-in-a-mixture-result), was written on 2026-12-31 before
+changing any rule.
+
+In "SUBSTANCE-X 1 MG + SULFADIAZINA DE PLATA 1 G", when the lists do not have the first substance, the
+normalizer gives its 1 mg to the silver sulfadiazine. **It is a wrong datum, and not an empty one**, so nobody notices.
+A search among the registrations that are not held out shows how it happens:
+
+- **Only the names that it knows are counted.** With one known name, the first amount is its own even when it is
+  written before the name. With fewer names than amounts, the first amount goes to the last name before it.
+- **It also happens when every substance is known.** In "AMPICILINA + SULBACTAM 3 G" the 3 g are of the two together, and
+  it gives them to sulbactam. In "ROXICAINA 2% CON EPINEFRINA" it gives the 2% of the brand to the epinephrine.
+
+What changes: a substance that the lists do not have takes its place too, and an amount that can be of more than one
+substance stays without an owner, with the reason `not_paired`. The amount itself is still given.
+
+### How it is measured
+
+- **The names of mixtures of the registrations held out**: the ones with a number, whose product has two
+  ingredients or more in the CUM. The ones of the two sets of 300, and the ones that are written the same in a registration that is not
+  held out, are left out. That leaves 422, which who changes the rule has not opened: they were only counted.
+- **Each one is read in three ways**: with the whole lists; without what only the registrations held out have; and with the whole lists
+  but for one of its substances, once for each substance that the text names. The third way makes the mistake happen on
+  purpose, because the CUM has few substances that the lists do not have.
+- **The judge is the CUM**, which registers the amount of each ingredient. An amount with its owner is *right* when it is the one of that
+  ingredient, also in another unit or by another volume; *crossed* when it is not, but is the one of another ingredient of the product;
+  and *different* when it is of none, which often is the salt, the whole vial or the total of the mixture.
+- **25 mixtures of INVIMA**, of the [228 texts](external-validation.md#the-correction-of-1u) taken out of its list. They were read once, by the
+  code, and their mistakes have not been looked at. Two sessions of a language model had written the amounts of each one next to the
+  substance as the text names it, and that is the judge here.
+- **What is lost is counted too**: the amounts that were right and now have no owner. The same, before and after, in the two sets of 300, in all
+  the texts of the CUM and in the two lists of INVIMA, which are not blind.
+- The rule and the code that counts are sealed with their SHA-256, and it is measured once. No goal was set.
+
+### Whose is each amount in a mixture, result
+
+Measured on 2026-12-31, once.
+
+**When the lists do not have one of the substances, the readings that give an amount to the wrong one go from 57 to 2, of
+207.** Of the amounts with an owner, the ones that are right go from 54% to 79%. With the whole lists, where the substances are
+almost always known, little changes.
+
+| The 422 names of mixtures held out | Before | After |
+| --- | --- | --- |
+| **Without one of their substances**, 207 readings | | |
+| Readings with a crossed amount | 57 (28%) | 2 (1%) |
+| Amounts with an owner that are right | 138 of 256 | 187 of 238 |
+| **With the whole lists**, 367 readings | | |
+| Readings with a crossed amount | 1 | 1 |
+| Amounts with an owner that are right | 170 of 224 | 169 of 213 |
+| **Without what only they have**, 313 readings | | |
+| Readings with a crossed amount | 2 | 2 |
+| Amounts with an owner that are right | 176 of 234 | 175 of 223 |
+
+`uv run colnorm mixtures --release FOLDER` gives the numbers after, with the release of 2026-12-16. The CI does not have the
+release, so it does not check them:
+
+```text
+The names of 422 mixtures held out
+with the whole lists, 367 readings that name something
+  amounts with an owner                     213
+  right                                     169  0.79 (0.73 to 0.84)
+  crossed: it is of another one               1  0.00 (0.00 to 0.03)
+  different: it is of none                   30  0.14 (0.10 to 0.19)
+  of a substance not registered              13  0.06 (0.04 to 0.10)
+  readings with a crossed amount              1  0.00 (0.00 to 0.02)
+without what only they have, 313 readings that name something
+  amounts with an owner                     223
+  right                                     175  0.78 (0.73 to 0.83)
+  crossed: it is of another one               2  0.01 (0.00 to 0.03)
+  different: it is of none                   32  0.14 (0.10 to 0.20)
+  of a substance not registered              14  0.06 (0.04 to 0.10)
+  readings with a crossed amount              2  0.01 (0.00 to 0.02)
+without one of their substances, 207 readings that name something
+  amounts with an owner                     238
+  right                                     187  0.79 (0.73 to 0.83)
+  crossed: it is of another one               2  0.01 (0.00 to 0.03)
+  different: it is of none                   26  0.11 (0.08 to 0.16)
+  of a substance not registered              23  0.10 (0.07 to 0.14)
+  readings with a crossed amount              2  0.01 (0.00 to 0.03)
+```
+
+- **What is lost is little.** In these names, one right amount has no owner now: "LOPIMUNE ® + RITONAVIR 10 MG", where a brand
+  takes the place of a substance. In the 35,120 names of products of the CUM, held out or not, 109 give another answer: 12 right
+  amounts are lost, 11 of them without an owner and one changed for another one, and 7 are gained. 84 that were crossed, of no ingredient or of one that the product does not register have
+  no owner now.
+- **The 25 mixtures of INVIMA do not change**: 45 of the 48 amounts with an owner are right before and after, and one is still
+  crossed. In them the normalizer already knew the substances, so they say nothing of the correction.
+- **In the list of medicines without a prescription**, already read, the amounts given to a substance that is not theirs go from 94
+  to 28, and the precision of the strengths from 0.81 to 0.84. The rows with everything right are the same, 746 of 892. The
+  ones that are left are mostly a substance read as another one, and not an amount that is crossed. In the vital medicines the
+  numbers are the same.
+- **It does not bring the goal of the strengths closer.** The two sets of 300 give the same numbers, 0.932 for the names of the
+  second one, because their mixtures were already read well.
+- **By the name alone**, the units sold that have the three data are the same 34.8%, and the CUM go from 37.1% to 37.0%.
+
+What still goes wrong:
+
+- A name without any sign between the substances can cross them, as in "UNKNOWN 2% EPINEFRINA": nothing says whether the first
+  word is a brand or a substance.
+- When what the medicine is mixed in is written between the substance and its amount, as in "CLORURO DE POTASIO EN DEXTROSA AL 5% Y
+  CLORURO DE SODIO 0.9% 20 MEQ/L".
+- A company in the place of a substance, as in "(HIDROCORTIZONA / ITALMEX) 1%", leaves the amount without an owner.
+
+What is not as clean as it should be:
+
+- Hiding a substance is not the same as meeting a new one: the rest of the text is still of the CUM, whose names the rules know well.
+- The judge does not read the name. In 14% of the amounts with an owner the CUM has another number, and nobody has looked at which
+  ones are a mistake of the normalizer.
+- The code that counts was tried before with the names that are not held out, to see that it worked.
+
+The SHA-256, written down before measuring:
+
+```text
+919cfbea79ec7b516b87d9e7aed56c7df92c6ed21733812e242f6bb25e5b9cb5  pairing.py
+708839cc6afd35105ee1f9dbc02a2670ea0df0776d90b2a3269c7a5b95b7afeb  normalizer.py
+606a3a49aa9a94d65a056c8a305961ec5a81ab8984f068e9bfa1f6174b2ad340  mixtures.py
+```
 
 ## The first 300
 

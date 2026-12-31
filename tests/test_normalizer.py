@@ -6,6 +6,8 @@ from colombia_medicines_normalizer import brands, ingredients, labelling
 from colombia_medicines_normalizer.ingredient_rules import plain, squash
 from colombia_medicines_normalizer.normalizer import Lists, Normalizer, normalize
 
+READ_BOTH = ["codeina written 8 mg", "cafeina written 65 mg"]
+
 
 def read(text: str) -> list[str]:
     """Each component as "loratadina written 10 mg"."""
@@ -142,6 +144,77 @@ def test_a_brand_does_not_say_which_amount_is_whose() -> None:
         "40 mg",
     ]
     assert found.missing == {"strength": "not_paired"}
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # A substance that the lists do not have takes its place too.
+        (
+            "XQZWINA 1 MG + SULFADIAZINA DE PLATA 1 G CREMA",
+            ["sulfadiazina-de-plata written 1 g", "1 mg"],
+        ),
+        ("XQZWINA + CODEINA 500 MG + 8 MG", ["codeina written 8 mg", "500 mg"]),
+        ("XQZWINA/CODEINA 500/8 MG", ["codeina written 8 mg", "500 mg"]),
+        ("XQZWINA CODEINA 500/8 MG", ["codeina written", "500 mg", "8 mg"]),
+        ("XQZWINA 500 MG Y CODEINA 8 MG", ["codeina written 8 mg", "500 mg"]),
+        ("XQZWINA 500 MG + 8 MG CODEINA", ["codeina written 8 mg", "500 mg"]),
+        ("CODEINA + XQZWINA 8 MG + 500 MG", ["codeina written 8 mg", "500 mg"]),
+        ("CODEINA 8 MG + XQZWINA 500 MG", ["codeina written 8 mg", "500 mg"]),
+        (
+            "CODEINA + XQZWINA + CAFEINA 8 MG + 500 MG + 65 MG",
+            ["codeina written 8 mg", "cafeina written 65 mg", "500 mg"],
+        ),
+        (
+            "CODEINA 8 MG, XQZWINA 500 MG, CAFEINA 65 MG",
+            ["codeina written 8 mg", "cafeina written 65 mg", "500 mg"],
+        ),
+        (
+            "XQZWINA 500 MG + CODEINA 8 MG + CAFEINA",
+            ["codeina written 8 mg", "cafeina written", "500 mg"],
+        ),
+        # What a mixture has in all is of none of its substances.
+        (
+            "CODEINA + CAFEINA 3 G POLVO",
+            ["codeina written", "cafeina written", "3 g"],
+        ),
+        ("CODEINA + XQZWINA 3 G POLVO", ["codeina written", "3 g"]),
+        ("XQZWINA 2 % CON CODEINA", ["codeina written", "2 %"]),
+        ("XQZWINA 500 MG + CODEINA", ["codeina written", "500 mg"]),
+        # The brand has another substance, and the amount before is of that one.
+        (
+            "ROXICAINA 2% EPINEFRINA",
+            ["epinefrina written", "lidocaina brand", "2 %"],
+        ),
+        ("XQZWINA 2% EPINEFRINA 1:80.000", ["epinefrina written", "2 %"]),
+        # The amounts of a mixture that says its substances again.
+        (
+            "CODEINA/CAFEINA 8 MG DE CODEINA Y 65 MG DE CAFEINA",
+            READ_BOTH,
+        ),
+        ("XQZWIL CAFEINA (CODEINA 8 MG + CAFEINA 65 MG)", READ_BOTH[::-1]),
+        # One substance said in two ways.
+        (
+            "ZINC (COMO SULFATO DE ZINC 37 MG)",
+            ["zinc written", "sulfato-de-zinc written 37 mg"],
+        ),
+        ("OMEGA 3 (XQZ + WXQ) 500 MG", ["omega-3 written 500 mg"]),
+        # What does not take the place of a substance.
+        ("CODEINA 100 DOSIS C/U ENTREGA 8 MG", ["codeina written 8 mg"]),
+        ("CODEINA 8 MG + XQZWINA", ["codeina written 8 mg"]),
+        ("CODEINA TABLETAS / CAPSULAS 8 MG", ["codeina written 8 mg"]),
+        ("XQZWIL (CODEINA + CAFEINA) 8/65 MG", READ_BOTH),
+        ("XQZWIL CODEINA + CAFEINA 8 MG + 65 MG", READ_BOTH),
+        ("XQZWIL 8/65 MG TABLETAS (CODEINA + CAFEINA)", READ_BOTH),
+        ("XQZWIL 8 MG CODEINA TABLETAS", ["codeina written 8 mg"]),
+    ],
+)
+def test_an_amount_goes_only_with_its_own_substance(
+    text: str, expected: list[str]
+) -> None:
+    assert read(text) == expected
+    alone = any(each[0].isdigit() for each in expected)
+    assert (normalize(text).missing.get("strength") == "not_paired") == alone
 
 
 @pytest.mark.parametrize(

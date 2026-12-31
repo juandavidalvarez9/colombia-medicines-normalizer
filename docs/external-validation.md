@@ -143,7 +143,8 @@ a few products: 2,000 samples of the registrations.
 ## The result
 
 Measured on 2026-12-31, once, with the rules and the lists of the second 300. These are the numbers from before
-[the correction of "/1U"](#the-correction-of-1u), the only rule that has changed since.
+[the correction of "/1U"](#the-correction-of-1u) and from before [the one of the
+mixtures](evaluation.md#whose-is-each-amount-in-a-mixture), the two rules that have changed since.
 
 ### Two lists of INVIMA, result
 
