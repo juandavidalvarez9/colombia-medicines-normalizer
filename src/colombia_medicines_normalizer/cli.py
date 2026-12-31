@@ -14,6 +14,7 @@ from colombia_medicines_normalizer import (
     external,
     ingredients,
     labelling,
+    mixtures,
     normalizer,
     output,
     sources,
@@ -36,6 +37,11 @@ def build_parser() -> argparse.ArgumentParser:
     _add_evaluate(
         commands.add_parser(
             "evaluate", help="measure the normalizer against the labelled descriptions"
+        )
+    )
+    _add_mixtures(
+        commands.add_parser(
+            "mixtures", help="measure whose is each amount in the names of mixtures"
         )
     )
     _add_external(
@@ -182,6 +188,20 @@ def _add_set(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def _add_mixtures(parser: argparse.ArgumentParser) -> None:
+    parser.description = (
+        "Read the names of the mixtures held out, and say whether each amount goes "
+        "with its own substance in the CUM, as docs/evaluation.md says."
+    )
+    parser.add_argument(
+        "--release",
+        metavar="FOLDER",
+        type=Path,
+        required=True,
+        help="a release folder of colombia-medicines-catalog",
+    )
+
+
 def _add_external(parser: argparse.ArgumentParser) -> None:
     parser.description = (
         "Print how the normalizer reads two lists of INVIMA and how much of what is "
@@ -255,6 +275,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _normalize_file(*file) if any(file) else _normalize(args.text)
     if args.command == "evaluate":
         return _evaluate(args.set, args.release, args.details)
+    if args.command == "mixtures":
+        return _mixtures(args.release)
     if args.command == "external":
         if bool(args.sales) != bool(args.release) or (args.details and not args.lists):
             parser.error(
@@ -296,6 +318,16 @@ def _evaluate(name: str, release: Path | None, details: Path | None) -> int:
     except (sources.SourceError, OSError) as error:
         print(f"The normalizer could not be measured: {error}")
         return 1
+    return 0
+
+
+def _mixtures(release: Path) -> int:
+    try:
+        found = mixtures.mixtures(release)
+    except (sources.SourceError, OSError) as error:
+        print(f"The mixtures could not be read: {error}")
+        return 1
+    print(mixtures.report(found, mixtures.read(found)))
     return 0
 
 

@@ -309,7 +309,8 @@ Windows with Python 3.12, 3.13 and 3.14.
   With several ingredients known only through the brand, it does not say which strength
   is whose.
 - Its strengths are under the goal. When it does not recognize a misspelled or new
-  substance, it does not say whose the amount is. It can take what the pack holds, as in
+  substance, it does not say whose the amount is. In a mixture without signs between
+  its substances, it can still give that amount to another one. It can take what the pack holds, as in
   POR 10 ML, for what the amount comes in, and a number of a name, such as BRAND 2000, for
   a strength.
 - In a raw material, words that are not of the name can stay in it, and an amount without
