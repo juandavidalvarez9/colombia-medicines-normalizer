@@ -11,6 +11,7 @@ from colombia_medicines_normalizer import (
     brands,
     demo,
     evaluation,
+    external,
     ingredients,
     labelling,
     normalizer,
@@ -35,6 +36,11 @@ def build_parser() -> argparse.ArgumentParser:
     _add_evaluate(
         commands.add_parser(
             "evaluate", help="measure the normalizer against the labelled descriptions"
+        )
+    )
+    _add_external(
+        commands.add_parser(
+            "external", help="measure it against two lists of INVIMA and what is sold"
         )
     )
     sources_parser = commands.add_parser(
@@ -176,6 +182,38 @@ def _add_set(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def _add_external(parser: argparse.ArgumentParser) -> None:
+    parser.description = (
+        "Print how the normalizer reads two lists of INVIMA and how much of what is "
+        "sold it covers, as docs/external-validation.md says. Without options it "
+        "counts again what the package has. With them it measures again."
+    )
+    parser.add_argument(
+        "--lists",
+        type=Path,
+        help="a folder with rows.csv, labels.csv and label_components.csv, which are "
+        "not in the package",
+    )
+    parser.add_argument(
+        "--details", type=Path, help="with --lists, a CSV file to write with the errors"
+    )
+    parser.add_argument(
+        "--sales",
+        type=Path,
+        help="a CSV file with expediente, consecutivo, units and value",
+    )
+    parser.add_argument(
+        "--release",
+        type=Path,
+        help="with --sales, a release folder of colombia-medicines-catalog",
+    )
+    parser.add_argument(
+        "--dest",
+        type=Path,
+        help="with --lists or --sales, a folder to write the counts",
+    )
+
+
 def _add_labelling(parser: argparse.ArgumentParser) -> None:
     parser.description = (
         "Draw one of the two sets of 300 descriptions that measure the normalizer from "
@@ -217,6 +255,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _normalize_file(*file) if any(file) else _normalize(args.text)
     if args.command == "evaluate":
         return _evaluate(args.set, args.release, args.details)
+    if args.command == "external":
+        if bool(args.sales) != bool(args.release) or (args.details and not args.lists):
+            parser.error(
+                "external needs --sales with --release, and --lists for --details"
+            )
+        return _external(args.lists, args.details, args.sales, args.release, args.dest)
     if args.command == "ingredients":
         return _ingredients(args.dest)
     if args.command == "brands":
@@ -252,6 +296,34 @@ def _evaluate(name: str, release: Path | None, details: Path | None) -> int:
     except (sources.SourceError, OSError) as error:
         print(f"The normalizer could not be measured: {error}")
         return 1
+    return 0
+
+
+def _external(
+    lists: Path | None,
+    details: Path | None,
+    sales: Path | None,
+    release: Path | None,
+    dest: Path | None,
+) -> int:
+    parts = []
+    try:
+        if lists or not sales:
+            read = external.read_lists(lists, details) if lists else external.readings()
+            if lists and dest:
+                external.write_readings(read, dest)
+            parts.append(external.lists_report(read))
+        if sales and release:
+            sold = external.weigh_sales(sales, release)
+            if dest:
+                external.write_sales(sold, dest)
+            parts.append(external.sales_report(sold))
+        elif not lists:
+            parts.append(external.sales_report(external.sales()))
+    except (external.ExternalError, OSError) as error:
+        print(f"It could not be measured: {error}")
+        return 1
+    print("\n\n".join(parts))
     return 0
 
 

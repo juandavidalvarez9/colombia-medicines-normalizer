@@ -94,6 +94,41 @@ other methods it is compared with, the errors, the first set and a comparison of
 names with the CUM.
 `uv run colnorm evaluate` gives these numbers again.
 
+### Outside the CUM
+
+The normalizer was also measured once with **two lists of INVIMA** that no list of this package was made from.
+They have the substance, the strength and the form in separate columns, so the label is INVIMA's, and the text is the
+three put together:
+
+| | Unavailable vital medicines (348) | Without a prescription (1,001) |
+| --- | --- | --- |
+| Substance, precision and recall | 0.95 and 0.81 | 0.96 and 0.93 |
+| Strength with its unit, precision and recall | 0.75 and 0.89 | 0.81 and 0.80 |
+| Dosage form, precision and recall | 0.99 and 0.99 | 0.97 and 0.97 |
+| The three right, in the rows that are clear | 0.59 (0.53 to 0.64) | 0.84 (0.81 to 0.86) |
+| The same with simple rules | 0.20 | 0.28 |
+
+- **The strengths are what fails most.** INVIMA writes "10 mg/1U" for 10 mg in each unit, and the normalizer
+  reads the "1U" as another amount. That was not corrected.
+- **39 of the 381 vital substances are not in the package**, which only knows what is registered in Colombia.
+- **It is not a test of real descriptions**, which are seldom this tidy, and these numbers cannot be compared one by
+  one with the ones above: here every row has a substance and a strength.
+
+And **how much of what is sold it covers**, with the units that the laboratories reported to SISMED from June 2018 to
+May 2019, which are 633 million:
+
+| The CUM has an ingredient, a strength and a form normalized | Units | Interval of 95% |
+| --- | --- | --- |
+| With the columns of the CUM | 99.5% | 98.9% to 99.9% |
+| With the name of the product alone | 34.8% | 29.8% to 40.1% |
+| With the name alone and simple rules | 23.5% | 19.6% to 27.9% |
+
+The first number says that the lists cover the market. The second one, that most names do not say the three data: the
+form is missing in 41.5% of the units and the strength in 36.0%.
+
+[How it was measured](docs/external-validation.md) was written before the results, and has the rows set aside, the
+errors and why the rows of INVIMA are not in this repository. `uv run colnorm external` adds the counts up again.
+
 ## Test page
 
 The [page](https://juandavidalvarez9.github.io/colombia-medicines-normalizer/) runs this
@@ -263,7 +298,10 @@ Windows with Python 3.12, 3.13 and 3.14.
 <!-- What this product does not do, and where it can be wrong. -->
 
 - It reads the names of products and the texts of raw materials as the CUM writes them.
-  It has not been measured with descriptions from anywhere else, such as a purchase.
+  Outside the CUM it has only been measured with tidy lists of INVIMA, where it does worse, and
+  not with real descriptions, such as a purchase.
+- It does not know the medicines that are not registered in Colombia, and it reads "10 mg/1U",
+  10 mg in each unit, as two amounts.
 - The labels that measure it come from a language model and not from a person.
 - A brand that is not in the list, or that has several compositions, gives no ingredient.
   With several ingredients known only through the brand, it does not say which strength

@@ -8,6 +8,9 @@ count does not depend on the result. Two sets of 300 labels have measured it:
 - **[The first 300](#the-first-300)** measured the version before. Their errors were read to correct the
   rules, so they are not blind any more, and their numbers stay here as they were.
 
+All of these descriptions come from the CUM. [Another page](external-validation.md) measures it with two lists of
+INVIMA that are not the CUM, and says how much of what is sold it covers.
+
 ## What is known of the 300 labels before measuring
 
 - The 300 texts and their labels were not opened while the rules were written. The code reads
