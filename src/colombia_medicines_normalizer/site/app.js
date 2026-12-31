@@ -358,6 +358,8 @@ try {
   const meta = await response.json();
   megabytes = (meta.first_visit_bytes / 1e6).toFixed(0);
   document.getElementById("version").textContent = meta.version;
+  // 1.0.0 is a published version, and 1.0.0rc1 the one that is being prepared.
+  document.getElementById("candidate").hidden = /^[\d.]+$/.test(meta.version);
   document.getElementById("snapshot").textContent = meta.snapshot;
   document.getElementById("pyodide").textContent = meta.pyodide;
 } catch {

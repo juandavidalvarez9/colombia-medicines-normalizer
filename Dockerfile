@@ -11,7 +11,7 @@ WORKDIR /project
 # The dependencies go first: they change less than the code, and Docker keeps them.
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --extra api --no-install-project
-COPY README.md LICENSE ./
+COPY README.md LICENSE LICENSE-DATA.md ./
 COPY src ./src
 RUN uv sync --locked --no-dev --extra api --no-editable
 

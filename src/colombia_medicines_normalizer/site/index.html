@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Medicines normalizer: test page</title>
+    <title>Medicines normalizer: read the description of a medicine</title>
     <meta name="description" content="Write the description of a medicine as registered in Colombia and see its active ingredients, strengths and dosage form.">
     <!-- No icon file: an empty one stops the browser asking for one. -->
     <link rel="icon" href="data:,">
@@ -23,7 +23,8 @@
     </nav>
 
     <header class="band wrap">
-      <p><span class="badge test">Test version</span></p>
+      <!-- Shown by app.js while the version is not a published one. -->
+      <p id="candidate" hidden><span class="badge test">Not published yet</span></p>
       <h1>Medicines normalizer</h1>
       <p class="lead">
         Write the description of a medicine as it is registered in Colombia, and
@@ -73,9 +74,8 @@
       </form>
 
       <p class="notice">
-        <strong>It can be wrong.</strong> This project is being built. It is not medical
-        advice or official INVIMA information: do not use it to choose, change or replace
-        a medicine.
+        <strong>It can be wrong.</strong> It is not medical advice or official INVIMA
+        information: do not use it to choose, change or replace a medicine.
       </p>
     </header>
 
@@ -132,6 +132,7 @@
     <footer class="wrap site-footer">
       <p>
         <a href="https://juandavidalvarez9.github.io/colombia-medicines-catalog/">Search the register of medicines</a> ·
+        <a href="https://github.com/juandavidalvarez9/colombia-medicines-normalizer#use-it">Use it in a terminal, in Python or as an API</a> ·
         <a href="https://github.com/juandavidalvarez9/colombia-medicines-normalizer">Source code, data and how it is made</a>
       </p>
       <p>

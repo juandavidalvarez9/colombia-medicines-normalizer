@@ -90,6 +90,13 @@ and versions follow [Semantic Versioning](https://semver.org/).
   unavailable vital medicines and in 84% of the ones without a prescription. 99.5% of the units that SISMED has as sold are of a
   CUM whose columns lead to an ingredient, a strength and a form, and 34.8% with the name alone. No rule changes.
 - `each_unit.csv`: the strengths of two lists of INVIMA before and after the correction of "/1U", which `colnorm external` adds up.
+- What a version keeps: `normalize`, `Normalized` and `Component` can be imported from the package itself, and
+  `docs/decisions/0005-versions.md` says what can change and how a version is published.
+- The README has one command to read a description with nothing downloaded before. `scripts/readme_command.py` runs it as a
+  stranger would and compares what it prints, and the "Read with one command" workflow does it on Linux, macOS and Windows.
+- The "Publish to PyPI" workflow publishes the package when a release named `v<version>` is published on GitHub. It stops
+  when the version of the code is another one or a candidate, such as `1.0.0rc1`.
+- `LICENSE-DATA.md`, inside the package too: the lists are CC BY-SA 4.0 and not MIT, and it says who to credit.
 - An API, for other programs. `colnorm serve` starts it, and `POST /normalize` takes up to 1,000 descriptions and gives
   the same as the library and the command, with what could not be read and why. Its OpenAPI documentation is made from
   the code. Its packages are in the extra `[api]`, so the rest does not need them. A `Dockerfile` builds an image of it,
@@ -102,6 +109,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
   medicine is known by. On the second set the version before gets almost the same.
 - "Alcohol antiséptico" is another name of etanol, so 224 names are joined and there are 3,505
   ingredients.
+- The page is not a test version any more. It says "Not published yet" while its version is a candidate, each UNII is a link to
+  its page of the FDA, and a test in Chrome checks what the first visit downloads: 7.4 MB.
+- The README is shorter: what each list has is in the data card. It has the comparison with the simpler methods.
 - DuckDB and the catalog are loaded only to read a release of the CUM. The normalizer
   needs only Python, and starts faster.
 - The list of brands uses the current name of each ingredient, so 831 brands are
@@ -117,6 +127,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   could go to another one: a wrong datum, and not an empty one. Now an unknown substance takes its place too, and an amount
   that can be of several, as in "AMPICILINA + SULBACTAM 3 G", has no owner. In 207 readings of names held out, with one
   substance taken out of the lists, the ones with a crossed amount go from 57 to 2. `colnorm mixtures` measures it.
+- `colnorm normalize` does not load DuckDB. It did, although only the commands that read a release use it.
 - "10 mg/1U" is 10 mg, and "1U" is each unit of the product and not another amount. INVIMA writes it so in its list
   of unavailable vital medicines, and no text of the CUM does. In 228 of its texts that nobody had read, the precision
   of the strengths goes from 0.87 to 0.92. "100 U/mL" is still an activity.

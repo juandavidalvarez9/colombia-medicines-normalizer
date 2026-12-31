@@ -1,9 +1,11 @@
 """The documentation says what the code does.
 
 These tests run the commands the README shows and compare their output with
-what the README prints. One command is left out on purpose: `uv run poe check`.
+what the README prints. Two commands are left out on purpose. `uv run poe check`:
 CI runs exactly that command, and running it here would start this test suite
-again from inside itself.
+again from inside itself. And the one that starts with `uvx`, which needs the
+internet: test_readme_command.py runs what it calls, and the "Read with one command"
+workflow runs it whole on Linux, macOS and Windows.
 """
 
 import dataclasses
@@ -37,6 +39,8 @@ CHANGELOG = ROOT / "CHANGELOG.md"
 PYPROJECT = ROOT / "pyproject.toml"
 DATA_CARD = ROOT / "docs" / "data-card.md"
 CHECK = "uv run poe check"
+REPOSITORY = "https://github.com/juandavidalvarez9/colombia-medicines-normalizer/"
+IN_REPOSITORY = re.compile(re.escape(REPOSITORY) + r"(?:blob|tree)/main/([^)\s#]+)")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 RELEASE_HEADING = re.compile(r"^## \[([^\]]+)\](?: - (\S+))?$", re.MULTILINE)
 
@@ -141,6 +145,55 @@ def test_readme_shows_what_the_api_answers() -> None:
 
     with TestClient(app) as client:
         assert client.post("/normalize", json=asked).json() == answered
+
+
+def test_readme_shows_how_to_use_it_from_python() -> None:
+    """Each line of the example gives what its comment says."""
+    part = section(README.read_text(encoding="utf-8"), "Use it")
+    (example,) = code_blocks(part, "python")
+    code, _, lines = example.partition("\n\n")
+    first, *shown = lines.splitlines()
+    names: dict[str, object] = {}
+    exec(f"{code}\n{first}", names)
+
+    assert len(shown) == 6
+    for line in shown:
+        expression, _, comment = line.partition("  # ")
+        said, _ = json.JSONDecoder().raw_decode(comment)
+        assert eval(expression, names) == said, line
+
+
+def test_readme_links_work_outside_the_repository() -> None:
+    """PyPI shows the README too, where a relative link leads nowhere."""
+    for name in ("README.md", "LICENSE-DATA.md"):
+        targets = LINK.findall((ROOT / name).read_text(encoding="utf-8"))
+
+        assert [
+            link for link in targets if not link.startswith(("https://", "#"))
+        ] == []
+
+
+def test_links_to_this_repository_point_to_existing_files() -> None:
+    for document in markdown_files():
+        found = IN_REPOSITORY.findall(document.read_text(encoding="utf-8"))
+        assert [path for path in found if not (ROOT / path).exists()] == [], document
+
+
+def test_a_candidate_is_not_a_version_of_the_changelog() -> None:
+    """Its section gets the number and the date in the change that publishes it."""
+    pyproject = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))
+    version = pyproject["project"]["version"]
+    releases = [
+        name for name, _ in RELEASE_HEADING.findall(CHANGELOG.read_text("utf-8"))
+    ]
+    readme = README.read_text(encoding="utf-8")
+
+    if re.fullmatch(r"\d+\.\d+\.\d+", version):
+        assert version in releases
+        assert "not on PyPI yet" not in readme
+    else:
+        assert re.sub(r"rc\d+$", "", version) not in releases
+        assert "not on PyPI yet" in readme
 
 
 def test_readme_states_its_limits() -> None:
