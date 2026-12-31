@@ -34,6 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_normalize(
         commands.add_parser("normalize", help="read the descriptions of medicines")
     )
+    _add_serve(commands.add_parser("serve", help="start the API, for other programs"))
     _add_evaluate(
         commands.add_parser(
             "evaluate", help="measure the normalizer against the labelled descriptions"
@@ -161,6 +162,22 @@ def _add_normalize(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--output", type=Path, help="the CSV file to write")
 
 
+def _add_serve(parser: argparse.ArgumentParser) -> None:
+    parser.description = (
+        "Answer POST /normalize, which takes a list of descriptions and gives the same "
+        "as `normalize`, until it is stopped with Ctrl+C. Its documentation is in "
+        "/docs. It asks nobody who they are: do not open it to the internet as it is."
+    )
+    parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="the address to listen on (default: 127.0.0.1, only this computer)",
+    )
+    parser.add_argument(
+        "--port", type=int, default=8000, help="the port (default: 8000)"
+    )
+
+
 def _add_evaluate(parser: argparse.ArgumentParser) -> None:
     parser.description = (
         "Compare what the normalizer reads in 300 labelled descriptions with their "
@@ -273,6 +290,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "normalize needs a text, or --input, --column and --output together"
             )
         return _normalize_file(*file) if any(file) else _normalize(args.text)
+    if args.command == "serve":
+        return _serve(args.host, args.port)
     if args.command == "evaluate":
         return _evaluate(args.set, args.release, args.details)
     if args.command == "mixtures":
@@ -308,6 +327,19 @@ def _normalize_file(source: Path, column: str, dest: Path) -> int:
         print(f"The descriptions could not be read: {error}")
         return 1
     print(f"Read {read} descriptions and wrote {written} rows to {dest}")
+    return 0
+
+
+def _serve(host: str, port: int) -> int:
+    try:
+        from colombia_medicines_normalizer import api
+    except ModuleNotFoundError as error:
+        print(
+            f"The API needs {error.name}, which is not installed. Install the package "
+            "with its extra: colombia-medicines-normalizer[api]"
+        )
+        return 1
+    api.serve(host, port)
     return 0
 
 

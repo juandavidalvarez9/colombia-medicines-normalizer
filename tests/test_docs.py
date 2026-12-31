@@ -8,6 +8,7 @@ again from inside itself.
 
 import dataclasses
 import datetime
+import json
 import re
 import shlex
 import subprocess
@@ -15,6 +16,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
 from colombia_medicines_normalizer import (
     atc,
@@ -26,6 +28,7 @@ from colombia_medicines_normalizer import (
     sources,
     units,
 )
+from colombia_medicines_normalizer.api import app
 
 from .conftest import ROOT, copy_project, is_generated, run_uv
 
@@ -130,6 +133,14 @@ def test_readme_examples_show_real_output(project: Path) -> None:
     for command, expected in examples:
         result = run_readme_command(project, command)
         assert lines_of(result.stdout + result.stderr) == expected, command
+
+
+def test_readme_shows_what_the_api_answers() -> None:
+    blocks = code_blocks(section(README.read_text(encoding="utf-8"), "API"), "json")
+    (asked, answered) = (json.loads(block) for block in blocks)
+
+    with TestClient(app) as client:
+        assert client.post("/normalize", json=asked).json() == answered
 
 
 def test_readme_states_its_limits() -> None:

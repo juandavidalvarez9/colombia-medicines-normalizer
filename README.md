@@ -157,6 +157,69 @@ needs Google Chrome. GitHub runs it on each pull request that changes the page, 
 or the lists, and a merge to `main` publishes the page only if it passes. [Why it is made
 like this](docs/decisions/0003-test-page.md).
 
+## API
+
+For other programs, `colnorm serve` starts an API on this computer:
+
+```text
+uv run colnorm serve
+```
+
+`POST /normalize` takes a list of descriptions, up to 1,000:
+
+```json
+{"descriptions": ["ACTRON 400 MG CAPSULAS"]}
+```
+
+It gives one result for each description, in the same order, with the same as
+`colnorm normalize`. What could not be read is said too: here the amount has no ingredient,
+and `missing` says why.
+
+```json
+{
+  "results": [
+    {
+      "text": "ACTRON 400 MG CAPSULAS",
+      "components": [
+        {
+          "ingredient": "",
+          "name": "",
+          "found": "",
+          "ingredient_text": "",
+          "amount": "400",
+          "unit": "mg",
+          "per_amount": "",
+          "per_unit": "",
+          "reference_amount": "",
+          "reference_unit": "",
+          "strength_text": "400 MG"
+        }
+      ],
+      "form": "capsula",
+      "form_name": "Cápsula",
+      "form_text": "CAPSULAS",
+      "brand": "ACTRON",
+      "missing": {"ingredient": "ambiguous_brand"}
+    }
+  ]
+}
+```
+
+While it runs, <http://127.0.0.1:8000/docs> explains each field and sends requests from the
+browser, and `/openapi.json` has the same for a program, in OpenAPI. `GET /health` says that
+it is ready, with the version and the date of the CUM.
+
+It also runs in Docker:
+
+```text
+docker build --tag colnorm .
+docker run --rm --publish 127.0.0.1:8000:8000 colnorm
+```
+
+The library and the command do not need its packages, which are in the extra `[api]`. The
+API has no accounts and no limit of requests, so do not open it to the internet as it is.
+[Why it is made like this](docs/decisions/0004-api.md).
+
 ## Data
 
 The package carries nine source lists. Four are of dosage forms: the
@@ -295,6 +358,9 @@ colnorm 0.1.0
 `uv run poe check` runs the format check, the linter, the type checker and the
 tests, and fails if branch coverage is under 90%. CI runs it on Ubuntu and
 Windows with Python 3.12, 3.13 and 3.14.
+
+`uv run poe test-image` builds the Docker image, runs it and compares what the API answers
+with the package. It needs Docker, and GitHub runs it when something of the image changes.
 
 ## Limits
 
