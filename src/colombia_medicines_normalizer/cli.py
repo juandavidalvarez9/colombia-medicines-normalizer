@@ -9,6 +9,7 @@ from colombia_medicines_normalizer import (
     __version__,
     atc,
     brands,
+    demo,
     evaluation,
     ingredients,
     labelling,
@@ -116,6 +117,21 @@ def build_parser() -> argparse.ArgumentParser:
             "labelling", help="draw again the descriptions that measure the normalizer"
         )
     )
+    demo_parser = commands.add_parser(
+        "demo",
+        help="build the test page that runs the normalizer in the browser",
+        description=(
+            "Download Python for the browser (Pyodide) and write a static site with it "
+            "and the normalizer. Open it through a web server, not as a file."
+        ),
+    )
+    demo_parser.add_argument(
+        "--dest",
+        type=Path,
+        default=demo.DEFAULT_DEST,
+        help=f"folder of the site, replaced if it exists "
+        f"(default: {demo.DEFAULT_DEST.as_posix()})",
+    )
     return parser
 
 
@@ -199,6 +215,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _atc(args.dest)
     if args.command == "labelling":
         return _labelling(args.dest, args.release)
+    if args.command == "demo":
+        return _demo(args.dest)
     return _sources(args.dest, args.release, check=args.check)
 
 
@@ -306,4 +324,17 @@ def _labelling(dest: Path, release: Path) -> int:
         print(f"The descriptions could not be written: {error}")
         return 1
     print(f"Wrote {rows} rows to {dest / labelling.DESCRIPTIONS}")
+    return 0
+
+
+def _demo(dest: Path) -> int:
+    try:
+        report = demo.build_site(dest, demo.fetch_pyodide())
+    except (demo.DemoError, sources.SourceError, OSError) as error:
+        print(f"The site could not be built: {error}")
+        return 1
+    weight = report.first_visit_bytes / 1e6
+    print(f"Wrote the site to {report.folder}")
+    print(f"The first visit downloads about {weight:.1f} MB")
+    print(f"To open it: uv run python -m http.server --directory {report.folder}")
     return 0

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medicines normalizer: test page</title>
+    <meta name="description" content="Write the description of a medicine as registered in Colombia and see its active ingredients, strengths and dosage form.">
+    <!-- No icon file: an empty one stops the browser asking for one. -->
+    <link rel="icon" href="data:,">
+    <meta name="color-scheme" content="only light">
+    <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- The menu that the products share. Its files are in the repository
+         juandavidalvarez9.github.io. Without them, the links below stay. -->
+    <link rel="stylesheet" href="/menu.css">
+    <script type="module" src="/menu.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body data-state="loading">
+    <nav class="portfolio-menu" aria-label="Products">
+      <a href="https://juandavidalvarez9.github.io/">Juan David Alvarez Gamez</a>
+      <a href="https://juandavidalvarez9.github.io/colombia-medicines-normalizer/" aria-current="page">Normalizer</a>
+    </nav>
+
+    <header class="band wrap">
+      <p><span class="badge test">Test version</span></p>
+      <h1>Medicines normalizer</h1>
+      <p class="lead">
+        Write the description of a medicine as it is registered in Colombia, and
+        see its active ingredients, its strengths and its dosage form.
+      </p>
+
+      <form id="read">
+        <label class="label" for="text">Description, in Spanish</label>
+        <div class="box">
+          <textarea id="text" name="q" rows="2" maxlength="500" autocomplete="off"
+                    spellcheck="false" placeholder="loratadina 10 mg tabletas"></textarea>
+        </div>
+        <div class="row">
+          <button class="button primary" type="submit">Read it</button>
+          <div class="dropdown" id="examples">
+            <button class="button arrow" type="button" aria-expanded="false"
+                    aria-controls="examples-panel">Examples</button>
+            <div class="panel" id="examples-panel" hidden>
+              <button class="option example" type="button" data-text="ACETAMINOFEN 500 MG + CAFEINA 65 MG TABLETAS RECUBIERTAS">
+                Two ingredients
+                <span lang="es">ACETAMINOFEN 500 MG + CAFEINA 65 MG TABLETAS RECUBIERTAS</span>
+              </button>
+              <button class="option example" type="button" data-text="NORVAS 10 MG TABLETAS">
+                Only the brand
+                <span lang="es">NORVAS 10 MG TABLETAS</span>
+              </button>
+              <button class="option example" type="button" data-text="AMOXICILINA 250 MG/5 ML POLVO PARA SUSPENSION">
+                Amount in a volume
+                <span lang="es">AMOXICILINA 250 MG/5 ML POLVO PARA SUSPENSION</span>
+              </button>
+              <button class="option example" type="button" data-text="BESILATO DE AMLODIPINO 6.94 MG EQUIVALENTE A AMLODIPINO 5 MG">
+                Raw material
+                <span lang="es">BESILATO DE AMLODIPINO 6.94 MG EQUIVALENTE A AMLODIPINO 5 MG</span>
+              </button>
+              <button class="option example" type="button" data-text="ACTRON 400 MG CAPSULAS">
+                A brand with two meanings
+                <span lang="es">ACTRON 400 MG CAPSULAS</span>
+              </button>
+              <button class="option example" type="button" data-text="CLONAZEPAM GOTAS 2.5 MG/ML">
+                A form that is not in the list
+                <span lang="es">CLONAZEPAM GOTAS 2.5 MG/ML</span>
+              </button>
+            </div>
+          </div>
+          <button class="button plain" type="button" id="clear">Clear</button>
+        </div>
+      </form>
+
+      <p class="notice">
+        <strong>It can be wrong.</strong> This project is being built. It is not medical
+        advice or official INVIMA information: do not use it to choose, change or replace
+        a medicine.
+      </p>
+    </header>
+
+    <main class="wrap">
+      <p class="message" id="status" role="status" aria-live="polite">Loading…</p>
+
+      <section id="result" aria-label="Result" hidden>
+        <div class="result-head">
+          <h2 id="read-text" lang="es"></h2>
+          <div class="row">
+            <button class="button small" type="button" id="open-all" aria-pressed="false">Show all the details</button>
+            <button class="button small" type="button" id="copy-text">Copy as text</button>
+            <button class="button small" type="button" id="copy-json">Copy as JSON</button>
+          </div>
+        </div>
+        <div id="data"></div>
+      </section>
+      <noscript><p class="message bad">This page needs JavaScript.</p></noscript>
+
+      <section class="limits">
+        <h2>What to expect</h2>
+        <ul>
+          <li>
+            <strong>A brand that is not in its list gives no ingredient.</strong> With
+            products it had never seen, 39% of the names got none.
+          </li>
+          <li>
+            <strong>What it reads can be wrong.</strong> In 200 names of products it was
+            right in 94% of the substances that it read, 96% of the strengths and 99% of
+            the forms. In 100 texts of raw materials, in 86% of the substances.
+          </li>
+          <li>
+            <strong>No person has reviewed the answers it was measured against</strong>
+            one by one. A language model that helped to write the rules made them, so the
+            numbers may look better than they are.
+          </li>
+          <li>
+            It knows the names as the register writes them. It has not been measured with
+            other texts, such as a purchase or a prescription.
+          </li>
+          <li>
+            When it does not recognize something, it leaves it empty and says why. It does
+            not guess.
+          </li>
+        </ul>
+        <p><a id="evaluation" href="https://github.com/juandavidalvarez9/colombia-medicines-normalizer/blob/main/docs/evaluation.md">How it was measured, with its errors</a></p>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <p>
+        <a href="https://juandavidalvarez9.github.io/colombia-medicines-catalog/">Search the register of medicines</a> ·
+        <a href="https://github.com/juandavidalvarez9/colombia-medicines-normalizer">Source code, data and how it is made</a>
+      </p>
+      <p>
+        What you write is read in your browser. It is not sent anywhere, unless you open a
+        search in the register.
+      </p>
+      <p>
+        Version <span id="version">…</span>. Its lists come from the
+        <span lang="es">Código Único de Medicamentos</span> of INVIMA (datos.gov.co), snapshot
+        of <span id="snapshot">…</span>, under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with
+        changes. It runs with
+        <a href="https://github.com/pyodide/pyodide">Pyodide</a>
+        <span id="pyodide"></span>, under the
+        <a href="https://www.mozilla.org/MPL/2.0/">MPL 2.0</a>.
+      </p>
+    </footer>
+  </body>
+</html>

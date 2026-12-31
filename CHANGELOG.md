@@ -68,9 +68,16 @@ and versions follow [Semantic Versioning](https://semver.org/).
   simpler methods. `docs/evaluation.md` says how, written before the rules, and has the
   result: precision of 0.94 for the substances that a name says, 0.96 for the strengths
   and 0.99 for the forms, and of 0.86 for the substances of the raw materials.
+- A [test page](https://juandavidalvarez9.github.io/colombia-medicines-normalizer/) that
+  runs the normalizer in the browser with Pyodide, so what a person writes stays on
+  their computer. It shows its limits and the reason of each datum that is missing.
+  `colnorm demo` builds it, and the "Test page" workflow compares it with the command in
+  headless Chrome before it publishes it.
 
 ### Changed
 
+- DuckDB and the catalog are loaded only to read a release of the CUM. The normalizer
+  needs only Python, and starts faster.
 - The list of brands uses the current name of each ingredient, so 831 brands are
   ambiguous and not 901.
 - 60 of the 223 joins come from the ingredients that shared a UNII. Of the 56 codes

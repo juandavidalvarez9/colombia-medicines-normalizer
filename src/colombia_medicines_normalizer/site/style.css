@@ -1,0 +1,207 @@
+/* What only this page needs. The colors, the type and the controls are in portfolio.css. */
+.portfolio-menu {
+  padding-inline: max(var(--gutter), calc((100% - var(--wide)) / 2));
+}
+
+header {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+header h1 {
+  margin-top: 0.5rem;
+}
+
+main {
+  padding-block: 1.5rem 0;
+}
+
+.badge.test {
+  border-color: var(--ink);
+  font-weight: 700;
+}
+
+#read {
+  max-width: 48rem;
+  margin-top: 1.5rem;
+}
+
+.box {
+  margin-bottom: 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  background: var(--page);
+}
+
+.box:focus-within {
+  border-color: var(--accent);
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.75rem 1.1rem;
+  border: 0;
+  border-radius: 1.1rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.example {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+.example span {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin-top: 1.25rem;
+}
+
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.result-head h2 {
+  flex: 1 1 20rem;
+  overflow-wrap: anywhere;
+}
+
+.datum {
+  margin-top: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.datum[open] {
+  border-color: var(--edge);
+}
+
+.datum summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.datum summary::-webkit-details-marker {
+  display: none;
+}
+
+.datum summary:hover {
+  background: var(--accent-soft);
+}
+
+/* The mark that opens the row stays at the right end. */
+.datum summary::after {
+  margin-left: auto;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.unnamed .name {
+  font-weight: 600;
+}
+
+.value {
+  font-size: 1.25rem;
+}
+
+.kind {
+  color: var(--muted);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0.5rem 1.1rem 1.1rem;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.missing {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.missing li {
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  border: 1px dashed var(--edge);
+  border-radius: 1rem;
+}
+
+.limits {
+  margin-top: 3rem;
+}
+
+.limits ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem 2.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.limits li {
+  max-width: 42ch;
+}
+
+@media (max-width: 36rem) {
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  dd {
+    margin-bottom: 0.6rem;
+  }
+}
